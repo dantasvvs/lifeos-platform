@@ -1,5 +1,9 @@
 # Deploy na Vercel
 
+Produção: https://lifeos-platform-blond.vercel.app — o projeto `lifeos-platform` está conectado a este repositório: cada push em `main` publica em produção e cada pull request ganha uma URL de preview.
+
+## Configuração do zero
+
 1. Importe o repositório na Vercel (framework detectado: Next.js; nenhuma configuração extra).
 2. Em **Settings → Environment Variables**, defina para Production e Preview:
    - `NEXT_PUBLIC_SUPABASE_URL`
