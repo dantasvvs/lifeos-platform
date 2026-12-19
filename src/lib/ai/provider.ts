@@ -1,4 +1,5 @@
 import "server-only";
+import { getVercelOidcToken } from "@vercel/oidc";
 
 /**
  * Provider-independent AI layer.
@@ -89,7 +90,8 @@ export class AIProviderError extends Error {
   }
 }
 
-interface Target { provider: ProviderId; model: string; key: string }
+/** key === null means "authenticate with the deployment's Vercel OIDC token" (AI Gateway on Vercel). */
+interface Target { provider: ProviderId; model: string; key: string | null }
 
 function isProvider(v: string | undefined): v is ProviderId {
   return !!v && v in PROVIDERS;
@@ -99,8 +101,12 @@ function resolveTarget(providerEnv: string | undefined, modelEnv: string | undef
   if (!isProvider(providerEnv)) return null;
   const spec = PROVIDERS[providerEnv];
   const key = process.env[spec.keyEnv];
-  if (!key) return null;
-  return { provider: providerEnv, model: modelEnv || spec.defaultModel, key };
+  if (key) return { provider: providerEnv, model: modelEnv || spec.defaultModel, key };
+  // On Vercel, AI Gateway accepts the project's OIDC token: no long-lived secret needed.
+  if (providerEnv === "gateway" && (process.env.VERCEL === "1" || process.env.VERCEL_OIDC_TOKEN)) {
+    return { provider: providerEnv, model: modelEnv || spec.defaultModel, key: null };
+  }
+  return null;
 }
 
 /** Primary target for a task: AI_MODEL_<TASK> overrides AI_MODEL. */
@@ -127,11 +133,12 @@ async function callTarget(
   signal?: AbortSignal,
 ): Promise<CompletionResult> {
   const spec = PROVIDERS[t.provider];
+  const token = t.key ?? (await getVercelOidcToken());
   const res = await fetch(`${spec.baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${t.key}`,
+      Authorization: `Bearer ${token}`,
       ...(spec.extraHeaders ?? {}),
     },
     body: JSON.stringify({ ...body, model: t.model }),
