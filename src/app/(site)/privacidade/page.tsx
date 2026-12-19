@@ -24,7 +24,7 @@ export default function PrivacidadePage() {
         <ul>
           <li>Prestar o serviço: exibir, organizar e analisar o que você cadastra.</li>
           <li>Gerar respostas da IA quando você solicita.</li>
-          <li>Enviar e-mails transacionais, como confirmação de conta e recuperação de senha.</li>
+          <li>Enviar e-mails transacionais, como recuperação de senha.</li>
           <li>Segurança, prevenção de abuso e cumprimento de obrigações legais.</li>
         </ul>
         <p>Não vendemos dados pessoais e não usamos seu conteúdo para publicidade.</p>
