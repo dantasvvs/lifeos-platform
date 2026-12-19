@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-fg-subtle">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-subtle">
             Gestão tecnológica pessoal e profissional. Equipamentos, compras, diagnósticos e garantias em um só lugar.
           </p>
         </div>
@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-fg-faint sm:flex-row sm:justify-between">
           <span>© {2026} LIFEOS</span>
-          <span className="font-mono">Technology. Organized. Intelligent.</span>
+          <span>Feito para quem quer cuidar bem do que já tem.</span>
         </div>
       </div>
     </footer>

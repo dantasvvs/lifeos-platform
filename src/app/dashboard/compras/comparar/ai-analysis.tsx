@@ -21,10 +21,10 @@ export function AIAnalysis({ ids, budget, comparisonId, initial }: { ids: string
           {pending ? "Analisando…" : text ? "Analisar novamente" : "Analisar compatibilidade e custo-benefício"}
         </Button>
       </div>
-      {error && <p role="alert" className="text-[13px] text-danger">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       {pending && <div className="space-y-2" aria-hidden><div className="h-3 w-3/4 animate-pulse-soft rounded bg-ink-800" /><div className="h-3 w-2/3 animate-pulse-soft rounded bg-ink-800" /><div className="h-3 w-1/2 animate-pulse-soft rounded bg-ink-800" /></div>}
       {!pending && text && <div className="text-sm leading-relaxed text-fg-muted"><MarkdownClient text={text} /></div>}
-      {!pending && !text && !error && <p className="text-[13px] text-fg-subtle">A IA usa somente os dados desta comparação e do equipamento-alvo. {comparisonId ? "O resultado fica salvo nesta comparação." : "Salve a comparação para guardar a análise."}</p>}
+      {!pending && !text && !error && <p className="text-sm text-fg-subtle">A IA usa somente os dados desta comparação e do equipamento-alvo. {comparisonId ? "O resultado fica salvo nesta comparação." : "Salve a comparação para guardar a análise."}</p>}
     </div>
   );
 }

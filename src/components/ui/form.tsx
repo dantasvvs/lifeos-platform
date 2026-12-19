@@ -27,7 +27,7 @@ export function Field({
 }) {
   return (
     <div className={cn("grid gap-1.5", className)}>
-      <label htmlFor={htmlFor} className="flex items-baseline justify-between text-[13px] font-medium text-fg-muted">
+      <label htmlFor={htmlFor} className="flex items-baseline justify-between text-sm font-medium text-fg-muted">
         {label}
         {optional && <span className="label normal-case tracking-normal">opcional</span>}
       </label>
@@ -63,7 +63,7 @@ export function FormMessage({ state }: { state?: { error?: string; success?: str
     <p
       role={state.error ? "alert" : "status"}
       className={cn(
-        "rounded-md border px-3 py-2 text-[13px]",
+        "rounded-md border px-3 py-2 text-sm",
         state.error ? "border-danger/30 bg-danger-soft text-danger" : "border-emerald-line bg-emerald-soft text-emerald",
       )}
     >

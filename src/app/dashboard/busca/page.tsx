@@ -36,7 +36,7 @@ async function Results({ searchParams }: { searchParams: Promise<Record<string, 
           <h2 className="label mb-2">{title} · {items.length}</h2>
           <ul className="divide-y divide-line rounded-md border border-line">
             {items.map((i) => (
-              <li key={i.id}><Link href={i.href} className="flex items-baseline gap-3 px-4 py-2.5 hover:bg-ink-900"><span className="text-sm">{i.label}</span>{i.sub && <span className="font-mono text-[11.5px] text-fg-subtle">{i.sub}</span>}</Link></li>
+              <li key={i.id}><Link href={i.href} className="flex items-baseline gap-3 px-4 py-2.5 hover:bg-ink-900"><span className="text-sm">{i.label}</span>{i.sub && <span className="font-mono text-xs text-fg-subtle">{i.sub}</span>}</Link></li>
             ))}
           </ul>
         </section>

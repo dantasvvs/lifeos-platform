@@ -53,7 +53,7 @@ export default function FuncionalidadesPage() {
           <section key={m.id} id={m.id} className="grid scroll-mt-20 gap-6 border-b border-line py-12 md:grid-cols-[220px_1fr]">
             <div>
               <span className="font-mono text-xs text-fg-faint">0{i + 1}</span>
-              <p className="mt-2 font-mono text-[12px] tracking-[0.14em] text-emerald">{m.name}</p>
+              <p className="mt-2 font-mono text-xs tracking-[0.14em] text-emerald">{m.name}</p>
               <h2 className="mt-1 text-lg font-semibold">{m.title}</h2>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -71,8 +71,8 @@ export default function FuncionalidadesPage() {
           <ul className="grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
             {PLANNED.map(([n, d]) => (
               <li key={n} className="bg-ink-950 p-5">
-                <p className="font-mono text-[12px] tracking-[0.12em] text-fg-muted">{n}</p>
-                <p className="mt-2 text-[13px] text-fg-subtle">{d}</p>
+                <p className="font-mono text-xs tracking-[0.12em] text-fg-muted">{n}</p>
+                <p className="mt-2 text-sm text-fg-subtle">{d}</p>
               </li>
             ))}
           </ul>

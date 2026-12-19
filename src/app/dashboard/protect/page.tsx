@@ -39,19 +39,19 @@ async function Overview() {
       <dl className="mb-10 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line lg:grid-cols-4">
         {stats.map(([k, v, href]) => (
           <Link key={k} href={href} className="bg-ink-950 px-5 py-4 hover:bg-ink-900">
-            <dt className="text-[12.5px] text-fg-subtle">{k}</dt>
+            <dt className="text-sm text-fg-subtle">{k}</dt>
             <dd className="mt-1 font-mono text-xl text-fg">{v}</dd>
           </Link>
         ))}
       </dl>
       <div className="grid gap-10 lg:grid-cols-2">
-        <Section title="Alertas" action={<span className="font-mono text-[11px] text-fg-faint">antecedência: {threshold} d</span>}>
+        <Section title="Alertas" action={<span className="font-mono text-xs text-fg-faint">antecedência: {threshold} d</span>}>
           <AlertsList items={alerts} />
           <div className="mt-4"><AlertForm /></div>
         </Section>
         <Section title="Próximos vencimentos" action={<Link href="/dashboard/garantias" className="inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg">Todas <ArrowRight className="size-3" /></Link>}>
           {active.length ? <WarrantyList rows={active.slice(0, 6)} threshold={threshold} /> : <p className="rounded-md border border-line px-4 py-6 text-sm text-fg-subtle">Nenhuma garantia vigente registrada. <Link href="/dashboard/garantias" className="text-fg underline underline-offset-2">Registrar</Link></p>}
-          {unlinked > 0 && <p className="mt-4 text-[13px] text-fg-subtle">{unlinked} documento(s) sem equipamento vinculado. <Link href="/dashboard/documentos" className="text-fg underline underline-offset-2">Organizar</Link></p>}
+          {unlinked > 0 && <p className="mt-4 text-sm text-fg-subtle">{unlinked} documento(s) sem equipamento vinculado. <Link href="/dashboard/documentos" className="text-fg underline underline-offset-2">Organizar</Link></p>}
         </Section>
       </div>
     </>

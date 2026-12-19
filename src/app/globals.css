@@ -18,8 +18,8 @@
 
   --color-fg: #f3f4f3;
   --color-fg-muted: #a6aba8;
-  --color-fg-subtle: #737975;
-  --color-fg-faint: #4f5451;
+  --color-fg-subtle: #8f9591;   /* ≥5.4:1 on every surface */
+  --color-fg-faint: #838985;    /* ≥4.6:1 on every surface */
 
   --color-emerald: #2fbf8a;
   --color-emerald-strong: #1fa673;
@@ -36,7 +36,7 @@
   --radius-sm: 5px;
   --radius-md: 7px;
 
-  --text-2xs: 0.6875rem;
+  --text-2xs: 0.75rem;
   --text-2xs--line-height: 1rem;
 
   --animate-fade-in: fade-in 180ms ease-out both;

@@ -101,7 +101,7 @@ export function UploadPanel({ userId, devices, defaultDevice }: { userId: string
           <Upload className="size-4 text-fg-subtle" aria-hidden />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm">{file.name}</p>
-            <p className="font-mono text-[11px] text-fg-subtle">{formatBytes(file.size)} · {phase === "uploading" ? "enviando…" : "enviado"}</p>
+            <p className="font-mono text-xs text-fg-subtle">{formatBytes(file.size)} · {phase === "uploading" ? "enviando…" : "enviado"}</p>
           </div>
           {(file.type.startsWith("image/") || file.type === "text/plain") && (
             <Button size="sm" onClick={extract} disabled={phase !== "ready"}>
@@ -111,12 +111,12 @@ export function UploadPanel({ userId, devices, defaultDevice }: { userId: string
           <Button size="sm" variant="ghost" onClick={cancel}>Cancelar</Button>
         </div>
       )}
-      {err && <p role="alert" className="mt-3 text-[13px] text-danger">{err}</p>}
+      {err && <p role="alert" className="mt-3 text-sm text-danger">{err}</p>}
 
       {file && path && (
         <form action={action} key={formKey} className="grid gap-4">
           {extracted && (
-            <p className="rounded-md border border-emerald-line bg-emerald-soft px-3 py-2 text-[13px] text-emerald">
+            <p className="rounded-md border border-emerald-line bg-emerald-soft px-3 py-2 text-sm text-emerald">
               Campos preenchidos pela IA. Confira cada um antes de salvar — nada foi gravado ainda.
               {extracted.product ? ` Produto identificado: ${extracted.product}.` : ""}
             </p>

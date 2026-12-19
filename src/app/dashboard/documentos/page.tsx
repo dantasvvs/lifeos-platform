@@ -36,23 +36,23 @@ async function Docs({ searchParams }: { searchParams: Promise<Record<string, str
       <Section title="Novo documento"><UploadPanel userId={user.id} devices={devices ?? []} defaultDevice={device ?? undefined} /></Section>
       <Section title={`Arquivo · ${docs?.length ?? 0} documentos · ${formatBytes(totalBytes)}`}>
         {(docs ?? []).length === 0 ? (
-          <EmptyState icon={FileText} title="Nenhum documento salvo" description="Envie a nota fiscal de um equipamento. Se for uma foto, a IA pode preencher data, loja e valor para você revisar." />
+          <EmptyState icon={FileText} sample={["nota-fiscal-notebook.pdf · Notebook de trabalho", "certificado-garantia-monitor.pdf · Monitor 27\""]} title="Nenhum documento salvo" description="Envie a nota fiscal de um equipamento. Se for uma foto, a IA pode preencher data, loja e valor para você revisar." />
         ) : (
           <>
             <form className="mb-4 flex flex-wrap gap-2" role="search">
               <label htmlFor="dq" className="sr-only">Pesquisar documentos</label>
-              <input id="dq" name="q" defaultValue={q} placeholder="Pesquisar título ou fornecedor" className="h-8 w-60 rounded-sm border border-ink-700 bg-ink-900 px-3 text-[13px] placeholder:text-fg-faint focus:border-emerald focus:outline-none" />
+              <input id="dq" name="q" defaultValue={q} placeholder="Pesquisar título ou fornecedor" className="h-8 w-60 rounded-sm border border-ink-700 bg-ink-900 px-3 text-sm placeholder:text-fg-faint focus:border-emerald focus:outline-none" />
               <label htmlFor="dt" className="sr-only">Tipo</label>
-              <select id="dt" name="tipo" defaultValue={kind ?? ""} className="h-8 rounded-sm border border-ink-700 bg-ink-900 px-2 text-[13px]">
+              <select id="dt" name="tipo" defaultValue={kind ?? ""} className="h-8 rounded-sm border border-ink-700 bg-ink-900 px-2 text-sm">
                 <option value="">Todos os tipos</option>
                 {Object.entries(DOCUMENT_KINDS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
               <label htmlFor="dd" className="sr-only">Equipamento</label>
-              <select id="dd" name="dispositivo" defaultValue={device ?? ""} className="h-8 rounded-sm border border-ink-700 bg-ink-900 px-2 text-[13px]">
+              <select id="dd" name="dispositivo" defaultValue={device ?? ""} className="h-8 rounded-sm border border-ink-700 bg-ink-900 px-2 text-sm">
                 <option value="">Todos os equipamentos</option>
                 {(devices ?? []).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
-              <button className="h-8 rounded-sm border border-ink-700 px-3 text-[13px] text-fg-muted hover:text-fg" type="submit">Filtrar</button>
+              <button className="h-8 rounded-sm border border-ink-700 px-3 text-sm text-fg-muted hover:text-fg" type="submit">Filtrar</button>
               {(q || kind || device) && <Link href="/dashboard/documentos" className="self-center text-xs text-fg-subtle hover:text-fg">Limpar</Link>}
             </form>
             <ul className="divide-y divide-line rounded-md border border-line">
@@ -61,13 +61,13 @@ async function Docs({ searchParams }: { searchParams: Promise<Record<string, str
                   <FileText className="size-4 text-fg-subtle" strokeWidth={1.6} aria-hidden />
                   <div className="min-w-0 flex-1">
                     <a href={`/api/documents/url?id=${d.id}`} target="_blank" rel="noopener" className="block truncate text-sm hover:underline">{d.title}</a>
-                    <p className="truncate font-mono text-[11.5px] text-fg-subtle">
+                    <p className="truncate font-mono text-xs text-fg-subtle">
                       {[formatDate(d.issued_at), d.vendor, d.amount != null ? formatMoney(d.amount) : null, (d.devices as { name?: string } | null)?.name].filter((x) => x && x !== "—").join(" · ") || "Sem detalhes"}
                     </p>
                   </div>
                   <Badge>{DOCUMENT_KINDS[d.kind as keyof typeof DOCUMENT_KINDS]}</Badge>
                   {d.extracted ? <Badge tone="info">Lido por IA</Badge> : null}
-                  <span className={cn("hidden font-mono text-[11px] text-fg-faint sm:inline")}>{formatBytes(d.size_bytes)}</span>
+                  <span className={cn("hidden font-mono text-xs text-fg-faint sm:inline")}>{formatBytes(d.size_bytes)}</span>
                   <ConfirmButton action={deleteDocument.bind(null, d.id)} label="Excluir" confirmLabel="Excluir arquivo" />
                 </li>
               ))}

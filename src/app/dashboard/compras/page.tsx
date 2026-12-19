@@ -31,7 +31,7 @@ async function Content() {
         <div className="mb-8"><ProductForm devices={devices ?? []} /></div>
         {active.length >= 2 && <Section title="Comparar lado a lado"><CompareSelector products={active.map((p) => ({ id: p.id, name: p.name }))} /></Section>}
         {list.length === 0 ? (
-          <EmptyState icon={ShoppingBag} title="Nenhum produto em análise" description="Cadastre as opções que você está considerando, com o preço que encontrou. Depois compare lado a lado e peça uma análise de compatibilidade." />
+          <EmptyState icon={ShoppingBag} sample={["Placa de vídeo · opção A · R$ 2.190", "Placa de vídeo · opção B · R$ 2.740"]} title="Nenhum produto em análise" description="Cadastre as opções que você está considerando, com o preço que encontrou. Depois compare lado a lado e peça uma análise de compatibilidade." />
         ) : (
           ORDER.map((status) => {
             const rows = list.filter((p) => p.status === status);
@@ -47,14 +47,14 @@ async function Content() {
                           {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer nofollow" aria-label={`Abrir link de ${p.name}`} className="text-fg-subtle hover:text-fg"><ExternalLink className="size-3.5" /></a>}
                           {p.priority === 1 && <Badge tone="amber">Prioridade</Badge>}
                         </p>
-                        <p className="truncate font-mono text-[11.5px] text-fg-subtle">
+                        <p className="truncate font-mono text-xs text-fg-subtle">
                           {[DEVICE_CATEGORIES[p.category as keyof typeof DEVICE_CATEGORIES] ?? p.category, p.brand, p.target ? `para ${(p.target as { name: string }).name}` : null].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-3 sm:justify-end">
                         <span className="text-right">
-                          <span className="block font-mono text-[13px]">{formatMoney(p.price, p.currency)}</span>
-                          {p.price !== null && <span className="block text-[10.5px] text-fg-faint">informado por você{p.store ? ` · ${p.store}` : ""}{p.price_checked_at ? ` · ${formatDate(p.price_checked_at)}` : ""}</span>}
+                          <span className="block font-mono text-sm">{formatMoney(p.price, p.currency)}</span>
+                          {p.price !== null && <span className="block text-xs text-fg-faint">informado por você{p.store ? ` · ${p.store}` : ""}{p.price_checked_at ? ` · ${formatDate(p.price_checked_at)}` : ""}</span>}
                         </span>
                         <form className="flex gap-1">
                           {status !== "purchased" && <button formAction={setProductStatus.bind(null, p.id, "purchased")} className="text-xs text-fg-subtle hover:text-emerald">Comprado</button>}
@@ -81,10 +81,10 @@ async function Content() {
                 const fits = active.filter((p) => p.price !== null && Number(p.price) <= Number(b.amount)).length;
                 return (
                   <li key={b.id} className="px-3 py-2.5">
-                    <div className="flex items-center justify-between gap-2"><span className="text-[13px]">{b.name}</span><span className="font-mono text-[13px]">{formatMoney(b.amount)}</span></div>
+                    <div className="flex items-center justify-between gap-2"><span className="text-sm">{b.name}</span><span className="font-mono text-sm">{formatMoney(b.amount)}</span></div>
                     <div className="mt-1 flex items-center justify-between">
-                      <span className="text-[11.5px] text-fg-subtle">{fits} de {active.length} opções cabem</span>
-                      <form action={deleteBudget.bind(null, b.id)}><button className="text-[11px] text-fg-faint hover:text-danger">remover</button></form>
+                      <span className="text-xs text-fg-subtle">{fits} de {active.length} opções cabem</span>
+                      <form action={deleteBudget.bind(null, b.id)}><button className="text-xs text-fg-faint hover:text-danger">remover</button></form>
                     </div>
                   </li>
                 );
@@ -95,20 +95,20 @@ async function Content() {
         </section>
         <section>
           <h2 className="label mb-3">Histórico de comparações</h2>
-          {(comparisons ?? []).length === 0 ? <p className="text-[13px] text-fg-subtle">Comparações salvas aparecem aqui.</p> : (
+          {(comparisons ?? []).length === 0 ? <p className="text-sm text-fg-subtle">Comparações salvas aparecem aqui.</p> : (
             <ul className="space-y-1.5">
               {comparisons!.map((c) => (
-                <li key={c.id} className="flex items-center gap-2 text-[13px]">
+                <li key={c.id} className="flex items-center gap-2 text-sm">
                   <Link href={`/dashboard/compras/comparar?ids=${(c.product_ids as string[]).join(",")}&salvo=${c.id}`} className="min-w-0 flex-1 truncate hover:underline">{c.title}</Link>
                   {c.ai_summary && <Badge tone="info">IA</Badge>}
-                  <span className="shrink-0 font-mono text-[10.5px] text-fg-faint">{formatDateTime(c.created_at)}</span>
-                  <form action={deleteComparison.bind(null, c.id)}><button className="text-[11px] text-fg-faint hover:text-danger" aria-label="Remover comparação">×</button></form>
+                  <span className="shrink-0 font-mono text-xs text-fg-faint">{formatDateTime(c.created_at)}</span>
+                  <form action={deleteComparison.bind(null, c.id)}><button className="text-xs text-fg-faint hover:text-danger" aria-label="Remover comparação">×</button></form>
                 </li>
               ))}
             </ul>
           )}
         </section>
-        <p className="border-t border-line pt-6 text-[12px] leading-relaxed text-fg-subtle">
+        <p className="border-t border-line pt-6 text-xs leading-relaxed text-fg-subtle">
           <strong className="font-medium text-fg-muted">Origem dos dados:</strong> preços, lojas e especificações são inseridos por você. O LIFEOS ainda não possui integração com lojas; quando houver, cada valor indicará a fonte e a data da consulta.
         </p>
       </aside>

@@ -24,7 +24,7 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
     <nav aria-label="Aplicativo" className="flex-1 overflow-y-auto px-3 py-2">
       {NAV_GROUPS.map((g, gi) => (
         <div key={gi} className="mb-5">
-          {g.label && <p className="label mb-1.5 px-2 text-[10px]">{g.label}</p>}
+          {g.label && <p className="label mb-1.5 px-2 text-xs">{g.label}</p>}
           <ul className="space-y-px">
             {g.items.map((item) => {
               const active = isActive(pathname, item.href, "exact" in item ? item.exact : false);
@@ -37,14 +37,14 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "group relative flex h-8 items-center gap-2.5 rounded-sm px-2 text-[13.5px] transition-colors",
-                      "indent" in item && item.indent && "pl-7 text-[13px]",
+                      "indent" in item && item.indent && "pl-7 text-sm",
                       active ? "bg-ink-800 text-fg" : "text-fg-muted hover:bg-ink-850 hover:text-fg",
                     )}
                   >
                     {active && <span className="absolute -left-3 top-1.5 h-5 w-[2px] rounded-r bg-emerald" aria-hidden />}
                     <Icon className={cn("size-4 shrink-0", active ? "text-emerald" : "text-fg-subtle group-hover:text-fg-muted")} strokeWidth={1.6} aria-hidden />
                     <span className="truncate">{item.label}</span>
-                    {"planned" in item && item.planned && <span className="ml-auto font-mono text-[9.5px] uppercase text-fg-faint">breve</span>}
+                    {"planned" in item && item.planned && <span className="ml-auto font-mono text-2xs uppercase text-fg-faint">breve</span>}
                   </Link>
                 </li>
               );
@@ -87,9 +87,9 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Buscar…"
-        className="h-8 w-full rounded-sm border border-ink-700 bg-ink-950 pl-8 pr-10 text-[13px] text-fg placeholder:text-fg-faint focus:border-emerald focus:outline-none"
+        className="h-8 w-full rounded-sm border border-ink-700 bg-ink-950 pl-8 pr-10 text-sm text-fg placeholder:text-fg-faint focus:border-emerald focus:outline-none"
       />
-      <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] text-fg-faint">/</kbd>
+      <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-mono text-xs text-fg-faint">/</kbd>
     </form>
   );
 }

@@ -39,7 +39,7 @@ export function ProductForm({ devices }: { devices: Array<{ id: string; name: st
         </Field>
       </div>
       <Field label="Especificações" htmlFor="p-specs" optional hint="Uma por linha: “característica: valor”. Use os mesmos nomes entre produtos para compará-los.">
-        <Textarea id="p-specs" name="specs" rows={4} className="font-mono text-[13px]" placeholder={"VRAM: 8 GB\nConsumo: 115 W\nInterface: PCIe 4.0 x8"} />
+        <Textarea id="p-specs" name="specs" rows={4} className="font-mono text-sm" placeholder={"VRAM: 8 GB\nConsumo: 115 W\nInterface: PCIe 4.0 x8"} />
       </Field>
       <Field label="Notas" htmlFor="p-notes" optional><Textarea id="p-notes" name="notes" rows={2} /></Field>
       <FormMessage state={state} />

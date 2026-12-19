@@ -17,7 +17,7 @@ export default function ConfigPage() {
       <PageHeader title="Configurações" crumbs={[{ label: "Painel", href: "/dashboard" }, { label: "Configurações" }]} />
       <ul className="max-w-2xl divide-y divide-line rounded-md border border-line">
         {ITEMS.map(([href, t, d]) => (
-          <li key={href}><Link href={href} className="flex items-center gap-4 px-5 py-4 hover:bg-ink-900"><div className="flex-1"><p className="text-sm font-medium">{t}</p><p className="text-[13px] text-fg-subtle">{d}</p></div><ArrowRight className="size-4 text-fg-subtle" /></Link></li>
+          <li key={href}><Link href={href} className="flex items-center gap-4 px-5 py-4 hover:bg-ink-900"><div className="flex-1"><p className="text-sm font-medium">{t}</p><p className="text-sm text-fg-subtle">{d}</p></div><ArrowRight className="size-4 text-fg-subtle" /></Link></li>
         ))}
       </ul>
     </>

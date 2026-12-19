@@ -45,7 +45,7 @@ async function Content() {
         }} />
       </Section>
       <Section title={`Memórias · ${memories?.length ?? 0}`}>
-        <p className="mb-4 max-w-xl text-[13px] text-fg-subtle">Fatos que você quer que a IA leve em conta em todas as conversas. Somente você cria memórias; a IA não grava nada aqui sozinha.</p>
+        <p className="mb-4 max-w-xl text-sm text-fg-subtle">Fatos que você quer que a IA leve em conta em todas as conversas. Somente você cria memórias; a IA não grava nada aqui sozinha.</p>
         {(memories ?? []).length > 0 && (
           <ul className="mb-4 max-w-2xl divide-y divide-line rounded-md border border-line">
             {memories!.map((m) => (
@@ -61,7 +61,7 @@ async function Content() {
       <Section title={`Consumo deste mês · ${rows.length} solicitações · ${tokens.toLocaleString("pt-BR")} tokens`}>
         {rows.length === 0 ? <p className="text-sm text-fg-subtle">Nenhuma solicitação neste mês.</p> : (
           <div className="max-w-3xl overflow-x-auto rounded-md border border-line">
-            <table className="w-full text-[13px]">
+            <table className="w-full text-sm">
               <thead><tr className="border-b border-line text-left text-fg-subtle"><th className="px-4 py-2 font-normal">Quando</th><th className="px-4 py-2 font-normal">Tarefa</th><th className="px-4 py-2 font-normal">Modelo</th><th className="px-4 py-2 text-right font-normal">Tokens</th><th className="px-4 py-2 font-normal">Status</th></tr></thead>
               <tbody className="divide-y divide-line">
                 {rows.slice(0, 50).map((r, i) => (

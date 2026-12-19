@@ -103,13 +103,13 @@ export function DeviceForm({
         )}
       </div>
       <Field label="Especificações" htmlFor="specs" optional hint="Uma por linha, no formato “característica: valor”." error={f.specs}>
-        <Textarea id="specs" name="specs" rows={5} className="font-mono text-[13px]" defaultValue={initial?.specsText ?? ""} placeholder={SPEC_HINTS[category] ?? "Característica: valor"} />
+        <Textarea id="specs" name="specs" rows={5} className="font-mono text-sm" defaultValue={initial?.specsText ?? ""} placeholder={SPEC_HINTS[category] ?? "Característica: valor"} />
       </Field>
       <Field label="Observações" htmlFor="notes" optional error={f.notes}>
         <Textarea id="notes" name="notes" rows={3} defaultValue={initial?.notes ?? ""} maxLength={4000} />
       </Field>
       <div className="grid gap-1.5">
-        <span className="text-[13px] font-medium text-fg-muted">Imagem <span className="label normal-case tracking-normal">opcional · até 5 MB</span></span>
+        <span className="text-sm font-medium text-fg-muted">Imagem <span className="label normal-case tracking-normal">opcional · até 5 MB</span></span>
         <label className="flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-ink-700 px-4 py-3 text-sm text-fg-muted hover:border-ink-600">
           <ImagePlus className="size-4 text-fg-subtle" aria-hidden />
           <span>{fileName ?? "Escolher imagem (PNG, JPG ou WEBP)"}</span>

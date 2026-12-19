@@ -25,7 +25,7 @@ const ROWS: Array<[string, boolean | string, boolean | string, boolean | string]
 function Cell({ v }: { v: boolean | string }) {
   if (v === true) return <Check className="mx-auto size-4 text-emerald" aria-label="Incluído" />;
   if (v === false) return <Minus className="mx-auto size-4 text-fg-faint" aria-label="Não incluído" />;
-  return <span className="font-mono text-[13px]">{v}</span>;
+  return <span className="font-mono text-sm">{v}</span>;
 }
 
 export default function PlanosPage() {

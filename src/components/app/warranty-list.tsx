@@ -23,8 +23,8 @@ export function WarrantyList({ rows, threshold, actions }: { rows: WarrantyRow[]
                 {w.device ? <Link href={`/dashboard/dispositivos/${w.device.id}`} className="hover:underline">{w.device.name}</Link> : <span className="text-fg-muted">Sem equipamento</span>}
                 <span className="text-fg-subtle"> · {w.provider}</span>
               </p>
-              <p className="font-mono text-[11.5px] text-fg-subtle">{WARRANTY_KINDS[w.kind as keyof typeof WARRANTY_KINDS]} · {formatDate(w.starts_on)} → {formatDate(w.ends_on)}</p>
-              {w.contact && <p className="mt-0.5 text-[12px] text-fg-subtle">Contato: {w.contact}</p>}
+              <p className="font-mono text-xs text-fg-subtle">{WARRANTY_KINDS[w.kind as keyof typeof WARRANTY_KINDS]} · {formatDate(w.starts_on)} → {formatDate(w.ends_on)}</p>
+              {w.contact && <p className="mt-0.5 text-xs text-fg-subtle">Contato: {w.contact}</p>}
             </div>
             <div className="flex items-center gap-3">
               <div className="h-1 flex-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={Math.round(elapsed * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Tempo de garantia decorrido">

@@ -78,7 +78,7 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
             {specs.length === 0 ? (
               <p className="text-sm text-fg-subtle">Nenhuma especificação cadastrada. Use “Editar” para adicionar — a IA usa estes dados para recomendações.</p>
             ) : (
-              <table className="w-full overflow-hidden rounded-md border border-line text-[13px]">
+              <table className="w-full overflow-hidden rounded-md border border-line text-sm">
                 <tbody className="divide-y divide-line">
                   {specs.map(([k, v]) => (
                     <tr key={k}><th scope="row" className="w-2/5 px-4 py-2 text-left font-normal text-fg-subtle">{k}</th><td className="px-4 py-2 font-mono text-fg">{v}</td></tr>
@@ -99,7 +99,7 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
                       <Link href={`/dashboard/dispositivos/${c.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-ink-900">
                         <CategoryIcon category={c.category} className="size-4 text-fg-subtle" />
                         <span className="text-sm">{c.name}</span>
-                        <span className="ml-auto font-mono text-[11.5px] text-fg-subtle">{[c.brand, c.model].filter(Boolean).join(" ") || DEVICE_CATEGORIES[c.category as keyof typeof DEVICE_CATEGORIES]}</span>
+                        <span className="ml-auto font-mono text-xs text-fg-subtle">{[c.brand, c.model].filter(Boolean).join(" ") || DEVICE_CATEGORIES[c.category as keyof typeof DEVICE_CATEGORIES]}</span>
                       </Link>
                     </li>
                   ))}
@@ -116,8 +116,8 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
                     <Wrench className="mt-0.5 size-4 text-fg-subtle" strokeWidth={1.6} aria-hidden />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm">{m.title}</p>
-                      <p className="font-mono text-[11.5px] text-fg-subtle">{formatDate(m.performed_at)}{m.cost != null ? ` · ${formatMoney(m.cost)}` : ""}</p>
-                      {m.description && <p className="mt-1 text-[13px] text-fg-muted">{m.description}</p>}
+                      <p className="font-mono text-xs text-fg-subtle">{formatDate(m.performed_at)}{m.cost != null ? ` · ${formatMoney(m.cost)}` : ""}</p>
+                      {m.description && <p className="mt-1 text-sm text-fg-muted">{m.description}</p>}
                     </div>
                     <form action={deleteMaintenance.bind(null, m.id, id)}>
                       <button className="text-xs text-fg-subtle hover:text-danger" type="submit">Remover</button>
@@ -146,7 +146,7 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
 
           <div>
             <div className="mb-2 flex items-center justify-between"><h2 className="label">Garantias</h2><Link href={`/dashboard/garantias?dispositivo=${id}`} className="text-xs text-fg-muted hover:text-fg">Adicionar</Link></div>
-            {(warranties ?? []).length === 0 ? <p className="text-[13px] text-fg-subtle">Nenhuma garantia registrada.</p> : (
+            {(warranties ?? []).length === 0 ? <p className="text-sm text-fg-subtle">Nenhuma garantia registrada.</p> : (
               <ul className="space-y-2">
                 {warranties!.map((w) => {
                   const s = warrantyState(w.ends_on);
@@ -154,10 +154,10 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
                   return (
                     <li key={w.id} className="rounded-md border border-line px-3 py-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px]">{w.provider}</span>
+                        <span className="text-sm">{w.provider}</span>
                         <Badge tone={s === "active" ? "emerald" : s === "expiring" ? "amber" : "neutral"}>{s === "expired" ? "Vencida" : `${d} d`}</Badge>
                       </div>
-                      <p className="mt-0.5 font-mono text-[11px] text-fg-subtle">{WARRANTY_KINDS[w.kind as keyof typeof WARRANTY_KINDS]} · até {formatDate(w.ends_on)}</p>
+                      <p className="mt-0.5 font-mono text-xs text-fg-subtle">{WARRANTY_KINDS[w.kind as keyof typeof WARRANTY_KINDS]} · até {formatDate(w.ends_on)}</p>
                     </li>
                   );
                 })}
@@ -167,13 +167,13 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
 
           <div>
             <div className="mb-2 flex items-center justify-between"><h2 className="label">Documentos</h2><Link href={`/dashboard/documentos?dispositivo=${id}`} className="text-xs text-fg-muted hover:text-fg">Enviar</Link></div>
-            {(documents ?? []).length === 0 ? <p className="text-[13px] text-fg-subtle">Nenhum documento vinculado.</p> : (
+            {(documents ?? []).length === 0 ? <p className="text-sm text-fg-subtle">Nenhum documento vinculado.</p> : (
               <ul className="space-y-1">
                 {documents!.map((d) => (
-                  <li key={d.id} className="flex items-center gap-2 text-[13px]">
+                  <li key={d.id} className="flex items-center gap-2 text-sm">
                     <FileText className="size-3.5 text-fg-subtle" aria-hidden />
                     <a href={`/api/documents/url?id=${d.id}`} target="_blank" rel="noopener" className="truncate hover:underline">{d.title}</a>
-                    <span className="ml-auto shrink-0 font-mono text-[10.5px] text-fg-faint">{DOCUMENT_KINDS[d.kind as keyof typeof DOCUMENT_KINDS]}</span>
+                    <span className="ml-auto shrink-0 font-mono text-xs text-fg-faint">{DOCUMENT_KINDS[d.kind as keyof typeof DOCUMENT_KINDS]}</span>
                   </li>
                 ))}
               </ul>

@@ -51,11 +51,11 @@ async function Detail({ params, searchParams }: { params: Promise<{ id: string }
         <div className="min-w-0">
           <Section title="Problema relatado">
             <p className="whitespace-pre-wrap text-sm leading-relaxed text-fg-muted">{diag.description}</p>
-            {device && <p className="mt-2 text-[13px] text-fg-subtle">Equipamento: <Link href={`/dashboard/dispositivos/${device.id}`} className="text-fg underline underline-offset-2">{device.name}</Link></p>}
+            {device && <p className="mt-2 text-sm text-fg-subtle">Equipamento: <Link href={`/dashboard/dispositivos/${device.id}`} className="text-fg underline underline-offset-2">{device.name}</Link></p>}
           </Section>
 
           {aviso && (
-            <p role="status" className="mb-6 rounded-md border border-amber/30 bg-amber-soft px-3 py-2 text-[13px] text-amber">
+            <p role="status" className="mb-6 rounded-md border border-amber/30 bg-amber-soft px-3 py-2 text-sm text-amber">
               A IA não gerou a primeira etapa: {aviso} Você pode seguir o roteiro básico ao lado e registrar os resultados.
             </p>
           )}
@@ -99,11 +99,11 @@ async function Detail({ params, searchParams }: { params: Promise<{ id: string }
         <aside className="space-y-8">
           <div>
             <h2 className="label mb-3">Hipóteses</h2>
-            {hyps.length === 0 ? <p className="text-[13px] text-fg-subtle">{ai.configured ? "Serão listadas após a análise da IA." : "Disponíveis quando a IA estiver configurada."}</p> : (
+            {hyps.length === 0 ? <p className="text-sm text-fg-subtle">{ai.configured ? "Serão listadas após a análise da IA." : "Disponíveis quando a IA estiver configurada."}</p> : (
               <ul className="space-y-2">
                 {hyps.map((h, i) => (
                   <li key={i} className={cn("rounded-md border border-line px-3 py-2.5", h.status === "descartada" && "opacity-50")}>
-                    <p className={cn("text-[13px]", h.status === "descartada" && "line-through")}>{h.cause}</p>
+                    <p className={cn("text-sm", h.status === "descartada" && "line-through")}>{h.cause}</p>
                     <div className="mt-1.5 flex gap-1.5">
                       <Badge tone={LIKELY[h.likelihood]}>{h.likelihood === "media" ? "média" : h.likelihood}</Badge>
                       {h.status !== "aberta" && <Badge tone={h.status === "confirmada" ? "emerald" : "neutral"}>{h.status}</Badge>}
@@ -115,8 +115,8 @@ async function Detail({ params, searchParams }: { params: Promise<{ id: string }
           </div>
           <div>
             <h2 className="label mb-3">Roteiro básico</h2>
-            <p className="mb-2 text-[12px] text-fg-subtle">Verificações iniciais padrão para esta categoria (não geradas por IA).</p>
-            <ol className="list-decimal space-y-1.5 pl-4 text-[13px] text-fg-muted">
+            <p className="mb-2 text-xs text-fg-subtle">Verificações iniciais padrão para esta categoria (não geradas por IA).</p>
+            <ol className="list-decimal space-y-1.5 pl-4 text-sm text-fg-muted">
               {(PLAYBOOKS[diag.category] ?? []).map((p) => <li key={p}>{p}</li>)}
             </ol>
           </div>
@@ -124,7 +124,7 @@ async function Detail({ params, searchParams }: { params: Promise<{ id: string }
             {!closed ? (
               <>
                 <form action={setDiagnosticStatus.bind(null, id, "resolved")} className="grid gap-2">
-                  <label htmlFor="resolution" className="text-[13px] text-fg-muted">O que resolveu?</label>
+                  <label htmlFor="resolution" className="text-sm text-fg-muted">O que resolveu?</label>
                   <Textarea id="resolution" name="resolution" rows={2} className="min-h-16" placeholder="Opcional" />
                   <Button type="submit" size="sm" variant="secondary">Marcar como resolvido</Button>
                 </form>

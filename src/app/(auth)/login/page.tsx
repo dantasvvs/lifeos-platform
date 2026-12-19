@@ -11,7 +11,7 @@ async function Form({ searchParams }: { searchParams: Promise<Record<string, str
   const notice = sp.erro === "link" ? undefined : sp.confirmado ? "E-mail confirmado. Entre com sua senha." : undefined;
   return (
     <>
-      {sp.erro === "link" && <p role="alert" className="mb-4 rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[13px] text-danger">O link é inválido ou expirou. Tente novamente.</p>}
+      {sp.erro === "link" && <p role="alert" className="mb-4 rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger">O link é inválido ou expirou. Tente novamente.</p>}
       <LoginForm next={next} notice={notice} />
     </>
   );

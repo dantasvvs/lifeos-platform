@@ -41,13 +41,13 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
       <aside className="order-2 lg:order-1">
         <ButtonLink href="/dashboard/ai" size="sm" className="mb-4 w-full"><Plus className="size-3.5" /> Nova conversa</ButtonLink>
         <h2 className="label mb-2">Histórico</h2>
-        {(conversations ?? []).length === 0 ? <p className="text-[13px] text-fg-subtle">Suas conversas ficam salvas aqui.</p> : (
+        {(conversations ?? []).length === 0 ? <p className="text-sm text-fg-subtle">Suas conversas ficam salvas aqui.</p> : (
           <ul className="space-y-px">
             {conversations!.map((c) => (
               <li key={c.id}>
                 <Link href={`/dashboard/ai?c=${c.id}`} aria-current={c.id === convId ? "page" : undefined} className={cn("block rounded-sm px-2 py-1.5", c.id === convId ? "bg-ink-800" : "hover:bg-ink-850")}>
-                  <span className="block truncate text-[13px]">{c.title}</span>
-                  <span className="font-mono text-[10.5px] text-fg-faint">{formatDateTime(c.updated_at)}</span>
+                  <span className="block truncate text-sm">{c.title}</span>
+                  <span className="font-mono text-xs text-fg-faint">{formatDateTime(c.updated_at)}</span>
                 </Link>
               </li>
             ))}
@@ -58,14 +58,14 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
           <div className="h-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={used ?? 0} aria-valuemax={unlimited ? undefined : limit} aria-valuemin={0} aria-label="Solicitações de IA usadas">
             <div className="h-full bg-emerald" style={{ width: unlimited ? "0%" : `${Math.min(100, ((used ?? 0) / limit) * 100)}%` }} />
           </div>
-          <p className="mt-1.5 font-mono text-[11px] text-fg-subtle">{unlimited ? `${used ?? 0} solicitações · sem limite` : `${used ?? 0} / ${limit} solicitações`}</p>
-          {status.primary && <p className="mt-3 text-[11px] text-fg-faint">Modelo: {status.primary.provider} · {status.primary.model}{status.fallback ? ` (reserva: ${status.fallback.provider})` : ""}</p>}
-          <Link href="/dashboard/configuracoes/ia" className="mt-3 inline-flex items-center gap-1 text-[12px] text-fg-muted hover:text-fg"><Settings2 className="size-3" /> Permissões e memórias</Link>
+          <p className="mt-1.5 font-mono text-xs text-fg-subtle">{unlimited ? `${used ?? 0} solicitações · sem limite` : `${used ?? 0} / ${limit} solicitações`}</p>
+          {status.primary && <p className="mt-3 text-xs text-fg-faint">Modelo: {status.primary.provider} · {status.primary.model}{status.fallback ? ` (reserva: ${status.fallback.provider})` : ""}</p>}
+          <Link href="/dashboard/configuracoes/ia" className="mt-3 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg"><Settings2 className="size-3" /> Permissões e memórias</Link>
         </div>
       </aside>
       <div className="order-1 min-w-0 lg:order-2">
         {!status.configured && (
-          <div className="mb-6 rounded-md border border-amber/30 bg-amber-soft px-4 py-3 text-[13px] text-amber" role="status">
+          <div className="mb-6 rounded-md border border-amber/30 bg-amber-soft px-4 py-3 text-sm text-amber" role="status">
             <p className="font-medium">Configuração pendente</p>
             <p className="mt-1 text-amber/90">Nenhum provedor de IA está configurado neste ambiente. Defina <code className="font-mono">AI_PROVIDER</code> e a chave correspondente (por exemplo <code className="font-mono">GEMINI_API_KEY</code>) nas variáveis de ambiente do servidor. Os demais módulos funcionam normalmente.</p>
           </div>

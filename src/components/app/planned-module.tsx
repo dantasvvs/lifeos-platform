@@ -13,7 +13,7 @@ export function PlannedModule({ code, title, purpose, scope, today }: {
           <ul className="space-y-2 text-sm text-fg-muted">
             {scope.map((s) => <li key={s} className="flex gap-2"><span className="text-fg-faint">—</span>{s}</li>)}
           </ul>
-          <p className="mt-6 text-[13px] text-fg-subtle">Este módulo ainda não está disponível. Nenhum dado é coletado ou exibido aqui até o lançamento.</p>
+          <p className="mt-6 text-sm text-fg-subtle">Este módulo ainda não está disponível. Nenhum dado é coletado ou exibido aqui até o lançamento.</p>
         </section>
         <section>
           <h2 className="label mb-3">Enquanto isso</h2>

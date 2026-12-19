@@ -51,13 +51,13 @@ async function DeviceList({ searchParams }: { searchParams: SP }) {
       {sp.excluido === "1" && <p role="status" className="mb-6 text-sm text-fg-muted">Equipamento excluído.</p>}
 
       {devices.length === 0 ? (
-        <EmptyState icon={Boxes} title="Nenhum equipamento cadastrado" description="Comece pelo item que você mais usa — o notebook do trabalho ou o celular. Componentes podem ser vinculados depois." />
+        <EmptyState icon={Boxes} title="Nenhum equipamento cadastrado" description="Comece pelo item que você mais usa — o notebook do trabalho ou o celular. Componentes podem ser vinculados depois." sample={["Notebook de trabalho · Dell Latitude 5440", "Desktop · Ryzen 5 5600 · 32 GB", "Smartphone · Galaxy S23"]} />
       ) : (
         <>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <form className="mr-2" role="search">
               <label htmlFor="q" className="sr-only">Filtrar equipamentos</label>
-              <input id="q" name="q" defaultValue={q} placeholder="Filtrar por nome, marca ou modelo" className="h-8 w-64 rounded-sm border border-ink-700 bg-ink-900 px-3 text-[13px] placeholder:text-fg-faint focus:border-emerald focus:outline-none" />
+              <input id="q" name="q" defaultValue={q} placeholder="Filtrar por nome, marca ou modelo" className="h-8 w-64 rounded-sm border border-ink-700 bg-ink-900 px-3 text-sm placeholder:text-fg-faint focus:border-emerald focus:outline-none" />
               {cat && <input type="hidden" name="categoria" value={cat} />}
             </form>
             <Link href={q ? `?q=${encodeURIComponent(q)}` : "?"} className={cn("rounded-sm border px-2.5 py-1 text-xs", !cat ? "border-emerald-line bg-emerald-soft text-emerald" : "border-ink-700 text-fg-muted hover:text-fg")}>Todos</Link>
@@ -81,7 +81,7 @@ async function DeviceList({ searchParams }: { searchParams: SP }) {
                       <CategoryTile category={d.category} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-fg">{d.name}</p>
-                        <p className="truncate font-mono text-[11.5px] text-fg-subtle">
+                        <p className="truncate font-mono text-xs text-fg-subtle">
                           {[DEVICE_CATEGORIES[d.category as keyof typeof DEVICE_CATEGORIES], d.brand, d.model].filter(Boolean).join(" · ")}
                           {d.parent_id && nameById.get(d.parent_id) ? ` · em ${nameById.get(d.parent_id)}` : ""}
                           {kids > 0 ? ` · ${kids} componente${kids > 1 ? "s" : ""}` : ""}
@@ -93,7 +93,7 @@ async function DeviceList({ searchParams }: { searchParams: SP }) {
                         {ws === "expiring" && <Badge tone="amber">Garantia {daysUntil(ends!)} d</Badge>}
                         {ws === "expired" && <Badge>Garantia vencida</Badge>}
                       </div>
-                      <span className="w-24 text-right font-mono text-[12.5px] text-fg-muted">{d.purchase_price != null ? formatMoney(d.purchase_price, d.currency) : "—"}</span>
+                      <span className="w-24 text-right font-mono text-sm text-fg-muted">{d.purchase_price != null ? formatMoney(d.purchase_price, d.currency) : "—"}</span>
                     </Link>
                   </li>
                 );

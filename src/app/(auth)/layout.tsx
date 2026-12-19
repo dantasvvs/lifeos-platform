@@ -10,14 +10,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="relative max-w-md">
           <p className="label mb-4">LIFEOS</p>
           <p className="text-[26px] font-semibold leading-snug tracking-tight">Você não precisa entender de tecnologia para administrar sua tecnologia.</p>
-          <ul className="mt-8 space-y-2 font-mono text-[12px] text-fg-subtle">
+          <ul className="mt-8 space-y-2 font-mono text-xs text-fg-subtle">
             <li>· inventário de equipamentos e componentes</li>
             <li>· garantias com alerta de vencimento</li>
             <li>· diagnóstico guiado e histórico</li>
             <li>· assistente que consulta seus dados</li>
           </ul>
         </div>
-        <p className="relative text-xs text-fg-faint">Technology. Organized. Intelligent.</p>
+        <p className="relative text-xs text-fg-faint">Seus dados ficam só na sua conta.</p>
       </aside>
       <main id="conteudo" className="flex flex-col px-6 py-10 sm:px-12">
         <Link href="/" className="mb-12 lg:hidden" aria-label="Voltar para a página inicial"><Logo /></Link>

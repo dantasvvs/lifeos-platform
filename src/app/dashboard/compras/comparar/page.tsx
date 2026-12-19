@@ -46,26 +46,26 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
         <form className="flex items-center gap-2">
           <input type="hidden" name="ids" value={ids.join(",")} />
           {savedId && <input type="hidden" name="salvo" value={savedId} />}
-          <label htmlFor="orcamento" className="text-[13px] text-fg-muted">Orçamento</label>
-          <select id="orcamento" name="orcamento" defaultValue={budget?.id ?? ""} className="h-8 rounded-sm border border-ink-700 bg-ink-900 px-2 text-[13px]">
+          <label htmlFor="orcamento" className="text-sm text-fg-muted">Orçamento</label>
+          <select id="orcamento" name="orcamento" defaultValue={budget?.id ?? ""} className="h-8 rounded-sm border border-ink-700 bg-ink-900 px-2 text-sm">
             <option value="">Nenhum</option>
             {(budgets ?? []).map((b) => <option key={b.id} value={b.id}>{b.name} · {formatMoney(b.amount)}</option>)}
           </select>
-          <button className="h-8 rounded-sm border border-ink-700 px-3 text-[13px] text-fg-muted hover:text-fg">Aplicar</button>
+          <button className="h-8 rounded-sm border border-ink-700 px-3 text-sm text-fg-muted hover:text-fg">Aplicar</button>
         </form>
         {saved.data ? (
-          <p className="text-[13px] text-fg-muted">Salva como <strong className="text-fg">{saved.data.title}</strong></p>
+          <p className="text-sm text-fg-muted">Salva como <strong className="text-fg">{saved.data.title}</strong></p>
         ) : (
           <form action={saveComparison.bind(null, ids)} className="flex items-center gap-2">
             <label htmlFor="ctitle" className="sr-only">Nome da comparação</label>
-            <Input id="ctitle" name="title" placeholder="Nome da comparação" className="h-8 w-56 text-[13px]" defaultValue={products.map((p) => p.name.split(" ").slice(0, 2).join(" ")).join(" vs ")} />
+            <Input id="ctitle" name="title" placeholder="Nome da comparação" className="h-8 w-56 text-sm" defaultValue={products.map((p) => p.name.split(" ").slice(0, 2).join(" ")).join(" vs ")} />
             <SubmitButton size="sm" variant="secondary">Salvar no histórico</SubmitButton>
           </form>
         )}
       </div>
 
       <div className="mb-8 overflow-x-auto rounded-md border border-line">
-        <div className="min-w-fit text-[13px]" role="table" aria-label="Comparação de produtos">
+        <div className="min-w-fit text-sm" role="table" aria-label="Comparação de produtos">
           <div className="grid border-b border-line bg-ink-900" style={{ gridTemplateColumns: cols }} role="row">
             <div className="px-4 py-3 text-fg-subtle" role="columnheader">Produto</div>
             {products.map((p, i) => {
@@ -73,7 +73,7 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
               return (
                 <div key={p.id} className="border-l border-line px-4 py-3" role="columnheader">
                   <p className="font-medium text-fg">{p.name}</p>
-                  <p className="text-[11.5px] text-fg-subtle">{p.brand ?? "—"}{p.target ? ` · para ${(p.target as { name: string }).name}` : ""}</p>
+                  <p className="text-xs text-fg-subtle">{p.brand ?? "—"}{p.target ? ` · para ${(p.target as { name: string }).name}` : ""}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     {s.cheapest && <Badge tone="emerald">Menor preço</Badge>}
                     {s.withinBudget === true && <Badge tone="emerald">Cabe no orçamento</Badge>}
@@ -88,7 +88,7 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
             {products.map((p, i) => (
               <div key={p.id} className={cn("border-l border-line px-4 py-2.5", result.summary[i].cheapest && "bg-emerald-soft")} role="cell">
                 <span className="font-mono">{formatMoney(p.price, p.currency)}</span>
-                <span className="block text-[10.5px] text-fg-faint">{p.price !== null ? `por você${p.store ? ` · ${p.store}` : ""}${p.price_checked_at ? ` · ${formatDate(p.price_checked_at)}` : ""}` : "não informado"}</span>
+                <span className="block text-xs text-fg-faint">{p.price !== null ? `por você${p.store ? ` · ${p.store}` : ""}${p.price_checked_at ? ` · ${formatDate(p.price_checked_at)}` : ""}` : "não informado"}</span>
               </div>
             ))}
           </div>
@@ -96,7 +96,7 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
             <div key={r.key} className="grid border-b border-line last:border-b-0" style={{ gridTemplateColumns: cols }} role="row">
               <div className="px-4 py-2.5 text-fg-subtle" role="rowheader">
                 {r.key}
-                {r.direction && <span className="ml-1.5 font-mono text-[10px] text-fg-faint">{r.direction === "higher" ? "↑ melhor" : "↓ melhor"}</span>}
+                {r.direction && <span className="ml-1.5 font-mono text-xs text-fg-faint">{r.direction === "higher" ? "↑ melhor" : "↓ melhor"}</span>}
               </div>
               {r.values.map((v, i) => (
                 <div key={i} className={cn("border-l border-line px-4 py-2.5 font-mono", r.best.includes(i) ? "bg-emerald-soft text-emerald" : v ? "text-fg" : "text-fg-faint")} role="cell">{v ?? "—"}</div>
@@ -108,13 +108,13 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
             {result.summary.map((s) => (
               <div key={s.id} className="border-l border-line px-4 py-3" role="cell">
                 <span className="font-mono text-fg">{s.wins}/{s.comparable}</span>
-                {s.valueIndex !== null && <span className="block text-[10.5px] text-fg-faint">{s.valueIndex} vantagens por R$ 1.000</span>}
+                {s.valueIndex !== null && <span className="block text-xs text-fg-faint">{s.valueIndex} vantagens por R$ 1.000</span>}
               </div>
             ))}
           </div>
         </div>
       </div>
-      <p className="mb-8 text-[12px] text-fg-subtle">
+      <p className="mb-8 text-xs text-fg-subtle">
         Destaques em verde indicam o melhor valor numérico em cada linha, comparando apenas especificações com o mesmo nome. A direção (↑/↓) é inferida pelo nome da característica. Para melhores resultados, use os mesmos nomes de especificação em todos os produtos. <Link href="/dashboard/compras" className="text-fg underline underline-offset-2">Editar produtos</Link>
       </p>
       <AIAnalysis ids={ids} budget={budget ? Number(budget.amount) : null} comparisonId={savedId} initial={saved.data?.ai_summary ?? null} />

@@ -88,7 +88,7 @@ export function Chat({
             {configured && (
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} onClick={() => send(s)} className="rounded-md border border-line px-3.5 py-2.5 text-left text-[13px] text-fg-muted transition-colors hover:border-ink-600 hover:text-fg">{s}</button>
+                  <button key={s} onClick={() => send(s)} className="rounded-md border border-line px-3.5 py-2.5 text-left text-sm text-fg-muted transition-colors hover:border-ink-600 hover:text-fg">{s}</button>
                 ))}
               </div>
             )}
@@ -103,7 +103,7 @@ export function Chat({
                 {m.tools && m.tools.length > 0 && (
                   <div className="mb-2 flex flex-wrap gap-1.5">
                     {Array.from(new Set(m.tools)).map((t) => (
-                      <span key={t} className="rounded-xs border border-ink-700 px-1.5 py-0.5 font-mono text-[10.5px] text-fg-subtle" title={t}>{toolLabels[t] ?? t}</span>
+                      <span key={t} className="rounded-xs border border-ink-700 px-1.5 py-0.5 font-mono text-xs text-fg-subtle" title={t}>{toolLabels[t] ?? t}</span>
                     ))}
                   </div>
                 )}
@@ -117,13 +117,13 @@ export function Chat({
         ))}
         {pending.filter((a) => a.status === "pending").map((a) => (
           <div key={a.id} className="flex flex-wrap items-center gap-3 rounded-md border border-amber/30 bg-amber-soft px-4 py-3">
-            <p className="flex-1 text-[13px] text-amber"><span className="font-medium">Ação proposta pela IA:</span> {a.summary}</p>
+            <p className="flex-1 text-sm text-amber"><span className="font-medium">Ação proposta pela IA:</span> {a.summary}</p>
             <Button size="sm" variant="primary" onClick={() => decide(a.id, "confirm")}><Check className="size-3.5" /> Confirmar</Button>
             <Button size="sm" variant="ghost" onClick={() => decide(a.id, "reject")}><X className="size-3.5" /> Recusar</Button>
           </div>
         ))}
         {busy && (
-          <div className="flex items-center gap-2 text-[13px] text-fg-subtle" role="status">
+          <div className="flex items-center gap-2 text-sm text-fg-subtle" role="status">
             <span className="size-1.5 animate-pulse-soft rounded-full bg-emerald" /> Consultando seus dados e preparando a resposta…
           </div>
         )}
@@ -152,7 +152,7 @@ export function Chat({
             <ArrowUp className="size-4" />
           </Button>
         </div>
-        <p className="mt-2 text-[11px] text-fg-faint">Enter envia · Shift+Enter quebra linha · A IA pode errar: confira informações importantes.</p>
+        <p className="mt-2 text-xs text-fg-faint">Enter envia · Shift+Enter quebra linha · A IA pode errar: confira informações importantes.</p>
       </form>
     </div>
   );
@@ -165,7 +165,7 @@ function Feedback({ id, initial, model }: { id: string; initial: number | null; 
     <div className="mt-2 flex items-center gap-1 text-fg-faint">
       <button onClick={() => give(1)} aria-label="Resposta útil" aria-pressed={v === 1} className={cn("grid size-6 place-items-center rounded-sm hover:bg-ink-800 hover:text-fg", v === 1 && "text-emerald")}><ThumbsUp className="size-3.5" /></button>
       <button onClick={() => give(-1)} aria-label="Resposta não útil" aria-pressed={v === -1} className={cn("grid size-6 place-items-center rounded-sm hover:bg-ink-800 hover:text-fg", v === -1 && "text-danger")}><ThumbsDown className="size-3.5" /></button>
-      {model && <span className="ml-1 font-mono text-[10px]">{model}</span>}
+      {model && <span className="ml-1 font-mono text-xs">{model}</span>}
     </div>
   );
 }

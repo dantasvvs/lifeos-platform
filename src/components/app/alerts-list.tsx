@@ -16,11 +16,11 @@ export function AlertsList({ items }: { items: AlertItem[] }) {
             <Bell className="mt-0.5 size-4 text-amber" strokeWidth={1.6} aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="text-sm">{a.href ? <a href={a.href} className="hover:underline">{a.title}</a> : a.title}</p>
-              <p className="font-mono text-[11.5px] text-fg-subtle">
+              <p className="font-mono text-xs text-fg-subtle">
                 {a.due_on ? `${formatDate(a.due_on)}${d !== null ? (d < 0 ? ` · há ${-d} d` : d === 0 ? " · hoje" : ` · em ${d} d`) : ""}` : "Sem data"}
                 {a.source === "ai" ? " · sugerido pela IA" : ""}
               </p>
-              {a.body && <p className="mt-0.5 text-[13px] text-fg-muted">{a.body}</p>}
+              {a.body && <p className="mt-0.5 text-sm text-fg-muted">{a.body}</p>}
             </div>
             {a.kind === "warranty" ? <Badge tone="amber">Garantia</Badge> : (
               <form action={dismissAlert.bind(null, a.id)}><button type="submit" className="text-xs text-fg-subtle hover:text-fg">Dispensar</button></form>
