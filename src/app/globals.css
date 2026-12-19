@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  LIFEOS design tokens
+  Graphite base, charcoal surfaces, emerald used only for action and state.
+*/
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink-950: #0b0c0d;   /* page */
+  --color-ink-900: #111314;   /* raised */
+  --color-ink-850: #16181a;   /* surface */
+  --color-ink-800: #1c1f21;   /* hover surface */
+  --color-ink-700: #272a2d;   /* strong border */
+  --color-ink-600: #34383b;
+  --color-line: #222527;      /* hairline */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-fg: #f3f4f3;
+  --color-fg-muted: #a6aba8;
+  --color-fg-subtle: #737975;
+  --color-fg-faint: #4f5451;
+
+  --color-emerald: #2fbf8a;
+  --color-emerald-strong: #1fa673;
+  --color-emerald-soft: #2fbf8a1f;
+  --color-emerald-line: #2fbf8a52;
+
+  --color-amber: #e0b15a;
+  --color-amber-soft: #e0b15a1c;
+  --color-danger: #e5675c;
+  --color-danger-soft: #e5675c1c;
+  --color-info: #8fb3d9;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --animate-fade-in: fade-in 180ms ease-out both;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.8; }
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.006em;
+}
+
+::selection {
+  background: var(--color-emerald-line);
+  color: var(--color-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-emerald);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Mono labels — the system's "metadata" voice */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
+}
+
+/* Grid rule used as the product's structural motif */
+.rule-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.prose-lifeos p { margin: 0 0 0.75em; }
+.prose-lifeos p:last-child { margin-bottom: 0; }
+.prose-lifeos ul, .prose-lifeos ol { margin: 0 0 0.75em; padding-left: 1.2em; }
+.prose-lifeos ul { list-style: disc; }
+.prose-lifeos ol { list-style: decimal; }
+.prose-lifeos li { margin: 0.2em 0; }
+.prose-lifeos strong { color: var(--color-fg); font-weight: 600; }
+.prose-lifeos code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-ink-800);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.prose-lifeos h3, .prose-lifeos h4 { font-weight: 600; margin: 1em 0 0.4em; color: var(--color-fg); }
+
+.legal h2 { font-size: 1.05rem; font-weight: 600; margin: 2.2rem 0 0.6rem; color: var(--color-fg); }
+.legal p, .legal li { color: var(--color-fg-muted); line-height: 1.7; }
+.legal ul { list-style: disc; padding-left: 1.2rem; margin: 0.5rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
