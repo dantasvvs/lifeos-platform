@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/supabase/server";
 import { documentMetaSchema, fieldErrors, ALLOWED_DOCUMENT_TYPES, MAX_DOCUMENT_BYTES } from "@/lib/validation";
 import { ownsPath } from "@/lib/storage";
 import { logActivity } from "@/lib/activity";
-import { PLANS, type PlanId } from "@/lib/constants";
+import { getPlan } from "@/lib/constants";
 
 export type DocState = { error?: string; success?: string; fields?: Record<string, string> } | null;
 
@@ -30,7 +30,7 @@ export async function createDocument(_prev: DocState, formData: FormData): Promi
     supabase.from("documents").select("size_bytes"),
   ]);
   const usedMb = (sizes ?? []).reduce((s, d) => s + Number(d.size_bytes ?? 0), 0) / 1048576;
-  const limitMb = PLANS[(profile?.plan ?? "free") as PlanId].storageMb;
+  const limitMb = getPlan(profile?.plan).storageMb;
   if (usedMb + size / 1048576 > limitMb) {
     await supabase.storage.from("documents").remove([path]);
     return { error: `Limite de armazenamento do plano atingido (${limitMb} MB).` };

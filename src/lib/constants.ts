@@ -83,3 +83,22 @@ export const PLANS = {
   business: { name: "Equipe", aiRequestsPerMonth: 6000, storageMb: 25000, devices: 5000 },
 } as const;
 export type PlanId = keyof typeof PLANS;
+
+/** Internal plan for the platform owner. Not listed publicly; assignable only from the database. */
+export const OWNER_PLAN = {
+  name: "Dono",
+  aiRequestsPerMonth: Number.POSITIVE_INFINITY,
+  storageMb: Number.POSITIVE_INFINITY,
+  devices: Number.POSITIVE_INFINITY,
+} as const;
+
+export type Plan = { name: string; aiRequestsPerMonth: number; storageMb: number; devices: number };
+
+export function getPlan(id: string | null | undefined): Plan {
+  if (id === "owner") return OWNER_PLAN;
+  return PLANS[(id ?? "free") as PlanId] ?? PLANS.free;
+}
+
+export function isUnlimited(n: number) {
+  return !Number.isFinite(n);
+}

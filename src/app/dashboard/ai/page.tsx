@@ -7,7 +7,7 @@ import { PageHeader, Skeleton } from "@/components/ui/misc";
 import { ButtonLink } from "@/components/ui/button";
 import { getAIStatus } from "@/lib/ai/provider";
 import { TOOL_LABELS } from "@/lib/ai/tools";
-import { PLANS, type PlanId } from "@/lib/constants";
+import { getPlan, isUnlimited } from "@/lib/constants";
 import { formatDateTime, cn } from "@/lib/utils";
 import { Chat, type ChatMsg, type PendingAction } from "./chat";
 import { deleteConversation } from "./actions";
@@ -30,7 +30,8 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
     supabase.from("ai_usage").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", monthStart.toISOString()),
   ]);
   const status = getAIStatus();
-  const limit = PLANS[(profile?.plan ?? "free") as PlanId].aiRequestsPerMonth;
+  const limit = getPlan(profile?.plan).aiRequestsPerMonth;
+  const unlimited = isUnlimited(limit);
   const current = (conversations ?? []).find((c) => c.id === convId);
   const messages: ChatMsg[] = ((msgs.data ?? []) as Array<{ id: string; role: "user" | "assistant"; content: string; tool_calls: string[] | null; model: string | null; feedback: number | null }>)
     .map((m) => ({ id: m.id, role: m.role, content: m.content, tools: m.tool_calls, model: m.model, feedback: m.feedback }));
@@ -54,10 +55,10 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
         )}
         <div className="mt-6 border-t border-line pt-4">
           <p className="label mb-2">Consumo do mês</p>
-          <div className="h-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={used ?? 0} aria-valuemax={limit} aria-valuemin={0} aria-label="Solicitações de IA usadas">
-            <div className="h-full bg-emerald" style={{ width: `${Math.min(100, ((used ?? 0) / limit) * 100)}%` }} />
+          <div className="h-1 overflow-hidden rounded-full bg-ink-700" role="progressbar" aria-valuenow={used ?? 0} aria-valuemax={unlimited ? undefined : limit} aria-valuemin={0} aria-label="Solicitações de IA usadas">
+            <div className="h-full bg-emerald" style={{ width: unlimited ? "0%" : `${Math.min(100, ((used ?? 0) / limit) * 100)}%` }} />
           </div>
-          <p className="mt-1.5 font-mono text-[11px] text-fg-subtle">{used ?? 0} / {limit} solicitações</p>
+          <p className="mt-1.5 font-mono text-[11px] text-fg-subtle">{unlimited ? `${used ?? 0} solicitações · sem limite` : `${used ?? 0} / ${limit} solicitações`}</p>
           {status.primary && <p className="mt-3 text-[11px] text-fg-faint">Modelo: {status.primary.provider} · {status.primary.model}{status.fallback ? ` (reserva: ${status.fallback.provider})` : ""}</p>}
           <Link href="/dashboard/configuracoes/ia" className="mt-3 inline-flex items-center gap-1 text-[12px] text-fg-muted hover:text-fg"><Settings2 className="size-3" /> Permissões e memórias</Link>
         </div>

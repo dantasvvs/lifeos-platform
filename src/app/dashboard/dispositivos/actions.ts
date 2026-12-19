@@ -6,7 +6,7 @@ import { deviceSchema, maintenanceSchema, fieldErrors } from "@/lib/validation";
 import { parseSpecs } from "@/lib/utils";
 import { ownsPath } from "@/lib/storage";
 import { logActivity } from "@/lib/activity";
-import { PLANS, type PlanId } from "@/lib/constants";
+import { getPlan } from "@/lib/constants";
 
 export type FormState = { error?: string; success?: string; fields?: Record<string, string> } | null;
 
@@ -35,7 +35,7 @@ export async function createDevice(_prev: FormState, formData: FormData): Promis
     supabase.from("profiles").select("plan").eq("id", user.id).single(),
     supabase.from("devices").select("id", { count: "exact", head: true }),
   ]);
-  const limit = PLANS[(profile?.plan ?? "free") as PlanId].devices;
+  const limit = getPlan(profile?.plan).devices;
   if ((count ?? 0) >= limit) return { error: `Seu plano permite até ${limit} equipamentos.` };
 
   const imagePath = String(formData.get("image_path") ?? "") || null;

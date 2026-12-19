@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { requireUser } from "@/lib/supabase/server";
 import { PageHeader, Section, Skeleton, KeyValue, Badge } from "@/components/ui/misc";
 import { getAIStatus } from "@/lib/ai/provider";
-import { PLANS, type PlanId } from "@/lib/constants";
+import { getPlan, isUnlimited } from "@/lib/constants";
 import { formatDateTime } from "@/lib/utils";
 import { AISettingsForm, MemoryForm } from "../forms";
 import { deleteMemory } from "../actions";
@@ -21,7 +21,7 @@ async function Content() {
     supabase.from("ai_usage").select("task,model,prompt_tokens,completion_tokens,success,created_at").gte("created_at", monthStart.toISOString()).order("created_at", { ascending: false }).limit(200),
   ]);
   const status = getAIStatus();
-  const plan = PLANS[(p?.plan ?? "free") as PlanId];
+  const plan = getPlan(p?.plan);
   const rows = usage ?? [];
   const tokens = rows.reduce((s, r) => s + r.prompt_tokens + r.completion_tokens, 0);
 
@@ -33,7 +33,7 @@ async function Content() {
             ["Situação", status.configured ? <Badge key="s" tone="emerald">Configurado</Badge> : <Badge key="s" tone="amber">Pendente</Badge>],
             ["Provedor principal", status.primary ? `${status.primary.provider} · ${status.primary.model}` : "—"],
             ["Reserva (fallback)", status.fallback ? `${status.fallback.provider} · ${status.fallback.model}` : "Não configurada"],
-            ["Limite do plano", `${plan.aiRequestsPerMonth} solicitações/mês`],
+            ["Limite do plano", isUnlimited(plan.aiRequestsPerMonth) ? "Sem limite" : `${plan.aiRequestsPerMonth} solicitações/mês`],
           ]} />
         </div>
       </Section>

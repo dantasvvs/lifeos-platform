@@ -39,6 +39,7 @@ Tabelas principais: `profiles`, `devices` (com `parent_id` para componentes), `m
 - **Storage privado**: buckets `documents` e `device-images` só aceitam arquivos na pasta `<user_id>/`; o download usa URLs assinadas de curta duração.
 - **Funções** `security definer` têm `search_path` fixo e execução revogada de `anon`/`authenticated` quando não são chamadas pelo cliente.
 - **Cabeçalhos**: `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS; `noindex` em `/dashboard`.
+- **Plano protegido**: o gatilho `protect_profile_plan` impede que o próprio usuário altere a coluna `plan`; ela só muda por SQL com papel privilegiado. O plano interno `owner` (Dono) não tem limites e não aparece nas páginas públicas. Para atribuir: `update public.profiles set plan = 'owner' where id = (select id from auth.users where email = '<e-mail>');`
 - **Redirecionamentos** pós-login passam por `safeNext`, que bloqueia destinos externos.
 - **Exportação e exclusão**: o usuário baixa todos os seus dados em JSON e pode apagar tudo (confirmação digitada).
 

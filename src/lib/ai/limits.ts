@@ -1,14 +1,14 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { PLANS, type PlanId } from "@/lib/constants";
+import { getPlan, isUnlimited } from "@/lib/constants";
 import type { AITask, ProviderId } from "./provider";
 
 const PER_MINUTE = 8;
 
 export async function checkAIQuota(supabase: SupabaseClient, userId: string) {
   const { data: profile } = await supabase.from("profiles").select("plan").eq("id", userId).single();
-  const plan = (profile?.plan ?? "free") as PlanId;
-  const limit = PLANS[plan]?.aiRequestsPerMonth ?? PLANS.free.aiRequestsPerMonth;
+  const limit = getPlan(profile?.plan).aiRequestsPerMonth;
+  const unlimited = isUnlimited(limit);
 
   const monthStart = new Date();
   monthStart.setUTCDate(1);
@@ -23,7 +23,7 @@ export async function checkAIQuota(supabase: SupabaseClient, userId: string) {
   ]);
 
   const used = monthCount ?? 0;
-  if ((minuteCount ?? 0) >= PER_MINUTE) {
+  if (!unlimited && (minuteCount ?? 0) >= PER_MINUTE) {
     return { ok: false as const, reason: "Muitas solicitações em sequência. Aguarde um minuto.", used, limit };
   }
   if (used >= limit) {
