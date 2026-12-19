@@ -18,7 +18,7 @@ Defina `AI_PROVIDER` e a chave correspondente apenas no servidor:
 
 | Provedor | `AI_PROVIDER` | Chave | Modelo padrão |
 | --- | --- | --- | --- |
-| Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-2.5-flash` |
+| Google Gemini | `gemini` | `GEMINI_API_KEY` | `gemini-3.5-flash-lite` |
 | Groq | `groq` | `GROQ_API_KEY` | `openai/gpt-oss-120b` |
 | OpenRouter | `openrouter` | `OPENROUTER_API_KEY` | `google/gemini-2.5-flash` |
 | Vercel AI Gateway | `gateway` | `AI_GATEWAY_API_KEY` | `google/gemini-2.5-flash` |

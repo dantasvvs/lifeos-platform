@@ -53,7 +53,7 @@ export const PROVIDERS: Record<ProviderId, ProviderSpec> = {
     label: "Google Gemini",
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
     keyEnv: "GEMINI_API_KEY",
-    defaultModel: "gemini-2.5-flash",
+    defaultModel: "gemini-3.5-flash-lite",
   },
   groq: {
     label: "Groq",
