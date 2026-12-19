@@ -13,6 +13,7 @@ const NAV = [
   { href: "/planos", label: "Planos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/contato", label: "Contato" },
+  { href: "/conheca", label: "Conheça" },
 ];
 
 export function SiteHeader() {
@@ -24,7 +25,7 @@ export function SiteHeader() {
         <Link href="/" aria-label="LIFEOS — página inicial" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -42,13 +43,13 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <ButtonLink href="/login" variant="ghost" size="sm">Entrar</ButtonLink>
           <ButtonLink href="/cadastro" variant="primary" size="sm">Criar conta</ButtonLink>
         </div>
         <button
           type="button"
-          className="grid size-9 place-items-center rounded-md text-fg-muted hover:bg-ink-800 md:hidden"
+          className="grid size-9 place-items-center rounded-md text-fg-muted hover:bg-ink-800 lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -58,7 +59,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav id="menu-mobile" aria-label="Principal (mobile)" className="border-t border-line px-5 pb-5 md:hidden">
+        <nav id="menu-mobile" aria-label="Principal (mobile)" className="border-t border-line px-5 pb-5 lg:hidden">
           <ul className="divide-y divide-line">
             {NAV.map((n) => (
               <li key={n.href}>

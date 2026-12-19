@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 
 const COLS = [
-  { title: "Produto", links: [["Funcionalidades", "/funcionalidades"], ["Planos", "/planos"], ["Segurança", "/seguranca"], ["Criar conta", "/cadastro"]] },
+  { title: "Produto", links: [["Conheça o LIFEOS", "/conheca"], ["Funcionalidades", "/funcionalidades"], ["Planos", "/planos"], ["Segurança", "/seguranca"], ["Criar conta", "/cadastro"]] },
   { title: "Empresa", links: [["Sobre", "/sobre"], ["Contato", "/contato"]] },
   { title: "Legal", links: [["Privacidade", "/privacidade"], ["Termos de uso", "/termos"]] },
 ] as const;

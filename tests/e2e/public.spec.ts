@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const PAGES = ["/", "/sobre", "/funcionalidades", "/seguranca", "/planos", "/contato", "/login", "/cadastro", "/recuperar-senha", "/privacidade", "/termos"];
+const PAGES = ["/", "/sobre", "/funcionalidades", "/seguranca", "/planos", "/contato", "/conheca", "/login", "/cadastro", "/recuperar-senha", "/privacidade", "/termos"];
 
 for (const path of PAGES) {
   test(`public page ${path} renders without console errors`, async ({ page }) => {

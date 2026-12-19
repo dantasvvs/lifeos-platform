@@ -1,0 +1,138 @@
+"use client";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import type { CharacterSignals, Mode } from "./signals";
+import { nowSeconds } from "./signals";
+
+// The 3D bundle (three.js + the scene) loads only in the browser, after the page.
+const Scene = dynamic(() => import("./scene"), { ssr: false, loading: () => null });
+
+class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: unknown) { console.warn("[conheca] 3D scene disabled:", error); }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
+
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+interface Props {
+  signals: React.RefObject<CharacterSignals>;
+  version: number;
+  reducedMotion: boolean;
+  panelSide: "right" | "below";
+  onSelectMode: (mode: Mode) => void;
+  onPoke: () => void;
+}
+
+type Support = "checking" | "webgl" | "none";
+
+export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode, onPoke }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [support, setSupport] = useState<Support>("checking");
+  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [pageShown, setPageShown] = useState(true);
+
+  useEffect(() => {
+    // Feature detection has to run in the browser; this is its only effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSupport(hasWebGL() ? "webgl" : "none");
+  }, []);
+
+  // Stop rendering when the stage is off screen or the tab is hidden.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    const onVis = () => setPageShown(document.visibilityState === "visible");
+    document.addEventListener("visibilitychange", onVis);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", onVis); };
+  }, []);
+
+  // The character follows the cursor (or finger) anywhere on the page.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = box.current;
+      const s = signals.current;
+      if (!el || !s) return;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height * 0.38; // roughly the head
+      const spanX = Math.max(window.innerWidth / 2, 320);
+      const spanY = Math.max(window.innerHeight / 2, 320);
+      s.pointer.x = Math.max(-1, Math.min(1, (e.clientX - cx) / spanX));
+      s.pointer.y = Math.max(-1, Math.min(1, -(e.clientY - cy) / spanY));
+      s.pointer.movedAt = nowSeconds();
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onMove);
+    };
+  }, [signals]);
+
+  const onReady = useCallback(() => setReady(true), []);
+  const showPoster = support !== "webgl" || !ready;
+
+  const poster = (
+    <Image
+      src="/lumi/poster.png"
+      alt=""
+      fill
+      priority
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      className="object-contain object-bottom"
+    />
+  );
+
+  return (
+    <div ref={box} className="relative h-full w-full">
+      {/* Studio floor glow behind the character */}
+      <div className="pointer-events-none absolute inset-x-[8%] bottom-[6%] top-[10%] rounded-full bg-[radial-gradient(closest-side,var(--color-emerald-soft),transparent)] opacity-80" aria-hidden />
+
+      <div className={`absolute inset-0 transition-opacity duration-700 ${showPoster ? "opacity-100" : "opacity-0"}`} aria-hidden>
+        {poster}
+      </div>
+
+      {support === "webgl" && (
+        <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+          <SceneBoundary fallback={null}>
+            <Scene
+              signals={signals}
+              version={version}
+              active={visible && pageShown}
+              reducedMotion={reducedMotion}
+              panelSide={panelSide}
+              onSelectMode={onSelectMode}
+              onPoke={onPoke}
+              onReady={onReady}
+            />
+          </SceneBoundary>
+        </div>
+      )}
+
+      <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-xs text-fg-subtle lg:bottom-6">
+        {support === "webgl" && ready
+          ? "Este é o Lumi, o mascote do LIFEOS. Toque nas luzes do peito dele para trocar de seção."
+          : "Este é o Lumi, o mascote do LIFEOS."}
+      </p>
+
+      {support === "webgl" && !ready && (
+        <p className="absolute bottom-3 left-1/2 -translate-x-1/2 font-mono text-2xs uppercase tracking-wider text-fg-subtle" role="status">
+          Carregando o Lumi…
+        </p>
+      )}
+    </div>
+  );
+}

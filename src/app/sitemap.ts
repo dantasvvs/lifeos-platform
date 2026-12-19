@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { publicEnv } from "@/lib/env";
 
-const PAGES = ["", "/sobre", "/funcionalidades", "/seguranca", "/planos", "/contato", "/cadastro", "/login", "/privacidade", "/termos"];
+const PAGES = ["", "/sobre", "/funcionalidades", "/seguranca", "/planos", "/conheca", "/contato", "/cadastro", "/login", "/privacidade", "/termos"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((p) => ({
