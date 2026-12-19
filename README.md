@@ -2,6 +2,8 @@
 
 Plataforma inteligente de gestão tecnológica pessoal e profissional.
 
+**Acesse:** [lifeos-platform-blond.vercel.app](https://lifeos-platform-blond.vercel.app)
+
 O LIFEOS registra os equipamentos e componentes de uma pessoa, guarda notas fiscais e garantias com alertas de vencimento, compara produtos antes da compra, conduz diagnósticos de problemas e oferece um assistente de IA que consulta esses dados — com permissões definidas pelo usuário e confirmação explícita antes de qualquer alteração.
 
 ## Módulos
