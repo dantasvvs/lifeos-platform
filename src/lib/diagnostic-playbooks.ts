@@ -1,0 +1,12 @@
+/** Static, non-AI first checks per category. Shown as a base checklist; never presented as AI output. */
+export const PLAYBOOKS: Record<string, string[]> = {
+  computer: ["Reinicie o computador completamente (Desligar, aguardar 30 s, ligar).", "Verifique cabos de energia e vídeo, e se há luzes ou bipes ao ligar.", "Anote mensagens de erro exatamente como aparecem.", "Lembre-se do que mudou recentemente: atualização, programa novo ou peça trocada."],
+  windows: ["Reinicie o Windows e verifique se o problema persiste.", "Abra Configurações › Windows Update e instale atualizações pendentes.", "Verifique o Gerenciador de Tarefas (Ctrl+Shift+Esc) para uso alto de CPU, memória ou disco.", "Anote códigos de erro (ex.: 0x80070005) se aparecerem."],
+  smartphone: ["Reinicie o aparelho.", "Verifique espaço livre de armazenamento (ideal: mais de 10%).", "Confira se o sistema e os aplicativos estão atualizados.", "Observe se o problema ocorre em um aplicativo específico ou no aparelho todo."],
+  internet: ["Desligue o modem/roteador da tomada por 30 segundos e ligue novamente.", "Teste em outro dispositivo para saber se o problema é geral.", "Verifique as luzes do modem (internet/PON/LOS).", "Se possível, teste com cabo de rede diretamente no roteador."],
+  wifi: ["Aproxime o dispositivo do roteador e teste novamente.", "Esqueça a rede e conecte-se outra vez.", "Verifique se outros dispositivos conectam na mesma rede.", "Veja se o roteador oferece redes 2,4 GHz e 5 GHz e teste ambas."],
+  peripheral: ["Reconecte o dispositivo em outra porta USB ou refaça o pareamento Bluetooth.", "Teste o periférico em outro computador.", "Troque pilhas/baterias ou recarregue, se aplicável.", "Verifique se há driver ou software do fabricante a instalar."],
+  app: ["Feche completamente o aplicativo e abra novamente.", "Atualize o aplicativo.", "Limpe o cache do aplicativo (ou reinstale, após confirmar que seus dados estão salvos).", "Anote a mensagem de erro e o momento exato em que ocorre."],
+  game: ["Verifique os requisitos mínimos do jogo em relação ao seu equipamento.", "Atualize o driver da placa de vídeo pelo site do fabricante.", "Verifique a integridade dos arquivos pelo launcher (Steam, Epic, etc.).", "Feche programas em segundo plano e teste novamente."],
+  software: ["Reinicie o computador e abra o programa novamente.", "Verifique se há atualização do programa.", "Execute como administrador, se fizer sentido para o programa.", "Anote a versão do programa e a mensagem de erro."],
+};
