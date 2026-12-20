@@ -45,7 +45,11 @@ const REST_R: ArmPose = { z: 0.06, x: 0, fz: -0.12 };
 const easeOut = (p: number) => 1 - (1 - p) ** 3;
 
 export function Character({ signals, version, reducedMotion, panelSide, onSelectMode, onPoke, onReady }: Props) {
-  const { scene } = useGLTF(CHARACTER_URL, false);
+  const { scene: cached } = useGLTF(CHARACTER_URL, false);
+  // Each Lumi on screen gets its own copy of the node tree (geometry is shared).
+  // Using the cached scene directly breaks on client navigation: the page being
+  // left unmounts it and takes it away from the page being opened.
+  const scene = useMemo(() => cached.clone(true), [cached]);
   const invalidate = useThree((s) => s.invalidate);
 
   const parts = useMemo<Parts>(() => {
@@ -298,7 +302,7 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
 
   useEffect(() => () => { document.body.style.cursor = ""; }, []);
 
-  return <primitive object={scene} onPointerMove={onPointerMove} onPointerOut={onPointerOut} onClick={onClick} />;
+  return <primitive object={scene} dispose={null} onPointerMove={onPointerMove} onPointerOut={onPointerOut} onClick={onClick} />;
 }
 
 useGLTF.preload(CHARACTER_URL, false);
