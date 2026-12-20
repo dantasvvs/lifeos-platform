@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
 import { LumiGreeter } from "@/components/lumi/lumi-greeter";
 import { POSE_SRC, lookFor, type StageMood } from "@/components/lumi/tips";
+import { useLumiMoodOverride } from "@/components/lumi/lumi-bus";
 import { cn } from "@/lib/utils";
 
 /** True from the md breakpoint up; false on the server and on phones. */
@@ -22,11 +23,12 @@ function useWide() {
 export function PageLumi({ mood, className, sizes = "240px", still = false }: { mood?: StageMood; className?: string; sizes?: string; still?: boolean }) {
   const look = lookFor(usePathname());
   const wide = useWide();
+  const override = useLumiMoodOverride();
   const poster = POSE_SRC[look.pose].full;
   return (
     <div className={cn("relative", className)}>
       {wide && !still ? (
-        <LumiGreeter mood={mood ?? look.mood} tint={look.tone} poster={poster} className="absolute inset-0" />
+        <LumiGreeter mood={override ?? mood ?? look.mood} tint={look.tone} poster={poster} className="absolute inset-0" />
       ) : (
         <Image src={poster} alt="" fill sizes={sizes} className="lumi-float object-contain object-bottom" />
       )}

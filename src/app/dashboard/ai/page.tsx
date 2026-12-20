@@ -38,7 +38,7 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
 
   return (
     <div className="grid gap-8 lg:grid-cols-[230px_1fr]">
-      <aside className="order-2 lg:order-1">
+      <aside className="order-2 lg:sticky lg:top-6 lg:order-1 lg:self-start">
         <ButtonLink href="/dashboard/ai" size="sm" className="mb-4 w-full"><Plus className="size-3.5" /> Nova conversa</ButtonLink>
         <h2 className="label mb-2">Histórico</h2>
         {(conversations ?? []).length === 0 ? <p className="text-sm text-fg-subtle">Suas conversas ficam salvas aqui.</p> : (
@@ -63,7 +63,7 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
           <Link href="/dashboard/configuracoes/ia" className="mt-3 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg"><Settings2 className="size-3" /> Permissões e memórias</Link>
         </div>
       </aside>
-      <div className="order-1 min-w-0 lg:order-2">
+      <div className="order-1 mx-auto w-full min-w-0 max-w-[52rem] lg:order-2">
         {!status.configured && (
           <div className="mb-6 rounded-md border border-amber/30 bg-amber-soft px-4 py-3 text-sm text-amber" role="status">
             <p className="font-medium">Configuração pendente</p>
