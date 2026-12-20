@@ -7,6 +7,12 @@
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
+
+  /* Paper: receipts, invoices and warranty cards are physical things. */
+  --color-paper: #e9e3d4;
+  --color-paper-ink: #2a2721;
+  --color-paper-muted: #6b6457;
 
   --color-ink-950: #0b0c0d;   /* page */
   --color-ink-900: #111314;   /* raised */
@@ -122,6 +128,55 @@ body {
 .legal h2 { font-size: 1.05rem; font-weight: 600; margin: 2.2rem 0 0.6rem; color: var(--color-fg); }
 .legal p, .legal li { color: var(--color-fg-muted); line-height: 1.7; }
 .legal ul { list-style: disc; padding-left: 1.2rem; margin: 0.5rem 0; }
+
+/*
+  Signed-in app. A lighter graphite than the public site (a workbench, not a
+  void), sentence-case labels, and figures set in the text face with tabular
+  digits instead of the monospace "metadata voice".
+*/
+.app-shell {
+  --color-ink-950: #141618;
+  --color-ink-900: #191c1e;
+  --color-ink-850: #1e2124;
+  --color-ink-800: #25292c;
+  --color-ink-700: #303538;
+  --color-line: #272b2e;
+  background: var(--color-ink-950);
+}
+.app-shell .label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-fg-muted);
+}
+.app-shell .font-mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.app-shell :is(code, kbd, pre) { font-family: var(--font-mono); }
+.app-rail { background: #0f1112; }
+/* Softer corners inside the app: containers read as objects, not table cells. */
+.app-shell .rounded-md { border-radius: 0.875rem; }
+.app-shell .rounded-sm { border-radius: 0.5rem; }
+.app-shell .ui-badge {
+  height: 1.375rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@keyframes lumi-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.lumi-float { animation: lumi-float 4.2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

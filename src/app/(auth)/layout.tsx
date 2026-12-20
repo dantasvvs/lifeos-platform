@@ -1,27 +1,22 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { AuthLumiCompact, AuthLumiStage } from "@/components/lumi/auth-lumi";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1fr_minmax(0,560px)]">
-      <aside className="relative hidden overflow-hidden border-r border-line bg-ink-900 lg:flex lg:flex-col lg:justify-between lg:p-10">
-        <div className="rule-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(circle_at_30%_40%,black,transparent_70%)]" aria-hidden />
+    <div className="app-shell grid min-h-dvh lg:grid-cols-[1fr_minmax(0,560px)]">
+      <aside className="app-rail relative hidden overflow-hidden border-r border-line lg:flex lg:flex-col lg:p-10">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(60%_50%_at_50%_100%,rgba(47,191,138,0.08),transparent)]" aria-hidden />
         <Link href="/" className="relative" aria-label="Voltar para a página inicial"><Logo /></Link>
-        <div className="relative max-w-md">
-          <p className="label mb-4">LIFEOS</p>
-          <p className="text-[26px] font-semibold leading-snug tracking-tight">Você não precisa entender de tecnologia para administrar sua tecnologia.</p>
-          <ul className="mt-8 space-y-2 font-mono text-xs text-fg-subtle">
-            <li>· inventário de equipamentos e componentes</li>
-            <li>· garantias com alerta de vencimento</li>
-            <li>· diagnóstico guiado e histórico</li>
-            <li>· assistente que consulta seus dados</li>
-          </ul>
-        </div>
-        <p className="relative text-xs text-fg-faint">Seus dados ficam só na sua conta.</p>
+        <AuthLumiStage />
+        <p className="relative text-sm text-fg-subtle">Seus dados ficam só na sua conta.</p>
       </aside>
       <main id="conteudo" className="flex flex-col px-6 py-10 sm:px-12">
-        <Link href="/" className="mb-12 lg:hidden" aria-label="Voltar para a página inicial"><Logo /></Link>
-        <div className="mx-auto my-auto w-full max-w-sm">{children}</div>
+        <Link href="/" className="mb-10 lg:hidden" aria-label="Voltar para a página inicial"><Logo /></Link>
+        <div className="mx-auto my-auto w-full max-w-sm">
+          <AuthLumiCompact />
+          {children}
+        </div>
       </main>
     </div>
   );

@@ -31,11 +31,20 @@ interface Props {
   panelSide: "right" | "below";
   onSelectMode: (mode: Mode) => void;
   onPoke: () => void;
+  /** Text under the character: with 3D running, and as a static image. null hides it. */
+  caption?: { live: string; still: string } | null;
+  /** Image shown while the 3D loads and when WebGL is missing. */
+  poster?: string;
 }
+
+const DEFAULT_CAPTION = {
+  live: "Este é o Lumi, o mascote do LIFEOS. Toque nas luzes do peito dele para trocar de seção.",
+  still: "Este é o Lumi, o mascote do LIFEOS.",
+};
 
 type Support = "checking" | "webgl" | "none";
 
-export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode, onPoke }: Props) {
+export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode, onPoke, caption = DEFAULT_CAPTION, poster: posterSrc = "/lumi/poster.png" }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [support, setSupport] = useState<Support>("checking");
   const [ready, setReady] = useState(false);
@@ -87,7 +96,7 @@ export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode
 
   const poster = (
     <Image
-      src="/lumi/poster.png"
+      src={posterSrc}
       alt=""
       fill
       priority
@@ -122,14 +131,14 @@ export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode
         </div>
       )}
 
-      <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-xs text-fg-subtle lg:bottom-6">
-        {support === "webgl" && ready
-          ? "Este é o Lumi, o mascote do LIFEOS. Toque nas luzes do peito dele para trocar de seção."
-          : "Este é o Lumi, o mascote do LIFEOS."}
-      </p>
+      {caption && (
+        <p className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-xs text-fg-subtle lg:bottom-6">
+          {support === "webgl" && ready ? caption.live : caption.still}
+        </p>
+      )}
 
       {support === "webgl" && !ready && (
-        <p className="absolute bottom-3 left-1/2 -translate-x-1/2 font-mono text-2xs uppercase tracking-wider text-fg-subtle" role="status">
+        <p className="absolute bottom-3 left-1/2 -translate-x-1/2 text-xs text-fg-subtle" role="status">
           Carregando o Lumi…
         </p>
       )}

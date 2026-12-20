@@ -9,7 +9,7 @@ export async function UserMenu() {
   const initials = name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   return (
     <div className="flex items-center gap-2.5 px-2 py-1">
-      <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-ink-700 font-mono text-xs text-fg" aria-hidden>{initials}</span>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-soft text-xs font-semibold text-emerald" aria-hidden>{initials}</span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm text-fg">{name}</p>
         <p className="truncate text-xs text-fg-subtle">{user.email}</p>

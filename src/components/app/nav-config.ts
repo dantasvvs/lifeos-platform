@@ -16,7 +16,7 @@ export const NAV_GROUPS = [
     { href: "/dashboard/documentos", label: "Documentos", icon: FileText, indent: true },
     { href: "/dashboard/garantias", label: "Garantias", icon: BadgeCheck, indent: true },
   ] },
-  { label: "Em desenvolvimento", items: [
+  { label: "Em breve", items: [
     { href: "/dashboard/servicos", label: "Digital Hub", icon: Globe, planned: true },
     { href: "/dashboard/monitor", label: "Monitor", icon: Activity, planned: true },
     { href: "/dashboard/insights", label: "Insights", icon: LineChart, planned: true },

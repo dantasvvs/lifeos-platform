@@ -68,7 +68,7 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
   useEffect(() => { invalidate(); }, [version, invalidate]);
 
   // Animation memory that should not trigger renders.
-  const anim = useRef({ nextBlink: 2, blinkStart: -1, double: false, eyeColor: new THREE.Color(MODE_META.sobre.color), lastHover: false });
+  const anim = useRef({ nextBlink: 2, blinkStart: -1, double: false, eyeColor: new THREE.Color(MODE_META.sobre.color), lastHover: false, raise: 0 });
   const tmpColor = useMemo(() => new THREE.Color(), []);
 
   useFrame((_, rawDt) => {
@@ -130,9 +130,19 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
     const sincePoke = t - s.pokeAt;
     const happy = s.mood === "happy" ? t - s.moodAt : sincePoke;
     if (!still && happy < 0.7) lift += Math.sin(easeOut(happy / 0.7) * Math.PI) * 0.22;
-    const waving = !still && (s.mood === "happy" ? t - s.moodAt < 1.8 : sincePoke < 1.4 && s.pokeCount % 2 === 0);
-    const armTarget = waving ? 2.35 + Math.sin(t * 11) * 0.28 : p.armR.rotation.z;
-    p.armR.rotation.z = damp(p.armR.rotation.z, armTarget, waving ? 9 : 5, dt);
+    // "waving" greets in bursts: about 3.4 s of waving every 6.5 s.
+    const greeting = s.mood === "waving" && (t - s.moodAt) % 6.5 < 3.4;
+    const waving = !still && (greeting || (s.mood === "happy" ? t - s.moodAt < 1.8 : sincePoke < 1.4 && s.pokeCount % 2 === 0));
+    if (still && s.mood === "waving") {
+      // Reduced motion: a raised hand instead of a moving one.
+      p.armR.rotation.z = 2.35;
+    } else {
+      // How far the arm is raised (0 to 1) lives across frames; the idle sway above
+      // resets the rotation every frame, so the wave is blended on top of it.
+      a.raise = damp(a.raise, waving ? 1 : 0, waving ? 7 : 4, dt);
+      const up = 2.35 + Math.sin(t * 11) * 0.28 * a.raise;
+      p.armR.rotation.z += (up - p.armR.rotation.z) * a.raise;
+    }
     if (!still && s.pokeCount % 2 === 1 && sincePoke < 0.9) {
       // Odd pokes: a quick, slightly embarrassed head shake.
       p.head.rotation.y += Math.sin((sincePoke / 0.9) * Math.PI * 4) * 0.18 * (1 - sincePoke / 0.9);
@@ -156,7 +166,7 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
         }
       }
     }
-    if (s.mood === "happy" && t - s.moodAt < 2.4) { eyeScaleY = Math.min(eyeScaleY, 0.38); eyeScaleX = 1.15; }
+    if ((s.mood === "happy" && t - s.moodAt < 2.4) || greeting) { eyeScaleY = Math.min(eyeScaleY, 0.38); eyeScaleX = 1.15; }
     if (s.mood === "confused") eyeScaleY = Math.min(eyeScaleY, 0.7);
     if (s.mood === "thinking") eyeScaleY = Math.min(eyeScaleY, 0.8);
     p.eyeL.scale.y = damp(p.eyeL.scale.y, eyeScaleY, still ? 1000 : 30, dt);

@@ -6,9 +6,9 @@ import { dismissAlert } from "@/app/dashboard/garantias/actions";
 export interface AlertItem { id: string; title: string; body?: string | null; due_on?: string | null; source: string; kind?: "alert" | "warranty"; href?: string }
 
 export function AlertsList({ items }: { items: AlertItem[] }) {
-  if (items.length === 0) return <p className="rounded-md border border-line px-4 py-6 text-sm text-fg-subtle">Nada pendente. Alertas de garantia aparecem aqui automaticamente.</p>;
+  if (items.length === 0) return <p className="rounded-xl border border-line px-4 py-5 text-sm text-fg-muted">Nada pendente. Quando uma garantia estiver perto de vencer, o alerta aparece aqui sozinho.</p>;
   return (
-    <ul className="divide-y divide-line rounded-md border border-line">
+    <ul className="divide-y divide-line rounded-xl border border-line">
       {items.map((a) => {
         const d = a.due_on ? daysUntil(a.due_on) : null;
         return (

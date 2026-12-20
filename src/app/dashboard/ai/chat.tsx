@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUp, Check, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { Markdown } from "@/components/app/markdown";
-import { LogoMark } from "@/components/brand/logo";
+import { LumiAvatar } from "@/components/lumi/lumi-tip";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { setFeedback } from "./actions";
@@ -81,14 +81,16 @@ export function Chat({
     <div className="flex min-h-[calc(100dvh-14rem)] flex-col">
       <div className="flex-1 space-y-6 pb-6" aria-live="polite">
         {messages.length === 0 && (
-          <div className="py-10">
-            <LogoMark className="mb-4 size-7" />
-            <h2 className="text-lg font-semibold">Como posso ajudar?</h2>
-            <p className="mt-1 max-w-lg text-sm text-fg-muted">Consulto seus equipamentos, garantias, documentos, compras e diagnósticos antes de responder. Mostro o que consultei em cada resposta.</p>
+          <div className="py-8">
+            <div className="flex items-end gap-5">
+              <LumiAvatar pose="wave" size={96} float />
+              <h2 className="pb-2 font-display text-2xl font-semibold tracking-tight">Oi, eu sou o Lumi. Como posso ajudar?</h2>
+            </div>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-fg-muted">Consulto seus equipamentos, garantias, documentos, compras e diagnósticos antes de responder. Mostro o que consultei em cada resposta.</p>
             {configured && (
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} onClick={() => send(s)} className="rounded-md border border-line px-3.5 py-2.5 text-left text-sm text-fg-muted transition-colors hover:border-ink-600 hover:text-fg">{s}</button>
+                  <button key={s} onClick={() => send(s)} className="rounded-xl border border-line bg-ink-900/60 px-4 py-3 text-left text-sm text-fg-muted transition-colors hover:border-emerald-line hover:text-fg">{s}</button>
                 ))}
               </div>
             )}
@@ -97,13 +99,15 @@ export function Chat({
         {messages.map((m) => (
           <div key={m.id} className={cn("flex", m.role === "user" && "justify-end")}>
             {m.role === "user" ? (
-              <div className="max-w-[85%] whitespace-pre-wrap rounded-md bg-ink-800 px-4 py-2.5 text-sm text-fg">{m.content}</div>
+              <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-ink-800 px-4 py-2.5 text-sm text-fg">{m.content}</div>
             ) : (
-              <div className="w-full max-w-[92%]">
+              <div className="flex w-full max-w-[92%] items-start gap-3">
+              <LumiAvatar pose={m.error ? "think" : "idle"} size={36} className="mt-0.5" />
+              <div className="min-w-0 flex-1">
                 {m.tools && m.tools.length > 0 && (
                   <div className="mb-2 flex flex-wrap gap-1.5">
                     {Array.from(new Set(m.tools)).map((t) => (
-                      <span key={t} className="rounded-xs border border-ink-700 px-1.5 py-0.5 font-mono text-xs text-fg-subtle" title={t}>{toolLabels[t] ?? t}</span>
+                      <span key={t} className="rounded-full border border-ink-700 px-2 py-0.5 text-xs text-fg-subtle" title={t}>{toolLabels[t] ?? t}</span>
                     ))}
                   </div>
                 )}
@@ -112,19 +116,21 @@ export function Chat({
                 </div>
                 {!m.error && !m.id.startsWith("tmp") && <Feedback id={m.id} initial={m.feedback ?? null} model={m.model ?? null} />}
               </div>
+              </div>
             )}
           </div>
         ))}
         {pending.filter((a) => a.status === "pending").map((a) => (
-          <div key={a.id} className="flex flex-wrap items-center gap-3 rounded-md border border-amber/30 bg-amber-soft px-4 py-3">
+          <div key={a.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-amber/30 bg-amber-soft px-4 py-3">
             <p className="flex-1 text-sm text-amber"><span className="font-medium">Ação proposta pela IA:</span> {a.summary}</p>
             <Button size="sm" variant="primary" onClick={() => decide(a.id, "confirm")}><Check className="size-3.5" /> Confirmar</Button>
             <Button size="sm" variant="ghost" onClick={() => decide(a.id, "reject")}><X className="size-3.5" /> Recusar</Button>
           </div>
         ))}
         {busy && (
-          <div className="flex items-center gap-2 text-sm text-fg-subtle" role="status">
-            <span className="size-1.5 animate-pulse-soft rounded-full bg-emerald" /> Consultando seus dados e preparando a resposta…
+          <div className="flex items-center gap-3 text-sm text-fg-subtle" role="status">
+            <LumiAvatar pose="think" size={36} float />
+            <span className="flex items-center gap-2"><span className="size-1.5 animate-pulse-soft rounded-full bg-emerald" aria-hidden /> Consultando seus dados e preparando a resposta…</span>
           </div>
         )}
         <div ref={endRef} />

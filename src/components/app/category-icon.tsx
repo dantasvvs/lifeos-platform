@@ -16,7 +16,7 @@ export function CategoryIcon({ category, className }: { category: string; classN
 
 export function CategoryTile({ category }: { category: string }) {
   return (
-    <span className="grid size-9 shrink-0 place-items-center rounded-sm border border-ink-700 bg-ink-900 text-fg-muted">
+    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-fg-muted">
       <CategoryIcon category={category} />
     </span>
   );

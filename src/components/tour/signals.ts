@@ -8,7 +8,7 @@ export const MODE_META: Record<Mode, { label: string; hint: string; color: strin
 };
 
 /** What the character is doing, beyond following the cursor. */
-export type Mood = "idle" | "listening" | "thinking" | "happy" | "confused";
+export type Mood = "idle" | "listening" | "thinking" | "happy" | "confused" | "waving";
 
 /**
  * Mutable state shared by the page and the 3D scene. The scene reads it every

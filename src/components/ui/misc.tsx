@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
+import { LumiAvatar, LumiTip } from "@/components/lumi/lumi-tip";
+import type { LumiPose } from "@/components/lumi/tips";
 import { cn } from "@/lib/utils";
 
 type Tone = "neutral" | "emerald" | "amber" | "danger" | "info";
@@ -14,7 +16,7 @@ const tones: Record<Tone, string> = {
 
 export function Badge({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex h-5 items-center gap-1 rounded-xs border px-1.5 font-mono text-xs uppercase tracking-wider", tones[tone], className)}>
+    <span className={cn("ui-badge inline-flex h-5 items-center gap-1 rounded-xs border px-1.5 font-mono text-xs uppercase tracking-wider", tones[tone], className)}>
       {children}
     </span>
   );
@@ -28,55 +30,60 @@ export function StatusDot({ tone = "neutral" }: { tone?: Tone }) {
 export interface Crumb { label: string; href?: string }
 
 export function PageHeader({
-  title, description, crumbs, actions,
-}: { title: string; description?: string; crumbs?: Crumb[]; actions?: ReactNode }) {
+  title, description, crumbs, actions, tip = true,
+}: { title: string; description?: string; crumbs?: Crumb[]; actions?: ReactNode; tip?: boolean }) {
   return (
-    <header className="mb-8 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0">
-        {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Trilha de navegação" className="mb-3">
-            <ol className="flex flex-wrap items-center gap-1 text-xs text-fg-subtle">
-              {crumbs.map((c, i) => (
-                <li key={i} className="flex items-center gap-1">
-                  {c.href ? <Link className="hover:text-fg" href={c.href}>{c.label}</Link> : <span aria-current="page" className="text-fg-muted">{c.label}</span>}
-                  {i < crumbs.length - 1 && <ChevronRight className="size-3" aria-hidden />}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        <h1 className="text-xl font-semibold tracking-tight text-fg sm:text-[22px]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-2xl text-sm text-fg-muted">{description}</p>}
+    <header className="mb-10">
+      {crumbs && crumbs.length > 1 && (
+        <nav aria-label="Trilha de navegação" className="mb-4">
+          <ol className="flex flex-wrap items-center gap-1 text-sm text-fg-subtle">
+            {crumbs.map((c, i) => (
+              <li key={i} className="flex items-center gap-1">
+                {c.href ? <Link className="hover:text-fg" href={c.href}>{c.label}</Link> : <span aria-current="page" className="text-fg-muted">{c.label}</span>}
+                {i < crumbs.length - 1 && <ChevronRight className="size-3.5" aria-hidden />}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-fg sm:text-[2.5rem]">{title}</h1>
+          {description && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-fg-muted">{description}</p>}
+        </div>
+        {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+      {tip && <LumiTip />}
     </header>
   );
 }
 
 export function EmptyState({
-  icon: Icon, title, description, action, sample,
-}: { icon: LucideIcon; title: string; description: string; action?: ReactNode; sample?: string[] }) {
+  icon: Icon, title, description, action, sample, pose = "tip",
+}: { icon: LucideIcon; title: string; description: string; action?: ReactNode; sample?: string[]; pose?: LumiPose }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-dashed border-ink-700">
-      <div className="flex flex-col items-start gap-4 px-6 py-12 sm:items-center sm:text-center">
-        <span className="grid size-11 place-items-center rounded-lg border border-emerald-line bg-emerald-soft text-emerald">
-          <Icon className="size-5" strokeWidth={1.6} aria-hidden />
-        </span>
-        <div>
-          <p className="text-base font-medium text-fg">{title}</p>
-          <p className="mt-1.5 max-w-md text-sm leading-relaxed text-fg-muted">{description}</p>
+    <div className="overflow-hidden rounded-2xl border border-line bg-ink-900/60">
+      <div className="flex flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10">
+        <LumiAvatar pose={pose} size={112} float />
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-fg">
+            <Icon className="size-5 text-emerald" strokeWidth={1.8} aria-hidden />{title}
+          </p>
+          <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-fg-muted">{description}</p>
+          {action && <div className="mt-5">{action}</div>}
         </div>
-        {action}
       </div>
       {sample && sample.length > 0 && (
-        <ul className="space-y-2 border-t border-dashed border-ink-700 bg-ink-900/30 px-4 py-4 sm:px-6" aria-label="Exemplo do que vai aparecer aqui">
-          {sample.map((row) => (
-            <li key={row} className="flex items-center gap-3 rounded-md border border-line bg-ink-950/60 px-3 py-2.5 text-sm text-fg-subtle">
-              <span className="size-2 rounded-full bg-ink-600" aria-hidden />{row}
-              <span className="ml-auto font-mono text-2xs uppercase tracking-wider">exemplo</span>
-            </li>
-          ))}
-        </ul>
+        <div className="border-t border-line bg-ink-950/40 px-6 py-5 sm:px-10">
+          <p className="mb-3 text-sm text-fg-subtle">Depois de cadastrar, fica assim (exemplo):</p>
+          <ul className="space-y-2" aria-label="Exemplo do que vai aparecer aqui">
+            {sample.map((row) => (
+              <li key={row} className="flex items-center gap-3 rounded-lg border border-dashed border-ink-700 px-3.5 py-2.5 text-sm text-fg-subtle">
+                <span className="size-2 rounded-full bg-ink-600" aria-hidden />{row}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );
@@ -109,14 +116,14 @@ export function PageSkeleton() {
   );
 }
 
-/** A section with a mono label header and hairline — the system's main grouping device (not a card). */
+/** A titled group of content. */
 export function Section({
   title, action, children, className, id,
 }: { title: string; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
     <section className={cn("mb-10", className)} aria-labelledby={id}>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 id={id} className="label">{title}</h2>
+        <h2 id={id} className="font-display text-lg font-semibold tracking-tight text-fg">{title}</h2>
         {action}
       </div>
       {children}
