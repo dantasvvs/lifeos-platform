@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks that scripts run, so text waiting for an entrance animation starts hidden instead of flashing. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(localStorage.getItem('lifeos:rail-pinned')==='1')document.documentElement.dataset.railPinned='1'}catch(e){}" }} />
       </head>
       <body className="flex min-h-full flex-col bg-ink-950 text-fg">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald focus:px-3 focus:py-2 focus:text-ink-950">

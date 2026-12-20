@@ -24,6 +24,15 @@ export function formatDateTime(value: string | null | undefined) {
   }).format(d);
 }
 
+/** Today's date (YYYY-MM-DD) in São Paulo, plus an optional number of days. */
+export function todayISO(addDays = 0) {
+  const base = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  if (!addDays) return base;
+  const d = new Date(`${base}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + addDays);
+  return d.toISOString().slice(0, 10);
+}
+
 /** Whole days from today (local) to the given ISO date. Negative = past. */
 export function daysUntil(isoDate: string, today: Date = new Date()) {
   const target = new Date(`${isoDate.slice(0, 10)}T00:00:00`);

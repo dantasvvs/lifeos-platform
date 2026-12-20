@@ -71,8 +71,7 @@ export async function updateDevice(id: string, _prev: FormState, formData: FormD
   const { error } = await supabase.from("devices").update(patch).eq("id", id);
   if (error) return { error: "Não foi possível atualizar o equipamento." };
   await logActivity(supabase, user.id, "update", "device", id);
-  revalidatePath(`/dashboard/dispositivos/${id}`);
-  revalidatePath("/dashboard/dispositivos");
+  revalidatePath("/dashboard", "layout");
   return { success: "Alterações salvas." };
 }
 
@@ -99,12 +98,14 @@ export async function addMaintenance(deviceId: string, _prev: FormState, formDat
   if (!parsed.success) return { fields: fieldErrors(parsed.error), error: "Revise os campos." };
   const { error } = await supabase.from("maintenance_logs").insert({ ...parsed.data, device_id: deviceId, user_id: user.id });
   if (error) return { error: "Não foi possível registrar a manutenção." };
-  revalidatePath(`/dashboard/dispositivos/${deviceId}`);
+  revalidatePath("/dashboard", "layout");
   return { success: "Manutenção registrada." };
 }
 
-export async function deleteMaintenance(id: string, deviceId: string) {
+// The device id is kept in the signature for existing callers; the whole app area is revalidated.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function deleteMaintenance(id: string, _deviceId?: string) {
   const { supabase } = await requireUser();
   await supabase.from("maintenance_logs").delete().eq("id", id);
-  revalidatePath(`/dashboard/dispositivos/${deviceId}`);
+  revalidatePath("/dashboard", "layout");
 }

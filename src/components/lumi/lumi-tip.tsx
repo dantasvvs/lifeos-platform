@@ -45,8 +45,11 @@ export function LumiTip({ variant = "inline" }: { variant?: "inline" | "stage" }
       {variant === "inline" && <LumiAvatar pose={page.pose} size={56} />}
       <div className={cn(
         "relative min-w-0 flex-1 rounded-2xl border px-4 py-3",
-        variant === "inline" ? "rounded-bl-sm border-line bg-ink-900" : "lumi-bubble border-white/[0.07] bg-white/[0.035] backdrop-blur-sm md:rounded-br-sm",
+        variant === "inline" ? "rounded-bl-sm border-line bg-ink-900" : "border-white/[0.07] bg-white/[0.035] backdrop-blur-sm md:rounded-br-sm",
       )}>
+        <button type="button" onClick={() => setOn(false)} className="absolute right-2 top-2 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-ink-800 hover:text-fg" aria-label="Ocultar as dicas do Lumi" title="Ocultar dicas">
+          <X className="size-3.5" />
+        </button>
         <p className="pr-7 text-sm leading-relaxed text-fg">
           <span className="mr-1.5 font-display font-semibold text-emerald">Lumi</span>
           <span aria-live="polite">{tip}</span>
@@ -58,9 +61,6 @@ export function LumiTip({ variant = "inline" }: { variant?: "inline" | "stage" }
             </button>
           )}
         </div>
-        <button type="button" onClick={() => setOn(false)} className="absolute right-2 top-2 grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-ink-800 hover:text-fg" aria-label="Ocultar as dicas do Lumi" title="Ocultar dicas">
-          <X className="size-3.5" />
-        </button>
       </div>
     </aside>
   );

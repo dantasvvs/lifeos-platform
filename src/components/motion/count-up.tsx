@@ -33,5 +33,10 @@ export function CountUp({ value, format = "int", duration = 1.1, className }: { 
     // fmt depends only on format
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, format, duration]);
-  return <span ref={ref} className={className} aria-label={fmt(value)}><span aria-hidden>{fmt(value)}</span></span>;
+  return (
+    <span ref={ref} className={className}>
+      <span aria-hidden>{fmt(value)}</span>
+      <span className="sr-only">{fmt(value)}</span>
+    </span>
+  );
 }

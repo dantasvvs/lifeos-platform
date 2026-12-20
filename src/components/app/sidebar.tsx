@@ -22,7 +22,11 @@ function subscribePin(cb: () => void) {
 }
 function usePinned(): [boolean, (v: boolean) => void] {
   const pinned = useSyncExternalStore(subscribePin, () => localStorage.getItem(PIN_KEY) === "1", () => false);
-  const set = (v: boolean) => { localStorage.setItem(PIN_KEY, v ? "1" : "0"); window.dispatchEvent(new Event(PIN_EVENT)); };
+  const set = (v: boolean) => {
+    localStorage.setItem(PIN_KEY, v ? "1" : "0");
+    if (v) document.documentElement.dataset.railPinned = "1"; else delete document.documentElement.dataset.railPinned;
+    window.dispatchEvent(new Event(PIN_EVENT));
+  };
   return [pinned, set];
 }
 
@@ -62,7 +66,7 @@ function NavLink({ item, active, open, counts, onNavigate, onHover }: {
       href={item.href}
       onClick={onNavigate}
       onMouseEnter={(e) => onHover(e.currentTarget)}
-      onFocus={(e) => onHover(e.currentTarget)}
+      onFocus={(e) => { onHover(e.currentTarget); e.currentTarget.scrollIntoView({ block: "nearest" }); }}
       aria-current={active ? "page" : undefined}
       data-nav-item={item.href}
       style={{ "--tone": item.tone } as React.CSSProperties}
@@ -86,7 +90,7 @@ function NavLink({ item, active, open, counts, onNavigate, onHover }: {
         {n !== null && n > 0 && (
           <span className={cn("ml-auto rounded-full px-1.5 text-xs tabular-nums", attention ? "bg-amber-soft text-amber" : "bg-white/[0.05] text-fg-subtle")}>
             {n}
-            <span className="sr-only"> {n === 1 ? "item" : "itens"}</span>
+            <span className="sr-only"> {n === 1 ? "item" : "itens"}{attention ? (item.href.includes("garantias") ? ", vence em breve" : ", aguardando você") : ""}</span>
           </span>
         )}
       </span>
@@ -140,11 +144,11 @@ function NavList({ pathname, open, onNavigate }: { pathname: string; open: boole
           <div key={gi} className={cn(gi > 0 && "mt-3")}>
             {g.label && (
               <div className="relative mb-1 h-6">
-                <span className="rail-fade absolute inset-y-0 left-[14px] flex items-center text-xs font-medium text-fg-faint">{g.label}</span>
+                <span id={`rail-group-${gi}`} className="rail-fade absolute inset-y-0 left-[14px] flex items-center text-xs font-medium text-fg-faint">{g.label}</span>
                 <span className="rail-unfade absolute left-[18px] top-1/2 h-px w-4 bg-ink-700" aria-hidden />
               </div>
             )}
-            <ul className="space-y-0.5">
+            <ul className="space-y-0.5" aria-labelledby={g.label ? `rail-group-${gi}` : undefined}>
               {g.items.map((item) => (
                 <li key={item.href}>
                   <NavLink item={item} active={isActive(pathname, item.href, "exact" in item ? item.exact : false)} open={open} counts={counts} onNavigate={onNavigate} onHover={onHover} />
@@ -174,7 +178,7 @@ function RailLumi({ open, onNavigate }: { open: boolean; onNavigate?: () => void
   const [tipsOn, setTipsOn] = useLumiTips();
   return (
     <div className="mx-3 mb-2 flex items-center gap-3 rounded-2xl p-1.5 transition-colors hover:bg-white/[0.03]">
-      <Link href="/dashboard/ai" onClick={onNavigate} aria-label="Perguntar ao Lumi" className="relative block size-11 shrink-0 rounded-xl" title={open ? undefined : "Perguntar ao Lumi"}>
+      <Link href="/dashboard/ai" onClick={onNavigate} aria-label="Perguntar ao Lumi" tabIndex={open ? -1 : 0} className="relative block size-11 shrink-0 rounded-xl" title={open ? undefined : "Perguntar ao Lumi"}>
         <span className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--tone)_30%,transparent),transparent)]" style={{ "--tone": look.tone } as React.CSSProperties} aria-hidden />
         <span key={pathname} className="rail-lumi-hop absolute inset-0">
           <Image src={POSE_SRC[look.pose].bust} alt="" fill sizes="44px" className="lumi-float object-contain object-bottom" />
@@ -240,8 +244,8 @@ function RailBody({ open, pinned, onPin, onNavigate, userSlot, drawer = false }:
             onClick={onPin}
             className="rail-fade grid size-8 place-items-center rounded-lg text-fg-subtle hover:bg-white/[0.05] hover:text-fg"
             aria-pressed={pinned}
-            aria-label={pinned ? "Recolher o menu" : "Manter o menu aberto"}
-            title={pinned ? "Recolher o menu" : "Manter o menu aberto"}
+            aria-label="Manter o menu aberto"
+            title={pinned ? "Menu fixo: clique para recolher" : "Manter o menu aberto"}
             tabIndex={open ? 0 : -1}
           >
             {pinned ? <PinOff className="size-4" /> : <Pin className="size-4" />}
@@ -273,7 +277,11 @@ export function AppShell({ children, userSlot, countsSlot }: { children: ReactNo
         if (!window.matchMedia("(min-width: 1024px)").matches) setDrawer(true);
         input?.focus();
       }
-      if (e.key === "Escape") { setDrawer(false); (document.activeElement as HTMLElement | null)?.blur?.(); }
+      if (e.key === "Escape") {
+        const inRail = (document.activeElement as HTMLElement | null)?.closest("#rail");
+        if (inRail) { setFocused(false); document.querySelector<HTMLElement>(".app-shell main")?.focus({ preventScroll: true }); }
+        setDrawer(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -283,11 +291,31 @@ export function AppShell({ children, userSlot, countsSlot }: { children: ReactNo
   const leave = () => { if (hoverTimer.current) clearTimeout(hoverTimer.current); hoverTimer.current = setTimeout(() => setHovered(false), 160); };
   const close = () => setDrawer(false);
 
+  // Mobile drawer: focus moves into it, the page behind becomes inert, and
+  // focus returns to the menu button when it closes.
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const pageColumn = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    const page = pageColumn.current;
+    if (drawer) {
+      wasOpen.current = true;
+      page?.setAttribute("inert", "");
+      closeButton.current?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      page?.removeAttribute("inert");
+      menuButton.current?.focus();
+    }
+    return () => page?.removeAttribute("inert");
+  }, [drawer]);
+
   return (
     <div className="app-shell flex min-h-dvh">
       {countsSlot}
       {/* Desktop rail: a slim column of icons that opens over the page on hover or focus, or stays open when pinned. */}
-      <div className="hidden shrink-0 transition-[width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] lg:block" style={{ width: pinned ? EXPANDED : COLLAPSED }}>
+      <div className="rail-slot hidden shrink-0 transition-[width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] lg:block" style={{ width: pinned ? EXPANDED : COLLAPSED }}>
         <aside
           id="rail"
           data-open={open ? "true" : "false"}
@@ -295,6 +323,10 @@ export function AppShell({ children, userSlot, countsSlot }: { children: ReactNo
           onMouseLeave={leave}
           onFocus={() => setFocused(true)}
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocused(false); }}
+          onClick={(e) => {
+            // A mouse click on a menu link should not leave the rail held open by focus.
+            if (e.detail > 0 && (e.target as HTMLElement).closest("a")) { (document.activeElement as HTMLElement | null)?.blur(); setFocused(false); setHovered(false); }
+          }}
           className={cn(
             "app-rail rail fixed inset-y-0 left-0 z-40 flex flex-col overflow-hidden border-r border-line transition-[width,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]",
             open && !pinned && "shadow-[24px_0_80px_-20px_rgba(0,0,0,0.85)]",
@@ -307,9 +339,21 @@ export function AppShell({ children, userSlot, countsSlot }: { children: ReactNo
 
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-[2px]" aria-label="Fechar menu" onClick={close} />
-          <aside data-open="true" className="app-rail rail drawer-in relative flex h-full w-72 max-w-[85vw] flex-col border-r border-line">
-            <button className="absolute right-3 top-4 z-10 grid size-8 place-items-center rounded-lg text-fg-muted hover:bg-ink-800" onClick={close} aria-label="Fechar menu">
+          <button className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-[2px]" aria-label="Fechar menu" tabIndex={-1} onClick={close} />
+          <aside
+            data-open="true"
+            className="app-rail rail drawer-in relative flex h-full w-72 max-w-[85vw] flex-col border-r border-line"
+            onKeyDown={(e) => {
+              // Keep Tab inside the open drawer.
+              if (e.key !== "Tab") return;
+              const items = [...e.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])')].filter((el) => el.tabIndex >= 0 && el.offsetParent);
+              if (!items.length) return;
+              const first = items[0], last = items[items.length - 1];
+              if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }}
+          >
+            <button ref={closeButton} className="absolute right-3 top-4 z-10 grid size-8 place-items-center rounded-lg text-fg-muted hover:bg-ink-800" onClick={close} aria-label="Fechar menu">
               <X className="size-4" />
             </button>
             <RailBody open pinned={false} onNavigate={close} userSlot={userSlot} drawer />
@@ -317,15 +361,15 @@ export function AppShell({ children, userSlot, countsSlot }: { children: ReactNo
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div ref={pageColumn} className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-ink-950/90 px-4 backdrop-blur lg:hidden">
-          <button className="grid size-9 place-items-center rounded-md text-fg-muted hover:bg-ink-800" onClick={() => setDrawer(true)} aria-label="Abrir menu" aria-expanded={drawer}>
+          <button ref={menuButton} className="grid size-9 place-items-center rounded-md text-fg-muted hover:bg-ink-800" onClick={() => setDrawer(true)} aria-label="Abrir menu" aria-expanded={drawer}>
             <Menu className="size-5" />
           </button>
           <Link href="/dashboard" aria-label="LIFEOS"><Logo /></Link>
           <span className="size-9" />
         </header>
-        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-10 lg:py-10">{children}</main>
+        <main id="conteudo" tabIndex={-1} className="mx-auto w-full outline-none max-w-6xl flex-1 px-5 py-8 sm:px-10 lg:py-10">{children}</main>
       </div>
     </div>
   );

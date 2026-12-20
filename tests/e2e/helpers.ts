@@ -17,6 +17,11 @@ export async function login(page: Page, which: "A" | "B", next = "/dashboard") {
 }
 
 export async function logout(page: Page) {
-  await page.getByRole("button", { name: "Sair da conta" }).first().click();
+  // On desktop the menu is a slim rail; it opens on hover, which reveals the button.
+  const rail = page.locator("#rail");
+  if (await rail.isVisible()) await rail.hover({ position: { x: 30, y: 300 } });
+  const button = page.getByRole("button", { name: "Sair da conta" }).first();
+  await expect(button).toBeInViewport({ ratio: 1 });
+  await button.click();
   await expect(page).not.toHaveURL(/\/dashboard/);
 }

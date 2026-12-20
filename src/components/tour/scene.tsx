@@ -15,6 +15,8 @@ export interface SceneProps {
   onSelectMode: (mode: Mode) => void;
   onPoke: () => void;
   onReady: () => void;
+  /** Called when the browser takes the WebGL context away. */
+  onLost?: () => void;
 }
 
 /**
@@ -22,7 +24,7 @@ export interface SceneProps {
  * fill, an emerald rim from behind and a small light-box environment for
  * reflections (built in the scene, so nothing is downloaded).
  */
-export default function Scene({ signals, version, active, reducedMotion, panelSide, onSelectMode, onPoke, onReady }: SceneProps) {
+export default function Scene({ signals, version, active, reducedMotion, panelSide, onSelectMode, onPoke, onReady, onLost }: SceneProps) {
   const [low, setLow] = useState(false);
   const frameloop = !active ? "never" : reducedMotion ? "demand" : "always";
 
@@ -37,6 +39,7 @@ export default function Scene({ signals, version, active, reducedMotion, panelSi
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.05;
         camera.lookAt(0, 1.25, 0);
+        gl.domElement.addEventListener("webglcontextlost", () => onLost?.(), { once: true });
       }}
       style={{ touchAction: "pan-y" }}
       aria-hidden

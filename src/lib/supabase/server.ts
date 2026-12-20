@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { publicEnv } from "@/lib/env";
 
 export async function createClient() {
@@ -32,6 +33,13 @@ export async function requireUser() {
   if (error || !data.user) redirect("/login");
   return { supabase, user: data.user };
 }
+
+/** The signed-in user for this request, fetched once and shared by every server component that asks. */
+export const getRequestUser = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  return data.user ? { supabase, user: data.user } : null;
+});
 
 /** Same as requireUser but returns null instead of redirecting (for route handlers). */
 export async function getUserOrNull() {

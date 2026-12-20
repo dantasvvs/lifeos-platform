@@ -22,7 +22,7 @@ async function List() {
   const open = rows.filter((r) => r.status === "open" || r.status === "waiting_user");
   const closed = rows.filter((r) => !(r.status === "open" || r.status === "waiting_user"));
   const render = (list: typeof rows) => (
-    <ul className="divide-y divide-line rounded-md border border-line">
+    <ul data-stagger className="divide-y divide-line rounded-md border border-line">
       {list.map((d) => (
         <li key={d.id}>
           <Link href={`/dashboard/diagnosticos/${d.id}`} className="flex items-center gap-4 px-4 py-3 hover:bg-ink-900">

@@ -12,6 +12,6 @@ export async function setFeedback(messageId: string, value: 1 | -1) {
 export async function deleteConversation(id: string) {
   const { supabase } = await requireUser();
   await supabase.from("conversations").delete().eq("id", id);
-  revalidatePath("/dashboard/ai");
+  revalidatePath("/dashboard", "layout");
   redirect("/dashboard/ai");
 }

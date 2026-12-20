@@ -1,10 +1,10 @@
 import { LogOut } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestUser } from "@/lib/supabase/server";
 
 export async function UserMenu() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
+  const session = await getRequestUser();
+  if (!session) return null;
+  const { user } = session;
   const name = (user.user_metadata?.full_name as string | undefined) || user.email?.split("@")[0] || "Conta";
   const initials = name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   return (

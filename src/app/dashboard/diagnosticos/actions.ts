@@ -43,7 +43,7 @@ export async function createDiagnostic(_prev: DState, formData: FormData): Promi
   if (error) return { error: "Não foi possível iniciar o diagnóstico." };
   await logActivity(supabase, user.id, "create", "diagnostic", data.id);
   const notice = await aiStep(supabase, user.id, data.id);
-  revalidatePath("/dashboard/diagnosticos");
+  revalidatePath("/dashboard", "layout");
   redirect(`/dashboard/diagnosticos/${data.id}${notice ? `?aviso=${encodeURIComponent(notice)}` : ""}`);
 }
 
@@ -59,14 +59,14 @@ export async function replyDiagnostic(id: string, _prev: DState, formData: FormD
   await supabase.from("diagnostics").update({ status: "open" }).eq("id", id);
   const useAi = formData.get("use_ai") !== "off";
   const notice = useAi ? await aiStep(supabase, user.id, id) : undefined;
-  revalidatePath(`/dashboard/diagnosticos/${id}`);
+  revalidatePath("/dashboard", "layout");
   return notice ? { notice } : { success: "ok" };
 }
 
 export async function retryStep(id: string): Promise<DState> {
   const { supabase, user } = await requireUser();
   const notice = await aiStep(supabase, user.id, id);
-  revalidatePath(`/dashboard/diagnosticos/${id}`);
+  revalidatePath("/dashboard", "layout");
   return notice ? { notice } : { success: "ok" };
 }
 
@@ -74,13 +74,12 @@ export async function setDiagnosticStatus(id: string, status: "resolved" | "aban
   const { supabase } = await requireUser();
   const resolution = formData ? String(formData.get("resolution") ?? "").trim().slice(0, 4000) || null : null;
   await supabase.from("diagnostics").update({ status, ...(status === "resolved" && resolution ? { resolution } : {}) }).eq("id", id);
-  revalidatePath(`/dashboard/diagnosticos/${id}`);
-  revalidatePath("/dashboard/diagnosticos");
+  revalidatePath("/dashboard", "layout");
 }
 
 export async function deleteDiagnostic(id: string) {
   const { supabase } = await requireUser();
   await supabase.from("diagnostics").delete().eq("id", id);
-  revalidatePath("/dashboard/diagnosticos");
+  revalidatePath("/dashboard", "layout");
   redirect("/dashboard/diagnosticos");
 }

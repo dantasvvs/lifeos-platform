@@ -31,7 +31,7 @@ export async function updateAISettings(_prev: SState, formData: FormData): Promi
   const { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
   if (error) return { error: "Não foi possível salvar." };
   await logActivity(supabase, user.id, "update", "ai_settings", null, parsed.data);
-  revalidatePath("/dashboard/configuracoes/ia");
+  revalidatePath("/dashboard", "layout");
   return { success: "Permissões atualizadas." };
 }
 
@@ -43,14 +43,14 @@ export async function addMemory(_prev: SState, formData: FormData): Promise<SSta
   if ((count ?? 0) >= 50) return { error: "Limite de 50 memórias. Remova alguma para adicionar." };
   const { error } = await supabase.from("memories").insert({ content: parsed.data.content, user_id: user.id, source: "user" });
   if (error) return { error: "Não foi possível salvar." };
-  revalidatePath("/dashboard/configuracoes/ia");
+  revalidatePath("/dashboard", "layout");
   return { success: "Memória adicionada." };
 }
 
 export async function deleteMemory(id: string) {
   const { supabase } = await requireUser();
   await supabase.from("memories").delete().eq("id", id);
-  revalidatePath("/dashboard/configuracoes/ia");
+  revalidatePath("/dashboard", "layout");
 }
 
 /** Removes every record the user owns (account itself remains). Files in storage are removed too. */

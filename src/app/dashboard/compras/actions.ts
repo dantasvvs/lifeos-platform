@@ -23,7 +23,7 @@ export async function createProduct(_prev: PState, formData: FormData): Promise<
     user_id: user.id,
   });
   if (error) return { error: "Não foi possível salvar o produto." };
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
   return { success: "Produto adicionado." };
 }
 
@@ -31,13 +31,13 @@ export async function setProductStatus(id: string, status: keyof typeof PRODUCT_
   const { supabase } = await requireUser();
   if (!(status in PRODUCT_STATUS)) return;
   await supabase.from("products").update({ status }).eq("id", id);
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
 }
 
 export async function deleteProduct(id: string) {
   const { supabase } = await requireUser();
   await supabase.from("products").delete().eq("id", id);
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
 }
 
 export async function createBudget(_prev: PState, formData: FormData): Promise<PState> {
@@ -46,14 +46,14 @@ export async function createBudget(_prev: PState, formData: FormData): Promise<P
   if (!parsed.success) return { fields: fieldErrors(parsed.error), error: "Revise os campos." };
   const { error } = await supabase.from("budgets").insert({ ...parsed.data, user_id: user.id });
   if (error) return { error: "Não foi possível salvar o orçamento." };
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
   return { success: "Orçamento salvo." };
 }
 
 export async function deleteBudget(id: string) {
   const { supabase } = await requireUser();
   await supabase.from("budgets").delete().eq("id", id);
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
 }
 
 const idsSchema = z.array(z.uuid()).min(2).max(4);
@@ -67,14 +67,14 @@ export async function saveComparison(ids: string[], formData: FormData) {
   if (!products || products.length < 2) return;
   const result = compareProducts(products.map((p) => ({ id: p.id, name: p.name, price: p.price !== null ? Number(p.price) : null, specs: (p.specs ?? {}) as Record<string, string> })));
   const { data } = await supabase.from("comparisons").insert({ title, product_ids: parsed.data, result: result.summary, user_id: user.id }).select("id").single();
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
   redirect(`/dashboard/compras/comparar?ids=${parsed.data.join(",")}&salvo=${data?.id ?? ""}`);
 }
 
 export async function deleteComparison(id: string) {
   const { supabase } = await requireUser();
   await supabase.from("comparisons").delete().eq("id", id);
-  revalidatePath("/dashboard/compras");
+  revalidatePath("/dashboard", "layout");
 }
 
 export async function analyzeComparison(ids: string[], budget: number | null, comparisonId: string | null): Promise<{ text?: string; error?: string }> {

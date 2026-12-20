@@ -38,7 +38,7 @@ async function Content() {
             if (!rows.length) return null;
             return (
               <Section key={status} title={`${PRODUCT_STATUS[status]} · ${rows.length}`}>
-                <ul className="divide-y divide-line rounded-md border border-line">
+                <ul data-stagger className="divide-y divide-line rounded-md border border-line">
                   {rows.map((p) => (
                     <li key={p.id} className="grid gap-2 px-4 py-3 sm:grid-cols-[1fr_auto] sm:items-center">
                       <div className="min-w-0">
@@ -76,7 +76,7 @@ async function Content() {
         <section>
           <h2 className="label mb-3">Orçamentos</h2>
           {(budgets ?? []).length > 0 && (
-            <ul className="mb-4 divide-y divide-line rounded-md border border-line">
+            <ul data-stagger className="mb-4 divide-y divide-line rounded-md border border-line">
               {budgets!.map((b) => {
                 const fits = active.filter((p) => p.price !== null && Number(p.price) <= Number(b.amount)).length;
                 return (

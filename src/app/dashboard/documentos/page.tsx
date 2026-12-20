@@ -55,7 +55,7 @@ async function Docs({ searchParams }: { searchParams: Promise<Record<string, str
               <button className="h-8 rounded-sm border border-ink-700 px-3 text-sm text-fg-muted hover:text-fg" type="submit">Filtrar</button>
               {(q || kind || device) && <Link href="/dashboard/documentos" className="self-center text-xs text-fg-subtle hover:text-fg">Limpar</Link>}
             </form>
-            <ul className="divide-y divide-line rounded-md border border-line">
+            <ul data-stagger className="divide-y divide-line rounded-md border border-line">
               {list.map((d) => (
                 <li key={d.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                   <FileText className="size-4 text-fg-subtle" strokeWidth={1.6} aria-hidden />

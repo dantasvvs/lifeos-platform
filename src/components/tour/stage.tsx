@@ -1,5 +1,5 @@
 "use client";
-import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import type { CharacterSignals, Mode } from "./signals";
@@ -15,13 +15,33 @@ class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
+// Without a graphics card the browser draws WebGL on the CPU (SwiftShader,
+// llvmpipe, Microsoft Basic Render). The 3D Lumi would slow every page down
+// there, so those devices get the still image. "lifeos:force-3d" in
+// localStorage overrides this (used by the automated browser checks).
+function isSoftwareRenderer(gl: WebGLRenderingContext) {
+  try {
+    if (localStorage.getItem("lifeos:force-3d") === "1") return false;
+  } catch { /* storage blocked: decide from the renderer */ }
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+}
+
+// Probed once per page load; the probe's context is released right away so it
+// does not count against the browser's limit of live WebGL contexts.
+let webglSupport: boolean | null = null;
 function hasWebGL() {
+  if (webglSupport !== null) return webglSupport;
   try {
     const c = document.createElement("canvas");
-    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    webglSupport = Boolean(gl) && !isSoftwareRenderer(gl!);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
   } catch {
-    return false;
+    webglSupport = false;
   }
+  return webglSupport;
 }
 
 interface Props {
@@ -50,6 +70,17 @@ export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(true);
   const [pageShown, setPageShown] = useState(true);
+  // With Cache Components, pages left behind stay mounted but hidden (React
+  // Activity). Layout effects are cleaned up when hidden, so the 3D scene is
+  // rendered only while this stage is actually shown and gives its WebGL
+  // context back otherwise.
+  const [shown, setShown] = useState(false);
+  const [sceneKey, setSceneKey] = useState(0);
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShown(true);
+    return () => { setShown(false); setReady(false); };
+  }, []);
 
   useEffect(() => {
     // Feature detection has to run in the browser; this is its only effect.
@@ -92,6 +123,8 @@ export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode
   }, [signals]);
 
   const onReady = useCallback(() => setReady(true), []);
+  // The browser dropped our context (too many on the page, GPU reset): start a fresh scene.
+  const onLost = useCallback(() => { setReady(false); setSceneKey((k) => k + 1); }, []);
   const showPoster = support !== "webgl" || !ready;
 
   const poster = (
@@ -114,10 +147,12 @@ export function Stage({ signals, version, reducedMotion, panelSide, onSelectMode
         {poster}
       </div>
 
-      {support === "webgl" && (
+      {support === "webgl" && shown && (
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
           <SceneBoundary fallback={null}>
             <Scene
+              key={sceneKey}
+              onLost={onLost}
               signals={signals}
               version={version}
               active={visible && pageShown}
