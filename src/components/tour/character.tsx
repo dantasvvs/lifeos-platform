@@ -32,9 +32,15 @@ interface Props {
 type Parts = {
   root: THREE.Object3D; body: THREE.Object3D; head: THREE.Object3D; eyes: THREE.Object3D;
   eyeL: THREE.Mesh; eyeR: THREE.Mesh; antenna: THREE.Object3D; antennaTip: THREE.Mesh;
-  armL: THREE.Object3D; armR: THREE.Object3D; thruster: THREE.Mesh;
+  armL: THREE.Object3D; armR: THREE.Object3D; foreL: THREE.Object3D; foreR: THREE.Object3D;
+  thruster: THREE.Mesh; ring: THREE.Object3D | null; mouth: THREE.Mesh | null; scan: THREE.Mesh | null;
   chips: Record<Mode, THREE.Mesh>;
 };
+
+/** Target rotations for one arm: shoulder swing (z), shoulder forward (x), elbow bend (fz). */
+type ArmPose = { z: number; x: number; fz: number };
+const REST_L: ArmPose = { z: -0.06, x: 0, fz: 0.12 };
+const REST_R: ArmPose = { z: 0.06, x: 0, fz: -0.12 };
 
 const easeOut = (p: number) => 1 - (1 - p) ** 3;
 
@@ -59,7 +65,14 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
     return {
       root: get("Lumi"), body: get("Body"), head: get("Head"), eyes: get("Eyes"), eyeL, eyeR,
       antenna: get("Antenna"), antennaTip: get("AntennaTip") as THREE.Mesh,
-      armL: get("ArmL"), armR: get("ArmR"), thruster: get("Thruster") as THREE.Mesh,
+      armL: get("ArmL"), armR: get("ArmR"),
+      // Parts added in Lumi 2; optional so an older model still loads.
+      foreL: scene.getObjectByName("ForearmL") ?? new THREE.Object3D(),
+      foreR: scene.getObjectByName("ForearmR") ?? new THREE.Object3D(),
+      thruster: get("Thruster") as THREE.Mesh,
+      ring: scene.getObjectByName("HoverRing") ?? null,
+      mouth: (scene.getObjectByName("Mouth") as THREE.Mesh | undefined) ?? null,
+      scan: (scene.getObjectByName("Scan") as THREE.Mesh | undefined) ?? null,
       chips: Object.fromEntries(MODES.map((m) => [m, get(MODE_META[m].chip) as THREE.Mesh])) as Record<Mode, THREE.Mesh>,
     };
   }, [scene]);
@@ -68,7 +81,9 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
   useEffect(() => { invalidate(); }, [version, invalidate]);
 
   // Animation memory that should not trigger renders.
-  const anim = useRef({ nextBlink: 2, blinkStart: -1, double: false, eyeColor: new THREE.Color(MODE_META.sobre.color), lastHover: false, raise: 0 });
+  const anim = useRef({ nextBlink: 2, blinkStart: -1, double: false, eyeColor: new THREE.Color(MODE_META.sobre.color), lastHover: false,
+    armL: { ...REST_L }, armR: { ...REST_R }, mouth: 0.6, scan: 0, hop: 0,
+  });
   const tmpColor = useMemo(() => new THREE.Color(), []);
 
   useFrame((_, rawDt) => {
@@ -121,33 +136,79 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
       lift = Math.sin(t * 1.5) * 0.045;
       p.body.scale.y = 1 + Math.sin(t * 1.5 + 0.6) * 0.008;
       p.antenna.rotation.z = Math.sin(t * 2.1) * 0.07 - p.head.rotation.y * 0.12;
-      p.armL.rotation.z = -0.06 + Math.sin(t * 1.5 + 1.1) * 0.035;
-      p.armR.rotation.z = 0.06 - Math.sin(t * 1.5 + 1.3) * 0.035;
       (p.thruster.material as THREE.MeshStandardMaterial).emissiveIntensity = 2.6 + Math.sin(t * 7) * 0.35;
+      // The body leans a little toward where he looks.
+      p.body.rotation.z = damp(p.body.rotation.z, -yaw * 0.06, 3, dt);
     }
 
-    // ---- Reactions -------------------------------------------------------------
+    // ---- Moods drive a target pose; the arms ease toward it ------------------
     const sincePoke = t - s.pokeAt;
-    const happy = s.mood === "happy" ? t - s.moodAt : sincePoke;
+    const sinceMood = t - s.moodAt;
+    const happy = s.mood === "happy" ? sinceMood : sincePoke;
     if (!still && happy < 0.7) lift += Math.sin(easeOut(happy / 0.7) * Math.PI) * 0.22;
     // "waving" greets in bursts: about 3.4 s of waving every 6.5 s.
-    const greeting = s.mood === "waving" && (t - s.moodAt) % 6.5 < 3.4;
-    const waving = !still && (greeting || (s.mood === "happy" ? t - s.moodAt < 1.8 : sincePoke < 1.4 && s.pokeCount % 2 === 0));
-    if (still && s.mood === "waving") {
-      // Reduced motion: a raised hand instead of a moving one.
-      p.armR.rotation.z = 2.35;
-    } else {
-      // How far the arm is raised (0 to 1) lives across frames; the idle sway above
-      // resets the rotation every frame, so the wave is blended on top of it.
-      a.raise = damp(a.raise, waving ? 1 : 0, waving ? 7 : 4, dt);
-      const up = 2.35 + Math.sin(t * 11) * 0.28 * a.raise;
-      p.armR.rotation.z += (up - p.armR.rotation.z) * a.raise;
+    const greeting = s.mood === "waving" && sinceMood % 6.5 < 3.4;
+    const waving = greeting || (s.mood === "happy" ? sinceMood < 1.8 : sincePoke < 1.4 && s.pokeCount % 2 === 0);
+    const celebrating = s.mood === "celebrating";
+
+    const L: ArmPose = { ...REST_L };
+    const R: ArmPose = { ...REST_R };
+    let mouth = 0.55; // smile height: 0 = flat line, 1 = wide smile
+    if (waving) { R.z = 2.35; R.fz = 0.45; mouth = 1; }
+    if (celebrating) { L.z = -2.45; L.fz = -0.55; R.z = 2.45; R.fz = 0.55; mouth = 1.2; }
+    if (s.mood === "pointing") { R.z = 1.35; R.x = -0.35; R.fz = -0.08; mouth = 0.8; }
+    if (s.mood === "thinking") { L.z = -0.3; L.x = -1.65; L.fz = 2.15; mouth = 0.12; }
+    if (s.mood === "scanning") { L.z = -0.35; L.x = -0.7; L.fz = 1.1; R.z = 0.35; R.x = -0.7; R.fz = -1.1; mouth = 0.3; }
+    if (s.mood === "confused") { R.z = 0.9; R.x = -0.6; R.fz = -1.9; mouth = 0.1; }
+    if (s.mood === "listening") mouth = 0.4;
+
+    const ka = still ? 1000 : 6;
+    for (const [cur, target] of [[a.armL, L], [a.armR, R]] as const) {
+      cur.z = damp(cur.z, target.z, ka, dt);
+      cur.x = damp(cur.x, target.x, ka, dt);
+      cur.fz = damp(cur.fz, target.fz, ka, dt);
     }
+    // Small living motion on top of the pose.
+    const sway = still ? 0 : Math.sin(t * 1.5 + 1.1) * 0.035;
+    let waveL = 0, waveR = 0;
+    if (!still && waving) waveR = Math.sin(t * 10) * 0.45;
+    if (!still && celebrating) { waveL = Math.sin(t * 9) * 0.35; waveR = -Math.sin(t * 9) * 0.35; }
+    p.armL.rotation.set(a.armL.x, 0, a.armL.z + sway);
+    p.armR.rotation.set(a.armR.x, 0, a.armR.z - sway);
+    p.foreL.rotation.z = a.armL.fz + waveL;
+    p.foreR.rotation.z = a.armR.fz + waveR;
+
+    if (!still && celebrating) lift += Math.abs(Math.sin(sinceMood * 4.2)) * 0.16;
+
     if (!still && s.pokeCount % 2 === 1 && sincePoke < 0.9) {
       // Odd pokes: a quick, slightly embarrassed head shake.
       p.head.rotation.y += Math.sin((sincePoke / 0.9) * Math.PI * 4) * 0.18 * (1 - sincePoke / 0.9);
     }
     p.root.position.y = damp(p.root.position.y, lift, still ? 1000 : 10, dt);
+
+    // Hover ring: stays near the floor, breathes and turns slowly.
+    if (p.ring) {
+      p.ring.position.y = 0.16 + (still ? 0 : -lift * 0.35 + Math.sin(t * 1.5 + 1.6) * 0.012);
+      p.ring.rotation.y = still ? 0 : t * 0.4;
+      p.ring.rotation.x = damp(p.ring.rotation.x, pitch * 0.15, 3, dt);
+      const s2 = 1 + (still ? 0 : Math.sin(t * 1.5) * 0.03);
+      p.ring.scale.set(s2, 1, s2);
+    }
+
+    // Mouth and scan light.
+    a.mouth = damp(a.mouth, mouth, still ? 1000 : 10, dt);
+    if (p.mouth) {
+      p.mouth.scale.y = Math.max(0.08, a.mouth);
+      p.mouth.scale.x = 0.85 + a.mouth * 0.25;
+    }
+    a.scan = damp(a.scan, s.mood === "scanning" ? 1 : 0, still ? 1000 : 8, dt);
+    if (p.scan) {
+      p.scan.scale.x = Math.max(0.0001, a.scan);
+      p.scan.position.y = still ? 0 : Math.sin(t * 3.2) * 0.17;
+    }
+    if (!still && s.mood === "scanning") {
+      p.head.rotation.y += Math.sin(t * 1.6) * 0.12;
+    }
 
     // ---- Eyes: blink, mood shape and mode color ----------------------------------
     let eyeScaleY = 1;
@@ -166,7 +227,8 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
         }
       }
     }
-    if ((s.mood === "happy" && t - s.moodAt < 2.4) || greeting) { eyeScaleY = Math.min(eyeScaleY, 0.38); eyeScaleX = 1.15; }
+    if ((s.mood === "happy" && sinceMood < 2.4) || greeting || celebrating) { eyeScaleY = Math.min(eyeScaleY, 0.38); eyeScaleX = 1.15; }
+    if (s.mood === "scanning") eyeScaleY = Math.min(eyeScaleY, 0.55);
     if (s.mood === "confused") eyeScaleY = Math.min(eyeScaleY, 0.7);
     if (s.mood === "thinking") eyeScaleY = Math.min(eyeScaleY, 0.8);
     p.eyeL.scale.y = damp(p.eyeL.scale.y, eyeScaleY, still ? 1000 : 30, dt);
@@ -174,9 +236,9 @@ export function Character({ signals, version, reducedMotion, panelSide, onSelect
     p.eyeL.scale.x = damp(p.eyeL.scale.x, eyeScaleX, still ? 1000 : 12, dt);
     p.eyeR.scale.x = p.eyeL.scale.x;
 
-    tmpColor.set(MODE_META[s.mode].color);
+    tmpColor.set(s.tint ?? MODE_META[s.mode].color);
     a.eyeColor.lerp(tmpColor, still ? 1 : 1 - Math.exp(-6 * dt));
-    for (const eye of [p.eyeL, p.eyeR]) {
+    for (const eye of [p.eyeL, p.eyeR, ...(p.mouth ? [p.mouth] : [])]) {
       const m = eye.material as THREE.MeshStandardMaterial;
       m.color.copy(a.eyeColor);
       m.emissive.copy(a.eyeColor);

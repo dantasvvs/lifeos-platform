@@ -21,6 +21,15 @@ export function LumiGreeter({ mood = "waving", caption = null, className, poster
     return () => mq.removeEventListener("change", on);
   }, []);
 
+  // A new mood starts its animation from the beginning.
+  useEffect(() => {
+    const s = signals.current;
+    if (s.mood === mood) return;
+    s.mood = mood;
+    s.moodAt = nowSeconds();
+    setVersion((v) => v + 1);
+  }, [mood]);
+
   const onPoke = useCallback(() => {
     const s = signals.current;
     s.pokeAt = nowSeconds();

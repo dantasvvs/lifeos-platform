@@ -28,7 +28,11 @@ export const viewport: Viewport = { themeColor: "#0b0c0d", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Marks that scripts run, so text waiting for an entrance animation starts hidden instead of flashing. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-full flex-col bg-ink-950 text-fg">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald focus:px-3 focus:py-2 focus:text-ink-950">
           Pular para o conteúdo

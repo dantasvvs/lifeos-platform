@@ -8,7 +8,14 @@ export const MODE_META: Record<Mode, { label: string; hint: string; color: strin
 };
 
 /** What the character is doing, beyond following the cursor. */
-export type Mood = "idle" | "listening" | "thinking" | "happy" | "confused" | "waving";
+export type Mood =
+  | "idle" | "listening" | "thinking" | "happy" | "confused" | "waving"
+  /** Reads something: a light sweeps the face. */
+  | "scanning"
+  /** Both arms up, a little hop. */
+  | "celebrating"
+  /** Right arm out to the side, toward the content next to him. */
+  | "pointing";
 
 /**
  * Mutable state shared by the page and the 3D scene. The scene reads it every
@@ -27,6 +34,8 @@ export interface CharacterSignals {
   /** Last poke (click or tap on the character). */
   pokeAt: number;
   pokeCount: number;
+  /** Eye color override (hex); null uses the color of the current mode. */
+  tint: string | null;
   /** Cursor in the stage's frame: -1..1 on both axes, y up. */
   pointer: { x: number; y: number; movedAt: number };
 }
@@ -35,7 +44,7 @@ export function createSignals(mode: Mode): CharacterSignals {
   const now = typeof performance !== "undefined" ? performance.now() / 1000 : 0;
   return {
     mode, modeAt: now, hoverMode: null, mood: "idle", moodAt: now, gaze: "pointer",
-    typedAt: 0, pokeAt: -10, pokeCount: 0, pointer: { x: 0, y: 0, movedAt: 0 },
+    typedAt: 0, pokeAt: -10, pokeCount: 0, tint: null, pointer: { x: 0, y: 0, movedAt: 0 },
   };
 }
 
