@@ -7,8 +7,8 @@ import { createSignals, nowSeconds, type CharacterSignals, type Mood } from "@/c
  * The 3D Lumi on its own, in a given mood. Used where the character greets
  * people (sign-in) rather than drives navigation, so chest clicks count as pokes.
  */
-export function LumiGreeter({ mood = "waving", caption = null, className, poster }: { mood?: Mood; caption?: { live: string; still: string } | null; className?: string; poster?: string }) {
-  const [initial] = useState(() => ({ ...createSignals("sobre"), mood }));
+export function LumiGreeter({ mood = "waving", caption = null, className, poster, tint = null }: { mood?: Mood; caption?: { live: string; still: string } | null; className?: string; poster?: string; tint?: string | null }) {
+  const [initial] = useState(() => ({ ...createSignals("sobre"), mood, tint }));
   const signals = useRef<CharacterSignals>(initial);
   const [version, setVersion] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -29,6 +29,13 @@ export function LumiGreeter({ mood = "waving", caption = null, className, poster
     s.moodAt = nowSeconds();
     setVersion((v) => v + 1);
   }, [mood]);
+
+  useEffect(() => {
+    const s = signals.current;
+    if (s.tint === tint) return;
+    s.tint = tint;
+    setVersion((v) => v + 1);
+  }, [tint]);
 
   const onPoke = useCallback(() => {
     const s = signals.current;

@@ -2,7 +2,7 @@
   What Lumi says on each page of the app. Every tip describes something the
   product really does today; keep them in step with the features.
 */
-export type LumiPose = "idle" | "wave" | "happy" | "think" | "tip";
+export type LumiPose = "idle" | "wave" | "happy" | "think" | "tip" | "scan";
 
 export interface PageTips {
   /** Longest matching prefix wins. */
@@ -81,4 +81,45 @@ export const POSE_SRC: Record<LumiPose, { full: string; bust: string }> = {
   happy: { full: "/lumi/happy.png", bust: "/lumi/happy-bust.png" },
   think: { full: "/lumi/think.png", bust: "/lumi/think-bust.png" },
   tip: { full: "/lumi/tip.png", bust: "/lumi/tip-bust.png" },
+  scan: { full: "/lumi/scan.png", bust: "/lumi/scan-bust.png" },
 };
+
+/* ------------------------------------------------------------------ Lumi per module */
+
+/** Moods the 3D character knows; kept as strings here so this file stays server-safe. */
+export type StageMood = "idle" | "waving" | "scanning" | "thinking" | "pointing" | "celebrating" | "listening";
+
+export interface ModuleLook {
+  prefix: string;
+  /** Accent of the module: the menu pill, the header light and Lumi's eyes. */
+  tone: string;
+  mood: StageMood;
+  /** Still image used before the 3D loads, on phones and without WebGL. */
+  pose: LumiPose;
+}
+
+export const TONES = { emerald: "#2fbf8a", amber: "#e0b15a", blue: "#8fb3d9", paper: "#e9e3d4", muted: "#8f9591" } as const;
+
+export const MODULE_LOOKS: ModuleLook[] = [
+  { prefix: "/dashboard", tone: TONES.emerald, mood: "waving", pose: "wave" },
+  { prefix: "/dashboard/ai", tone: TONES.emerald, mood: "listening", pose: "idle" },
+  { prefix: "/dashboard/dispositivos", tone: TONES.emerald, mood: "scanning", pose: "scan" },
+  { prefix: "/dashboard/compras", tone: TONES.amber, mood: "thinking", pose: "think" },
+  { prefix: "/dashboard/diagnosticos", tone: TONES.blue, mood: "pointing", pose: "tip" },
+  { prefix: "/dashboard/protect", tone: TONES.paper, mood: "celebrating", pose: "happy" },
+  { prefix: "/dashboard/documentos", tone: TONES.paper, mood: "pointing", pose: "tip" },
+  { prefix: "/dashboard/garantias", tone: TONES.paper, mood: "scanning", pose: "scan" },
+  { prefix: "/dashboard/busca", tone: TONES.emerald, mood: "scanning", pose: "scan" },
+  { prefix: "/dashboard/configuracoes", tone: TONES.muted, mood: "idle", pose: "idle" },
+  { prefix: "/dashboard/servicos", tone: TONES.muted, mood: "thinking", pose: "think" },
+  { prefix: "/dashboard/monitor", tone: TONES.muted, mood: "thinking", pose: "think" },
+  { prefix: "/dashboard/insights", tone: TONES.muted, mood: "thinking", pose: "think" },
+];
+
+export function lookFor(pathname: string): ModuleLook {
+  let best = MODULE_LOOKS[0];
+  for (const l of MODULE_LOOKS) {
+    if ((pathname === l.prefix || pathname.startsWith(`${l.prefix}/`)) && l.prefix.length > best.prefix.length) best = l;
+  }
+  return best;
+}

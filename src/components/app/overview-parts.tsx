@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { CategoryIcon } from "@/components/app/category-icon";
-import { POSE_SRC, type LumiPose } from "@/components/lumi/tips";
+import type { LumiPose } from "@/components/lumi/tips";
+import { PageLumi } from "@/components/app/page-stage";
+import { CountUp } from "@/components/motion/count-up";
 import { DEVICE_CATEGORIES } from "@/lib/constants";
 import { cn, daysUntil, formatMoney } from "@/lib/utils";
 
@@ -13,9 +14,8 @@ export interface BriefingAction { href: string; label: string; primary?: boolean
 export function Briefing({ greeting, headline, detail, pose, actions }: { greeting: string; headline: string; detail?: string; pose: LumiPose; actions: BriefingAction[] }) {
   return (
     <section aria-label="Resumo do Lumi" className="relative mb-14 grid items-end gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
-      <div className="relative mx-auto h-44 w-32 sm:mx-0 sm:h-56 sm:w-40">
-        <div className="absolute inset-x-2 bottom-0 h-5 rounded-[50%] bg-black/40 blur-md" aria-hidden />
-        <Image src={POSE_SRC[pose].full} alt="Lumi, o assistente do LIFEOS" fill priority sizes="160px" className="lumi-float object-contain object-bottom" />
+      <div className="relative mx-auto h-44 w-32 sm:mx-0 sm:h-64 sm:w-52" role="img" aria-label="Lumi, o assistente do LIFEOS">
+        <PageLumi className="h-full w-full" mood={pose === "wave" ? "waving" : pose === "happy" ? "celebrating" : pose === "think" ? "thinking" : "idle"} sizes="160px" />
       </div>
       <div className="min-w-0 pb-2">
         <p className="text-[15px] text-fg-muted">{greeting}</p>
@@ -162,7 +162,7 @@ export function Holdings({ devices }: { devices: HoldingDevice[] }) {
   return (
     <section aria-labelledby="patrimonio" className="mb-12">
       <h2 id="patrimonio" className="font-display text-lg font-semibold tracking-tight">Seu patrimônio</h2>
-      <p className="mt-3 font-display text-4xl font-semibold tracking-tight tabular-nums text-fg">{formatMoney(total)}</p>
+      <p className="mt-3 font-display text-4xl font-semibold tracking-tight tabular-nums text-fg"><CountUp value={total} format="money" /></p>
       <p className="mt-1 text-sm text-fg-muted">
         pagos em {devices.length} {devices.length === 1 ? "item" : "itens"}
         {withoutPrice > 0 && `, ${withoutPrice} sem valor informado`}

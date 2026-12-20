@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import { LumiAvatar, LumiTip } from "@/components/lumi/lumi-tip";
+import { PageLumi, StageHeader } from "@/components/app/page-stage";
 import type { LumiPose } from "@/components/lumi/tips";
 import { cn } from "@/lib/utils";
 
@@ -33,28 +34,32 @@ export function PageHeader({
   title, description, crumbs, actions, tip = true,
 }: { title: string; description?: string; crumbs?: Crumb[]; actions?: ReactNode; tip?: boolean }) {
   return (
-    <header className="mb-10">
-      {crumbs && crumbs.length > 1 && (
-        <nav aria-label="Trilha de navegação" className="mb-4">
-          <ol className="flex flex-wrap items-center gap-1 text-sm text-fg-subtle">
-            {crumbs.map((c, i) => (
-              <li key={i} className="flex items-center gap-1">
-                {c.href ? <Link className="hover:text-fg" href={c.href}>{c.label}</Link> : <span aria-current="page" className="text-fg-muted">{c.label}</span>}
-                {i < crumbs.length - 1 && <ChevronRight className="size-3.5" aria-hidden />}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0">
-          <h1 className="font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-fg sm:text-[2.5rem]">{title}</h1>
+    <StageHeader>
+      <div className="relative grid md:grid-cols-[minmax(0,1fr)_230px] lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="relative z-10 min-w-0 px-6 py-7 sm:px-9 sm:py-9">
+          {crumbs && crumbs.length > 1 && (
+            <nav aria-label="Trilha de navegação" className="mb-5">
+              <ol className="flex flex-wrap items-center gap-1 text-sm text-fg-subtle">
+                {crumbs.map((c, i) => (
+                  <li key={i} className="flex items-center gap-1">
+                    {c.href ? <Link className="hover:text-fg" href={c.href}>{c.label}</Link> : <span aria-current="page" className="text-fg-muted">{c.label}</span>}
+                    {i < crumbs.length - 1 && <ChevronRight className="size-3.5" aria-hidden />}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <div className="flex items-start gap-4">
+            <h1 className="min-w-0 flex-1 font-display text-[2.1rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-[3rem]">{title}</h1>
+            <PageLumi still className="-mr-2 -mt-3 h-20 w-16 shrink-0 md:hidden" sizes="64px" />
+          </div>
           {description && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-fg-muted">{description}</p>}
+          {actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}
+          {tip && <LumiTip variant="stage" />}
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+        <PageLumi className="pointer-events-auto hidden min-h-[17rem] md:block" />
       </div>
-      {tip && <LumiTip />}
-    </header>
+    </StageHeader>
   );
 }
 

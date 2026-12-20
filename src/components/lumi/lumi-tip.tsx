@@ -33,7 +33,7 @@ export function LumiAvatar({ pose = "idle", size = 40, className, float = false 
 }
 
 /** Lumi's tip for the current page, below the page title. */
-export function LumiTip() {
+export function LumiTip({ variant = "inline" }: { variant?: "inline" | "stage" }) {
   const pathname = usePathname();
   const page = tipsFor(pathname);
   const [on, setOn] = useLumiTips();
@@ -41,9 +41,12 @@ export function LumiTip() {
   if (!page || !on) return null;
   const tip = page.tips[index % page.tips.length];
   return (
-    <aside aria-label="Dica do Lumi" className="mt-6 flex max-w-3xl items-end gap-3">
-      <LumiAvatar pose={page.pose} size={56} />
-      <div className="relative min-w-0 flex-1 rounded-2xl rounded-bl-sm border border-line bg-ink-900 px-4 py-3">
+    <aside aria-label="Dica do Lumi" className={cn("mt-6 flex max-w-3xl items-end gap-3", variant === "stage" && "max-w-2xl")}>
+      {variant === "inline" && <LumiAvatar pose={page.pose} size={56} />}
+      <div className={cn(
+        "relative min-w-0 flex-1 rounded-2xl border px-4 py-3",
+        variant === "inline" ? "rounded-bl-sm border-line bg-ink-900" : "lumi-bubble border-white/[0.07] bg-white/[0.035] backdrop-blur-sm md:rounded-br-sm",
+      )}>
         <p className="pr-7 text-sm leading-relaxed text-fg">
           <span className="mr-1.5 font-display font-semibold text-emerald">Lumi</span>
           <span aria-live="polite">{tip}</span>
