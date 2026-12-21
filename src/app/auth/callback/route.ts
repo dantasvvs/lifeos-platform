@@ -17,6 +17,7 @@ export async function GET(request: NextRequest) {
   } else if (tokenHash && type) {
     ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
   }
-  const dest = ok ? next : "/login?erro=link";
+  const oauthFailed = url.searchParams.has("error") || url.searchParams.has("error_description");
+  const dest = ok ? next : oauthFailed ? "/login?erro=google" : "/login?erro=link";
   return NextResponse.redirect(new URL(dest, url.origin));
 }

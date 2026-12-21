@@ -61,6 +61,22 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   return { success: `Enviamos um link de confirmação para ${parsed.data.email}. Abra o e-mail para ativar a conta.`, unconfirmed: parsed.data.email };
 }
 
+/** Starts Google sign-in (Supabase OAuth, PKCE). The callback route finishes the session. */
+export async function signInWithGoogle(formData: FormData) {
+  const supabase = await createClient();
+  const origin = await getOrigin();
+  const next = safeNext(String(formData.get("next") ?? ""));
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
+  });
+  if (error || !data.url) {
+    console.error("[google]", error?.code, error?.message);
+    redirect("/login?erro=google");
+  }
+  redirect(data.url);
+}
+
 /** Sends the sign-up confirmation e-mail again. Same answer whether or not the account exists. */
 export async function resendConfirmation(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const parsed = z.object({ email: z.email().trim().toLowerCase() }).safeParse({ email: formData.get("email") });

@@ -59,3 +59,16 @@ Assunto: `Confirme seu novo e-mail no LIFEOS`
 <p>Clique para trocar o e-mail da sua conta de {{ .Email }} para {{ .NewEmail }}.</p>
 <p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email_change&next=/dashboard/configuracoes">Confirmar novo e-mail</a></p>
 ```
+
+## 4. Entrar com o Google
+
+O botão "Continuar com o Google" aparece sozinho no login e no cadastro assim que o
+provedor Google é ligado no Supabase (o app consulta `/auth/v1/settings`, com cache de minutos).
+
+1. Google Cloud Console → APIs e serviços → Tela de consentimento OAuth: tipo Externo,
+   nome do app `LIFEOS`, e-mail de suporte, domínio autorizado `supabase.co`. Publique o app.
+2. Credenciais → Criar credenciais → ID do cliente OAuth → Aplicativo da Web.
+   - Origens JavaScript autorizadas: `https://lifeos-platform-blond.vercel.app`
+   - URIs de redirecionamento autorizados: `https://ivbazcneakykfymatxtu.supabase.co/auth/v1/callback`
+3. Supabase → Authentication → Sign In / Providers → Google: ligar, colar Client ID e
+   Client Secret (o segredo só no painel, nunca no código).

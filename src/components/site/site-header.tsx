@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { scrollToTop } from "@/components/motion/smooth-scroll";
 
 const NAV = [
   { href: "/funcionalidades", label: "Funcionalidades" },
@@ -22,7 +23,15 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink-950/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-        <Link href="/" aria-label="LIFEOS — página inicial" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          aria-label="LIFEOS — página inicial"
+          onClick={(e) => {
+            setOpen(false);
+            // Already on the home page: go back to the top instead of doing nothing.
+            if (pathname === "/") { e.preventDefault(); scrollToTop(); }
+          }}
+        >
           <Logo />
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
