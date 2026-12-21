@@ -31,7 +31,7 @@ async function Content() {
         <div className="mb-8"><ProductForm devices={devices ?? []} /></div>
         {active.length >= 2 && <Section title="Comparar lado a lado"><CompareSelector products={active.map((p) => ({ id: p.id, name: p.name }))} /></Section>}
         {list.length === 0 ? (
-          <EmptyState icon={ShoppingBag} sample={["Placa de vídeo · opção A · R$ 2.190", "Placa de vídeo · opção B · R$ 2.740"]} title="Nenhum produto em análise" description="Cadastre as opções que você está considerando, com o preço que encontrou. Depois compare lado a lado e peça uma análise de compatibilidade." />
+          <EmptyState icon={ShoppingBag} say="Cadastre pelo menos duas opções no formulário acima para eu comparar." sample={["Placa de vídeo · opção A · R$ 2.190", "Placa de vídeo · opção B · R$ 2.740"]} title="Nenhum produto em análise" description="Cadastre as opções que você está considerando, com o preço que encontrou. Depois compare lado a lado e peça uma análise de compatibilidade." />
         ) : (
           ORDER.map((status) => {
             const rows = list.filter((p) => p.status === status);

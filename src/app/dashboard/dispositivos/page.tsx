@@ -51,7 +51,7 @@ async function DeviceList({ searchParams }: { searchParams: SP }) {
       {sp.excluido === "1" && <p role="status" className="mb-6 text-sm text-fg-muted">Equipamento excluído.</p>}
 
       {devices.length === 0 ? (
-        <EmptyState icon={Boxes} title="Nenhum equipamento cadastrado" description="Comece pelo item que você mais usa — o notebook do trabalho ou o celular. Componentes podem ser vinculados depois." sample={["Notebook de trabalho · Dell Latitude 5440", "Desktop · Ryzen 5 5600 · 32 GB", "Smartphone · Galaxy S23"]} />
+        <EmptyState icon={Boxes} say="Use o botão acima para cadastrar o primeiro. Leva menos de um minuto." title="Nenhum equipamento cadastrado" description="Comece pelo item que você mais usa — o notebook do trabalho ou o celular. Componentes podem ser vinculados depois." sample={["Notebook de trabalho · Dell Latitude 5440", "Desktop · Ryzen 5 5600 · 32 GB", "Smartphone · Galaxy S23"]} />
       ) : (
         <>
           <div className="mb-4 flex flex-wrap items-center gap-2">

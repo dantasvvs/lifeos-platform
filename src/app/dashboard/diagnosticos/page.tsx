@@ -17,7 +17,7 @@ async function List() {
   const { data } = await supabase.from("diagnostics").select("id,title,category,status,updated_at,devices(name)").order("updated_at", { ascending: false });
   const rows = data ?? [];
   if (rows.length === 0) {
-    return <EmptyState icon={Wrench} sample={["Notebook esquentando · 2 de 5 etapas", "Wi-Fi caindo à noite · resolvido"]} title="Nenhum diagnóstico ainda" description="Descreva um problema — Wi-Fi caindo, computador lento, aplicativo travando — e siga as etapas uma de cada vez." action={<ButtonLink href="/dashboard/diagnosticos/novo" variant="primary">Iniciar diagnóstico</ButtonLink>} />;
+    return <EmptyState icon={Wrench} say="Conte o que está acontecendo. Eu sugiro uma etapa de cada vez." sample={["Notebook esquentando · 2 de 5 etapas", "Wi-Fi caindo à noite · resolvido"]} title="Nenhum diagnóstico ainda" description="Descreva um problema — Wi-Fi caindo, computador lento, aplicativo travando — e siga as etapas uma de cada vez." action={<ButtonLink href="/dashboard/diagnosticos/novo" variant="primary">Iniciar diagnóstico</ButtonLink>} />;
   }
   const open = rows.filter((r) => r.status === "open" || r.status === "waiting_user");
   const closed = rows.filter((r) => !(r.status === "open" || r.status === "waiting_user"));

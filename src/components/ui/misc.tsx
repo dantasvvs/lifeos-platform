@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight, type LucideIcon } from "lucide-react";
-import { LumiAvatar, LumiTip } from "@/components/lumi/lumi-tip";
+import { LumiTip } from "@/components/lumi/lumi-tip";
 import { PageLumi, StageHeader } from "@/components/app/page-stage";
 import type { LumiPose } from "@/components/lumi/tips";
 import { cn } from "@/lib/utils";
+import { EmptyStage } from "@/components/empty/empty-stage";
 
 type Tone = "neutral" | "emerald" | "amber" | "danger" | "info";
 const tones: Record<Tone, string> = {
@@ -63,60 +64,86 @@ export function PageHeader({
   );
 }
 
+/**
+ * What a list shows before it has anything: Lumi with a short line, the next
+ * step, and an animated preview of how the list will look, labelled as an example.
+ * Server-safe: the icon is rendered here and only serializable props cross to the client half.
+ */
 export function EmptyState({
-  icon: Icon, title, description, action, sample, pose = "tip",
-}: { icon: LucideIcon; title: string; description: string; action?: ReactNode; sample?: string[]; pose?: LumiPose }) {
+  icon: Icon, title, description, action, sample, pose, say,
+}: { icon: LucideIcon; title: string; description: string; action?: ReactNode; sample?: string[]; pose?: LumiPose; say?: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-ink-900/60">
-      <div className="flex flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10">
-        <LumiAvatar pose={pose} size={112} float />
-        <div className="min-w-0">
-          <p className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-fg">
-            <Icon className="size-5 text-emerald" strokeWidth={1.8} aria-hidden />{title}
-          </p>
-          <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-fg-muted">{description}</p>
-          {action && <div className="mt-5">{action}</div>}
-        </div>
-      </div>
-      {sample && sample.length > 0 && (
-        <div className="border-t border-line bg-ink-950/40 px-6 py-5 sm:px-10">
-          <p className="mb-3 text-sm text-fg-subtle">Depois de cadastrar, fica assim (exemplo):</p>
-          <ul className="space-y-2" aria-label="Exemplo do que vai aparecer aqui">
-            {sample.map((row) => (
-              <li key={row} className="flex items-center gap-3 rounded-lg border border-dashed border-ink-700 px-3.5 py-2.5 text-sm text-fg-subtle">
-                <span className="size-2 rounded-full bg-ink-600" aria-hidden />{row}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
+    <EmptyStage
+      icon={<Icon className="size-4" strokeWidth={1.9} />}
+      title={title} description={description} action={action} sample={sample} pose={pose} say={say}
+    />
   );
 }
 
+/** A graphite placeholder with a soft light sweeping across it. */
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse-soft rounded-sm bg-ink-800", className)} aria-hidden />;
+  return (
+    <div
+      className={cn(
+        "relative overflow-hidden bg-white/[0.05]",
+        !className?.includes("rounded") && "rounded-lg",
+        "after:absolute after:inset-0 after:-translate-x-full after:bg-[linear-gradient(100deg,transparent_20%,rgba(255,255,255,0.06)_50%,transparent_80%)]",
+        "motion-safe:after:animate-[skeleton-shimmer_1.8s_ease-in-out_infinite]",
+        className,
+      )}
+      aria-hidden
+    />
+  );
 }
 
-export function ListSkeleton({ rows = 5 }: { rows?: number }) {
+function SkeletonRows({ rows }: { rows: number }) {
   return (
-    <div className="divide-y divide-line rounded-md border border-line" role="status" aria-label="Carregando">
+    <div className="overflow-hidden rounded-[1.5rem] border border-white/[0.06] bg-[#0d1012]/70" aria-hidden>
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="flex items-center gap-4 px-4 py-3.5">
-          <Skeleton className="size-8" />
-          <div className="flex-1 space-y-2"><Skeleton className="h-3 w-1/3" /><Skeleton className="h-2.5 w-1/5" /></div>
-          <Skeleton className="h-3 w-16" />
+        <div key={i} className="flex items-center gap-4 border-b border-white/[0.05] px-5 py-4 last:border-b-0" style={{ opacity: 1 - i * 0.12 }}>
+          <Skeleton className="size-9 shrink-0 rounded-full" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <Skeleton className={cn("h-3", i % 2 ? "w-2/5" : "w-1/2")} />
+            <Skeleton className={cn("h-2.5", i % 2 ? "w-1/4" : "w-1/3")} />
+          </div>
+          <Skeleton className="hidden h-5 w-16 shrink-0 rounded-full sm:block" />
         </div>
       ))}
     </div>
   );
 }
 
+export function ListSkeleton({ rows = 5 }: { rows?: number }) {
+  return (
+    <div role="status" aria-label="Carregando">
+      <span className="sr-only">Carregando</span>
+      <SkeletonRows rows={rows} />
+    </div>
+  );
+}
+
+/** Loading shape of a whole page: the stage header, then a list. */
 export function PageSkeleton() {
   return (
     <div role="status" aria-label="Carregando">
-      <div className="mb-8 border-b border-line pb-6"><Skeleton className="h-6 w-48" /><Skeleton className="mt-3 h-3 w-80" /></div>
-      <ListSkeleton />
+      <span className="sr-only">Carregando</span>
+      <div className="relative mb-10 overflow-hidden rounded-[1.75rem] border border-white/[0.06] bg-[#0d1012]" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(38%_90%_at_88%_75%,rgba(47,191,138,0.09),transparent_70%)]" />
+        <div className="grid md:grid-cols-[minmax(0,1fr)_230px] lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="px-6 py-7 sm:px-9 sm:py-9">
+            <Skeleton className="h-3 w-28 rounded-full" />
+            <Skeleton className="mt-6 h-9 w-3/4 max-w-sm rounded-lg sm:h-11" />
+            <Skeleton className="mt-4 h-3 w-full max-w-lg rounded-full" />
+            <Skeleton className="mt-2 h-3 w-2/3 max-w-md rounded-full" />
+            <div className="mt-7 flex gap-2">
+              <Skeleton className="h-9 w-32 rounded-full" />
+              <Skeleton className="h-9 w-24 rounded-full" />
+            </div>
+          </div>
+          <div className="hidden min-h-[15rem] md:block" />
+        </div>
+      </div>
+      <SkeletonRows rows={5} />
     </div>
   );
 }

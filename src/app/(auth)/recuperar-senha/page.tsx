@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import Link from "next/link";
 import { ResetRequestForm } from "../auth-forms";
 
@@ -7,10 +8,9 @@ export const metadata: Metadata = { title: "Recuperar senha", alternates: { cano
 export default function RecuperarPage() {
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold tracking-tight">Recuperar senha</h1>
-      <p className="mb-8 mt-1.5 text-sm text-fg-muted">Informe o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>
+      <AuthHeading title="Recuperar senha" lead="Informe o e-mail da conta. Enviaremos um link para criar uma nova senha." />
       <ResetRequestForm />
-      <p className="mt-8 text-sm text-fg-subtle"><Link href="/login" className="text-fg underline underline-offset-4">Voltar para o login</Link></p>
+      <p className="mt-8 border-t border-line pt-6 text-sm text-fg-subtle"><Link href="/login" className="font-medium text-fg underline decoration-emerald/50 underline-offset-4 hover:decoration-emerald">Voltar para o login</Link></p>
     </>
   );
 }

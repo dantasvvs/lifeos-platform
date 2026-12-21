@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthHeading } from "@/components/auth/auth-heading";
 import Link from "next/link";
 import { Suspense } from "react";
 import { LoginForm } from "../auth-forms";
@@ -20,10 +21,9 @@ async function Form({ searchParams }: { searchParams: Promise<Record<string, str
 export default function LoginPage(props: PageProps<"/login">) {
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold tracking-tight">Entrar no LIFEOS</h1>
-      <p className="mb-8 mt-1.5 text-sm text-fg-muted">Bem-vindo de volta.</p>
+      <AuthHeading title="Entre na sua conta" lead="Bem-vindo de volta. Seus equipamentos, notas e garantias continuam onde você deixou." />
       <Suspense fallback={null}><Form searchParams={props.searchParams} /></Suspense>
-      <p className="mt-8 text-sm text-fg-subtle">Ainda não tem conta? <Link href="/cadastro" className="text-fg underline underline-offset-4">Criar conta</Link></p>
+      <p className="mt-8 border-t border-line pt-6 text-sm text-fg-subtle">Ainda não tem conta? <Link href="/cadastro" className="font-medium text-fg underline decoration-emerald/50 underline-offset-4 hover:decoration-emerald">Criar conta</Link></p>
     </>
   );
 }

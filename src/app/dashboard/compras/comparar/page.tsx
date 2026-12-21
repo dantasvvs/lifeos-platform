@@ -21,7 +21,7 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
   const { supabase } = await requireUser();
 
   if (ids.length < 2) {
-    return <EmptyState icon={GitCompareArrows} title="Selecione ao menos dois produtos" description="Em Smart Buy, marque de 2 a 4 produtos em análise e clique em Comparar." action={<ButtonLink href="/dashboard/compras">Ir para Smart Buy</ButtonLink>} />;
+    return <EmptyState icon={GitCompareArrows} say="Escolha de 2 a 4 produtos e eu mostro o que muda entre eles." title="Selecione ao menos dois produtos" description="Em Smart Buy, marque de 2 a 4 produtos em análise e clique em Comparar." action={<ButtonLink href="/dashboard/compras" variant="primary">Ir para Smart Buy</ButtonLink>} />;
   }
 
   const [{ data: rows }, { data: budgets }, saved] = await Promise.all([
@@ -30,7 +30,7 @@ async function Compare({ searchParams }: { searchParams: Promise<Record<string, 
     savedId ? supabase.from("comparisons").select("id,title,ai_summary").eq("id", savedId).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   const products = ids.map((id) => (rows ?? []).find((r) => r.id === id)).filter(Boolean) as NonNullable<typeof rows>;
-  if (products.length < 2) return <EmptyState icon={GitCompareArrows} title="Produtos não encontrados" description="Alguns produtos desta comparação foram removidos." />;
+  if (products.length < 2) return <EmptyState icon={GitCompareArrows} title="Produtos não encontrados" description="Alguns produtos desta comparação foram removidos. Volte ao Smart Buy e escolha outros." action={<ButtonLink href="/dashboard/compras" variant="primary">Ir para Smart Buy</ButtonLink>} />;
 
   const budgetId = typeof sp.orcamento === "string" ? sp.orcamento : null;
   const budget = (budgets ?? []).find((b) => b.id === budgetId) ?? null;

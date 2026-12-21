@@ -36,7 +36,7 @@ async function Docs({ searchParams }: { searchParams: Promise<Record<string, str
       <Section title="Novo documento"><UploadPanel userId={user.id} devices={devices ?? []} defaultDevice={device ?? undefined} /></Section>
       <Section title={`Arquivo · ${docs?.length ?? 0} documentos · ${formatBytes(totalBytes)}`}>
         {(docs ?? []).length === 0 ? (
-          <EmptyState icon={FileText} sample={["nota-fiscal-notebook.pdf · Notebook de trabalho", "certificado-garantia-monitor.pdf · Monitor 27\""]} title="Nenhum documento salvo" description="Envie a nota fiscal de um equipamento. Se for uma foto, a IA pode preencher data, loja e valor para você revisar." />
+          <EmptyState icon={FileText} say="Comece pela nota fiscal do equipamento mais caro, no formulário acima." sample={["nota-fiscal-notebook.pdf · Notebook de trabalho", "certificado-garantia-monitor.pdf · Monitor 27\""]} title="Nenhum documento salvo" description="Envie a nota fiscal de um equipamento. Se for uma foto, a IA pode preencher data, loja e valor para você revisar." />
         ) : (
           <>
             <form className="mb-4 flex flex-wrap gap-2" role="search">
