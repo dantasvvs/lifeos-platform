@@ -111,10 +111,10 @@ export function AuthLumiStage() {
       />
       <div className="pointer-events-none absolute inset-x-0 top-[30%] flex justify-center overflow-hidden" aria-hidden>
         <span
-          className="whitespace-nowrap font-display text-[clamp(5rem,12vw,12rem)] font-bold leading-none tracking-[-0.05em] transition-colors duration-700"
+          className="whitespace-nowrap font-display text-[clamp(4rem,8.5vw,10rem)] font-bold leading-none tracking-[-0.05em] transition-colors duration-700"
           style={{ color: "color-mix(in srgb, var(--tint) 9%, transparent)" }}
         >
-          LIFEOS
+          TECNÁRIO
         </span>
       </div>
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay" aria-hidden />

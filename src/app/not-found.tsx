@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <main id="conteudo" className="flex min-h-dvh flex-col items-start justify-center gap-6 px-6 sm:items-center sm:text-center">
-      <Link href="/" aria-label="LIFEOS"><Logo /></Link>
+      <Link href="/" aria-label="Tecnário"><Logo /></Link>
       <div>
         <p className="font-mono text-xs text-fg-subtle">404</p>
         <h1 className="mt-2 text-xl font-semibold">Página não encontrada</h1>

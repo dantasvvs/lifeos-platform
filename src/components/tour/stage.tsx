@@ -17,11 +17,11 @@ class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode
 
 // Without a graphics card the browser draws WebGL on the CPU (SwiftShader,
 // llvmpipe, Microsoft Basic Render). The 3D Lumi would slow every page down
-// there, so those devices get the still image. "lifeos:force-3d" in
+// there, so those devices get the still image. "tecnario:force-3d" in
 // localStorage overrides this (used by the automated browser checks).
 function isSoftwareRenderer(gl: WebGLRenderingContext) {
   try {
-    if (localStorage.getItem("lifeos:force-3d") === "1") return false;
+    if (localStorage.getItem("tecnario:force-3d") === "1") return false;
   } catch { /* storage blocked: decide from the renderer */ }
   const info = gl.getExtension("WEBGL_debug_renderer_info");
   const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
@@ -58,8 +58,8 @@ interface Props {
 }
 
 const DEFAULT_CAPTION = {
-  live: "Este é o Lumi, o mascote do LIFEOS. Toque nas luzes do peito dele para trocar de seção.",
-  still: "Este é o Lumi, o mascote do LIFEOS.",
+  live: "Este é o Lumi, o mascote do Tecnário. Toque nas luzes do peito dele para trocar de seção.",
+  still: "Este é o Lumi, o mascote do Tecnário.",
 };
 
 type Support = "checking" | "webgl" | "none";

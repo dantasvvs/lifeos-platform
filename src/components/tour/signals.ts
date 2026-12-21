@@ -2,7 +2,7 @@ export const MODES = ["sobre", "modulos", "contato"] as const;
 export type Mode = (typeof MODES)[number];
 
 export const MODE_META: Record<Mode, { label: string; hint: string; color: string; chip: string }> = {
-  sobre: { label: "O LIFEOS", hint: "A proposta e como funciona", color: "#2fbf8a", chip: "ChipSobre" },
+  sobre: { label: "O Tecnário", hint: "A proposta e como funciona", color: "#2fbf8a", chip: "ChipSobre" },
   modulos: { label: "Módulos", hint: "O que cada módulo faz", color: "#e0b15a", chip: "ChipModulos" },
   contato: { label: "Contato", hint: "Fale com a equipe", color: "#8fb3d9", chip: "ChipContato" },
 };

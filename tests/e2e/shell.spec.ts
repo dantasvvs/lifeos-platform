@@ -32,7 +32,7 @@ test("menu rail opens on keyboard focus and the / shortcut focuses search", asyn
 test("moving between modules keeps at most one 3D canvas alive", async ({ page }) => {
   const messages: string[] = [];
   page.on("console", (m) => messages.push(m.text()));
-  await page.addInitScript(() => localStorage.setItem("lifeos:force-3d", "1"));
+  await page.addInitScript(() => localStorage.setItem("tecnario:force-3d", "1"));
   await login(page, "A");
   const rail = page.locator("#rail");
   for (const name of ["Tech Center", "Smart Buy", "Tech Fix", "Protect", "Visão geral"]) {

@@ -22,7 +22,7 @@ type Beat = {
 };
 
 const BEATS: Beat[] = [
-  { id: "inicio", word: "LIFEOS", mood: "waving", tint: "#2fbf8a", line: "Oi! Eu sou o Lumi. Vou te mostrar como funciona." },
+  { id: "inicio", word: "TECNÁRIO", mood: "waving", tint: "#2fbf8a", line: "Oi! Eu sou o Lumi. Vou te mostrar como funciona." },
   {
     id: "tech-center", word: "Tech Center", mood: "scanning", tint: "#2fbf8a", line: "Eu leio a ficha de cada equipamento e de cada peça.",
     name: "Tech Center", title: "Tudo o que você tem, com ficha completa.",
@@ -139,7 +139,7 @@ export function HomeStory() {
               className="font-display text-[clamp(2.6rem,5.6vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.04em]"
             />
             <p data-hero-after className="mt-7 max-w-lg text-lg leading-relaxed text-fg-muted">
-              Você não precisa entender de tecnologia para administrar sua tecnologia. O LIFEOS registra o que você tem, acompanha prazos e responde dúvidas com base nos seus próprios dados.
+              Você não precisa entender de tecnologia para administrar sua tecnologia. O Tecnário registra o que você tem, acompanha prazos e responde dúvidas com base nos seus próprios dados.
             </p>
             <div data-hero-after className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="/cadastro" variant="primary" size="lg" className="rounded-full px-6">Criar conta gratuita <ArrowRight className="size-4" /></ButtonLink>
@@ -196,12 +196,12 @@ export function HomeStory() {
                 aria-hidden
               />
               {/* The big word behind Lumi */}
-              <div className="pointer-events-none absolute inset-x-0 top-[14%] flex h-[42%] items-center justify-center overflow-hidden" aria-hidden>
+              <div className="pointer-events-none @container absolute inset-x-0 top-[14%] flex h-[42%] items-center justify-center overflow-hidden" aria-hidden>
                 {BEATS.map((b, i) => (
                   <span
                     key={b.id}
                     className={cn(
-                      "absolute whitespace-nowrap font-display text-[clamp(4rem,13vw,13rem)] font-bold leading-none tracking-[-0.05em] transition-all duration-700 ease-out",
+                      "absolute whitespace-nowrap font-display text-[min(13vw,16cqw,13rem)] font-bold leading-none tracking-[-0.05em] transition-all duration-700 ease-out",
                       i === active ? "translate-y-0 opacity-100" : i < active ? "-translate-y-16 opacity-0" : "translate-y-16 opacity-0",
                     )}
                     style={{ color: `color-mix(in srgb, ${b.tint} 13%, transparent)` }}

@@ -3,7 +3,7 @@ import { PublicHero, Prose } from "@/components/site/public-page";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Quais dados o LIFEOS coleta, como são usados e quais são os seus direitos.",
+  description: "Quais dados o Tecnário coleta, como são usados e quais são os seus direitos.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -12,7 +12,7 @@ export default function PrivacidadePage() {
     <>
       <PublicHero label="Legal" title="Política de privacidade" intro="Última atualização: 19 de dezembro de 2026." />
       <Prose>
-        <p>Esta política explica como o LIFEOS trata dados pessoais, em linha com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+        <p>Esta política explica como o Tecnário trata dados pessoais, em linha com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
         <h2>1. Dados que coletamos</h2>
         <ul>
           <li><strong>Conta:</strong> nome, e-mail e senha (armazenada apenas como hash pelo provedor de autenticação).</li>

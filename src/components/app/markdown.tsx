@@ -44,5 +44,5 @@ export function Markdown({ text }: { text: string }) {
     para.push(line.trim());
   }
   flushPara(); flushList();
-  return <div className="prose-lifeos">{blocks}</div>;
+  return <div className="prose-tecnario">{blocks}</div>;
 }

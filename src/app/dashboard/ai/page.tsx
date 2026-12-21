@@ -13,7 +13,7 @@ import { Chat, type ChatMsg, type PendingAction } from "./chat";
 import { deleteConversation } from "./actions";
 import { ConfirmButton } from "@/components/app/confirm-button";
 
-export const metadata: Metadata = { title: "LIFEOS AI" };
+export const metadata: Metadata = { title: "Tecnário AI" };
 
 async function Assistant({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
@@ -93,7 +93,7 @@ async function Assistant({ searchParams }: { searchParams: Promise<Record<string
 export default function AIPage(props: PageProps<"/dashboard/ai">) {
   return (
     <>
-      <PageHeader title="LIFEOS AI" description="Assistente conectado aos seus dados, com as permissões que você definir." crumbs={[{ label: "Painel", href: "/dashboard" }, { label: "LIFEOS AI" }]} />
+      <PageHeader title="Tecnário AI" description="Assistente conectado aos seus dados, com as permissões que você definir." crumbs={[{ label: "Painel", href: "/dashboard" }, { label: "Tecnário AI" }]} />
       <Suspense fallback={<Skeleton className="h-96" />}><Assistant searchParams={props.searchParams} /></Suspense>
     </>
   );

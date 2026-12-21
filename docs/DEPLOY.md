@@ -1,6 +1,6 @@
 # Deploy na Vercel
 
-Produção: https://lifeos-platform-blond.vercel.app — o projeto `lifeos-platform` está conectado a este repositório: cada push em `main` publica em produção e cada pull request ganha uma URL de preview.
+Produção: https://tecnario.vercel.app — o projeto `lifeos-platform` está conectado a este repositório: cada push em `main` publica em produção e cada pull request ganha uma URL de preview.
 
 ## Configuração do zero
 

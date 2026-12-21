@@ -11,7 +11,7 @@ export type CountKey = "devices" | "products" | "diagnostics" | "documents" | "w
 export const NAV_GROUPS = [
   { label: null, items: [
     { href: "/dashboard", label: "Visão geral", icon: LayoutDashboard, exact: true, tone: TONES.emerald },
-    { href: "/dashboard/ai", label: "LIFEOS AI", icon: Sparkles, tone: TONES.emerald },
+    { href: "/dashboard/ai", label: "Tecnário AI", icon: Sparkles, tone: TONES.emerald },
   ] },
   { label: "Módulos", items: [
     { href: "/dashboard/dispositivos", label: "Tech Center", icon: Boxes, tone: TONES.emerald, count: "devices" },

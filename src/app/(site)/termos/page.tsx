@@ -3,7 +3,7 @@ import { PublicHero, Prose } from "@/components/site/public-page";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
-  description: "Condições de uso da plataforma LIFEOS.",
+  description: "Condições de uso da plataforma Tecnário.",
   alternates: { canonical: "/termos" },
 };
 
@@ -13,7 +13,7 @@ export default function TermosPage() {
       <PublicHero label="Legal" title="Termos de uso" intro="Última atualização: 19 de dezembro de 2026." />
       <Prose>
         <h2>1. O serviço</h2>
-        <p>O LIFEOS é uma plataforma para organizar equipamentos, compras, diagnósticos técnicos, garantias e documentos, com um assistente de inteligência artificial integrado.</p>
+        <p>O Tecnário é uma plataforma para organizar equipamentos, compras, diagnósticos técnicos, garantias e documentos, com um assistente de inteligência artificial integrado.</p>
         <h2>2. Conta</h2>
         <p>Você é responsável pela veracidade dos dados informados e pela guarda da sua senha. Uma conta é pessoal e não deve ser compartilhada.</p>
         <h2>3. Uso aceitável</h2>
@@ -24,7 +24,7 @@ export default function TermosPage() {
         <h2>4. Inteligência artificial</h2>
         <p>As respostas da IA são geradas automaticamente e podem conter erros. Elas não substituem assistência técnica profissional. Verifique informações críticas — especialmente preços, compatibilidade e procedimentos que envolvam risco a dados ou equipamentos — antes de agir. Faça backup antes de qualquer procedimento sugerido que possa afetar seus dados.</p>
         <h2>5. Preços e compras</h2>
-        <p>O LIFEOS não vende produtos. Preços exibidos no SMART BUY são informados pelo usuário, salvo indicação explícita de outra origem.</p>
+        <p>O Tecnário não vende produtos. Preços exibidos no SMART BUY são informados pelo usuário, salvo indicação explícita de outra origem.</p>
         <h2>6. Planos</h2>
         <p>O plano Essencial é gratuito e possui limites de uso. Planos pagos, quando lançados, terão condições próprias apresentadas antes da contratação.</p>
         <h2>7. Seus dados</h2>

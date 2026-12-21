@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  LIFEOS design tokens
+  Tecnário design tokens
   Graphite base, charcoal surfaces, emerald used only for action and state.
 */
 @theme {
@@ -109,21 +109,21 @@ body {
   background-size: 56px 56px;
 }
 
-.prose-lifeos p { margin: 0 0 0.75em; }
-.prose-lifeos p:last-child { margin-bottom: 0; }
-.prose-lifeos ul, .prose-lifeos ol { margin: 0 0 0.75em; padding-left: 1.2em; }
-.prose-lifeos ul { list-style: disc; }
-.prose-lifeos ol { list-style: decimal; }
-.prose-lifeos li { margin: 0.2em 0; }
-.prose-lifeos strong { color: var(--color-fg); font-weight: 600; }
-.prose-lifeos code {
+.prose-tecnario p { margin: 0 0 0.75em; }
+.prose-tecnario p:last-child { margin-bottom: 0; }
+.prose-tecnario ul, .prose-tecnario ol { margin: 0 0 0.75em; padding-left: 1.2em; }
+.prose-tecnario ul { list-style: disc; }
+.prose-tecnario ol { list-style: decimal; }
+.prose-tecnario li { margin: 0.2em 0; }
+.prose-tecnario strong { color: var(--color-fg); font-weight: 600; }
+.prose-tecnario code {
   font-family: var(--font-mono);
   font-size: 0.85em;
   background: var(--color-ink-800);
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
-.prose-lifeos h3, .prose-lifeos h4 { font-weight: 600; margin: 1em 0 0.4em; color: var(--color-fg); }
+.prose-tecnario h3, .prose-tecnario h4 { font-weight: 600; margin: 1em 0 0.4em; color: var(--color-fg); }
 
 .legal h2 { font-size: 1.05rem; font-weight: 600; margin: 2.2rem 0 0.6rem; color: var(--color-fg); }
 .legal p, .legal li { color: var(--color-fg-muted); line-height: 1.7; }

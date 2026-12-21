@@ -14,7 +14,7 @@ export interface BriefingAction { href: string; label: string; primary?: boolean
 export function Briefing({ greeting, headline, detail, pose, actions }: { greeting: string; headline: string; detail?: string; pose: LumiPose; actions: BriefingAction[] }) {
   return (
     <section aria-label="Resumo do Lumi" className="relative mb-14 grid items-end gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
-      <div className="relative mx-auto h-44 w-32 sm:mx-0 sm:h-64 sm:w-52" role="img" aria-label="Lumi, o assistente do LIFEOS">
+      <div className="relative mx-auto h-44 w-32 sm:mx-0 sm:h-64 sm:w-52" role="img" aria-label="Lumi, o assistente do Tecnário">
         <PageLumi className="h-full w-full" mood={pose === "wave" ? "waving" : pose === "happy" ? "celebrating" : pose === "think" ? "thinking" : "idle"} sizes="160px" />
       </div>
       <div className="min-w-0 pb-2">

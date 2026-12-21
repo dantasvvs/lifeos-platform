@@ -94,7 +94,7 @@ export function TourExperience() {
 
   return (
     <div className="relative">
-      <h1 className="sr-only">Conheça o LIFEOS</h1>
+      <h1 className="sr-only">Conheça o Tecnário</h1>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[70vh] bg-[radial-gradient(70%_60%_at_25%_20%,rgba(47,191,138,0.07),transparent_70%)]" aria-hidden />
       <div className="relative mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
         {/* Character */}

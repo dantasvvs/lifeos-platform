@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("/conheca switches sections without reloading and keeps them in the URL", async ({ page }) => {
   await page.goto("/conheca");
   const tabs = page.getByRole("tablist", { name: "Seções" });
-  await expect(tabs.getByRole("tab", { name: "O LIFEOS" })).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.getByRole("tab", { name: "O Tecnário" })).toHaveAttribute("aria-selected", "true");
 
   // A marker on window survives only if the page is not reloaded.
   await page.evaluate(() => { (window as unknown as { marker: number }).marker = 1; });

@@ -22,7 +22,7 @@ const stepResponseSchema = z.object({
   resolved: z.boolean().default(false),
 });
 
-const SYSTEM = `Você é o motor de diagnóstico TECH FIX do LIFEOS. Conduza um diagnóstico técnico PROGRESSIVO, um passo de cada vez.
+const SYSTEM = `Você é o motor de diagnóstico TECH FIX do Tecnário. Conduza um diagnóstico técnico PROGRESSIVO, um passo de cada vez.
 Processo: entender o problema → pedir informações relevantes → levantar causas possíveis → propor UMA etapa de teste por vez → receber o resultado → atualizar hipóteses → apresentar solução ou próximos passos.
 Regras:
 - Cada resposta contém exatamente um próximo passo claro e seguro, com instruções passo a passo quando for uma ação.

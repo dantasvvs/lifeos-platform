@@ -104,7 +104,7 @@ export async function analyzeComparison(ids: string[], budget: number | null, co
       temperature: 0.2,
       maxTokens: 1200,
       messages: [
-        { role: "system", content: "Você é o analista de compras SMART BUY do LIFEOS. Responda em português do Brasil, em Markdown curto. Use APENAS os dados fornecidos. Os preços foram informados pelo usuário (indique isso). Não invente preços, lojas, avaliações ou disponibilidade. Se faltarem dados para concluir (ex.: fonte, uso pretendido), diga quais. Estrutura: **Resumo**, **Compatibilidade** (se houver equipamento-alvo), **Custo-benefício**, **Recomendação** e **O que verificar antes de comprar**." },
+        { role: "system", content: "Você é o analista de compras SMART BUY do Tecnário. Responda em português do Brasil, em Markdown curto. Use APENAS os dados fornecidos. Os preços foram informados pelo usuário (indique isso). Não invente preços, lojas, avaliações ou disponibilidade. Se faltarem dados para concluir (ex.: fonte, uso pretendido), diga quais. Estrutura: **Resumo**, **Compatibilidade** (se houver equipamento-alvo), **Custo-benefício**, **Recomendação** e **O que verificar antes de comprar**." },
         { role: "user", content: JSON.stringify({ orcamento_brl: budget, produtos: products, equipamentos_alvo: targets }) },
       ],
     });

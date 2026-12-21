@@ -10,7 +10,7 @@ import { Reveal, SplitText } from "@/components/motion/reveal";
 import { PLANS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: { absolute: "LIFEOS — Gestão tecnológica pessoal e profissional" },
+  title: { absolute: "Tecnário — Gestão tecnológica pessoal e profissional" },
   alternates: { canonical: "/" },
 };
 
@@ -73,7 +73,7 @@ export default function HomePage() {
       {/* AI */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-2" aria-labelledby="ia">
         <div>
-          <p className="mb-4 text-sm text-fg-muted">LIFEOS AI</p>
+          <p className="mb-4 text-sm text-fg-muted">Tecnário AI</p>
           <SplitText id="ia" text="Um assistente que olha para os seus dados antes de responder." className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]" />
           <p className="mt-4 text-base leading-relaxed text-fg-muted">
             Pergunte qual placa de vídeo comprar e ele verifica o computador cadastrado, os componentes instalados e o orçamento que você definiu. Se faltar uma informação — a potência da fonte, por exemplo — ele pergunta em vez de adivinhar.
@@ -89,7 +89,7 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-        <div className="rounded-[1.4rem] border border-ink-700 bg-ink-900 shadow-[0_30px_90px_-40px_rgba(0,0,0,0.9)]" role="img" aria-label="Exemplo de conversa com o LIFEOS AI">
+        <div className="rounded-[1.4rem] border border-ink-700 bg-ink-900 shadow-[0_30px_90px_-40px_rgba(0,0,0,0.9)]" role="img" aria-label="Exemplo de conversa com o Tecnário AI">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <span className="text-sm font-medium">Upgrade de placa de vídeo</span>
             <span className="text-xs text-fg-subtle">exemplo</span>

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "LIFEOS — Gestão tecnológica pessoal e profissional";
+export const alt = "Tecnário — Gestão tecnológica pessoal e profissional";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ export default function OgImage() {
           <div style={{ fontSize: 28, color: "#a6aba8", marginTop: 24 }}>Você não precisa entender de tecnologia para administrar sua tecnologia.</div>
         </div>
         <div style={{ display: "flex", gap: 28, fontSize: 22, color: "#2fbf8a", letterSpacing: 3 }}>
-          <span>TECH CENTER</span><span>SMART BUY</span><span>TECH FIX</span><span>PROTECT</span><span>LIFEOS AI</span>
+          <span>TECH CENTER</span><span>SMART BUY</span><span>TECH FIX</span><span>PROTECT</span><span>TECNÁRIO AI</span>
         </div>
       </div>
     ),

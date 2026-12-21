@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ Pinned state */
 
-const PIN_KEY = "lifeos:rail-pinned";
-const PIN_EVENT = "lifeos:rail-pinned";
+const PIN_KEY = "tecnario:rail-pinned";
+const PIN_EVENT = "tecnario:rail-pinned";
 function subscribePin(cb: () => void) {
   window.addEventListener(PIN_EVENT, cb);
   window.addEventListener("storage", cb);
@@ -213,7 +213,7 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
       }}
     >
       <Search className="pointer-events-none absolute left-[15px] top-1/2 size-[18px] -translate-y-1/2 text-fg-subtle" strokeWidth={1.7} aria-hidden />
-      <label htmlFor="busca-global" className="sr-only">Buscar no LIFEOS</label>
+      <label htmlFor="busca-global" className="sr-only">Buscar no Tecnário</label>
       <input
         id="busca-global"
         value={q}
@@ -234,7 +234,7 @@ function RailBody({ open, pinned, onPin, onNavigate, userSlot, drawer = false }:
   return (
     <>
       <div className="flex h-[60px] shrink-0 items-center justify-between pl-[26px] pr-3">
-        <Link href="/dashboard" onClick={onNavigate} aria-label="LIFEOS — visão geral" className="inline-flex shrink-0 items-center gap-2 text-fg">
+        <Link href="/dashboard" onClick={onNavigate} aria-label="Tecnário — visão geral" className="inline-flex shrink-0 items-center gap-2 text-fg">
           <LogoMark />
           <span className="rail-fade font-mono text-sm font-semibold tracking-[0.18em]">LIFE<span className="text-fg-subtle">OS</span></span>
         </Link>
@@ -366,7 +366,7 @@ export function AppShell({ children, userSlot, countsSlot }: { children: ReactNo
           <button ref={menuButton} className="grid size-9 place-items-center rounded-md text-fg-muted hover:bg-ink-800" onClick={() => setDrawer(true)} aria-label="Abrir menu" aria-expanded={drawer}>
             <Menu className="size-5" />
           </button>
-          <Link href="/dashboard" aria-label="LIFEOS"><Logo /></Link>
+          <Link href="/dashboard" aria-label="Tecnário"><Logo /></Link>
           <span className="size-9" />
         </header>
         <main id="conteudo" tabIndex={-1} className="mx-auto w-full outline-none max-w-6xl flex-1 px-5 py-8 sm:px-10 lg:py-10">{children}</main>

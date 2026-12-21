@@ -109,7 +109,7 @@ async function Content() {
           )}
         </section>
         <p className="border-t border-line pt-6 text-xs leading-relaxed text-fg-subtle">
-          <strong className="font-medium text-fg-muted">Origem dos dados:</strong> preços, lojas e especificações são inseridos por você. O LIFEOS ainda não possui integração com lojas; quando houver, cada valor indicará a fonte e a data da consulta.
+          <strong className="font-medium text-fg-muted">Origem dos dados:</strong> preços, lojas e especificações são inseridos por você. O Tecnário ainda não possui integração com lojas; quando houver, cada valor indicará a fonte e a data da consulta.
         </p>
       </aside>
     </div>

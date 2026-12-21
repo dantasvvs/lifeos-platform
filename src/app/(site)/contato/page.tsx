@@ -5,7 +5,7 @@ import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Contato e suporte",
-  description: "Fale com a equipe do LIFEOS sobre suporte, planos, parcerias ou segurança.",
+  description: "Fale com a equipe do Tecnário sobre suporte, planos, parcerias ou segurança.",
   alternates: { canonical: "/contato" },
 };
 

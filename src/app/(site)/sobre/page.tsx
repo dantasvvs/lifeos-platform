@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Sobre",
-  description: "Por que o LIFEOS existe e como pensamos a gestão de tecnologia pessoal e profissional.",
+  description: "Por que o Tecnário existe e como pensamos a gestão de tecnologia pessoal e profissional.",
   alternates: { canonical: "/sobre" },
 };
 
@@ -12,9 +12,9 @@ export default function SobrePage() {
   return (
     <>
       <PublicHero
-        label="Sobre o LIFEOS"
+        label="Sobre o Tecnário"
         title="Tecnologia virou patrimônio. Faltava um jeito simples de administrá-la."
-        intro="Quem trabalha, estuda ou empreende acumula notebooks, celulares, monitores, periféricos e assinaturas. As informações sobre eles ficam espalhadas em e-mails, caixas e memória. O LIFEOS reúne tudo em um só lugar."
+        intro="Quem trabalha, estuda ou empreende acumula notebooks, celulares, monitores, periféricos e assinaturas. As informações sobre eles ficam espalhadas em e-mails, caixas e memória. O Tecnário reúne tudo em um só lugar."
       />
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-3">
         {[

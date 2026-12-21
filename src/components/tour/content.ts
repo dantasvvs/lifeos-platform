@@ -1,12 +1,12 @@
 /*
   Text for /conheca. It repeats what the rest of the public site says about
-  LIFEOS (home and /funcionalidades); keep them in step when a module changes.
+  Tecnário (home and /funcionalidades); keep them in step when a module changes.
 */
 import { Bot, Boxes, ShieldCheck, ShoppingBag, Wrench, type LucideIcon } from "lucide-react";
 
 export const INTRO = {
   title: "Seus equipamentos, compras e garantias em um único lugar.",
-  lead: "Você não precisa entender de tecnologia para administrar sua tecnologia. O LIFEOS registra o que você tem, acompanha prazos e responde dúvidas com base nos seus próprios dados.",
+  lead: "Você não precisa entender de tecnologia para administrar sua tecnologia. O Tecnário registra o que você tem, acompanha prazos e responde dúvidas com base nos seus próprios dados.",
   status: "Todos os módulos disponíveis hoje estão na conta gratuita.",
 };
 
@@ -72,7 +72,7 @@ export const MODULES: TourModule[] = [
     ],
   },
   {
-    id: "ai", icon: Bot, code: "05", name: "LIFEOS AI", title: "Assistente central",
+    id: "ai", icon: Bot, code: "05", name: "Tecnário AI", title: "Assistente central",
     summary: "Um assistente que consulta equipamentos, garantias, documentos, compras e diagnósticos antes de responder.",
     details: [
       "Chat com histórico de conversas.",

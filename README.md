@@ -1,17 +1,17 @@
-# LIFEOS
+# Tecnário
 
 Plataforma inteligente de gestão tecnológica pessoal e profissional.
 
-**Acesse:** [lifeos-platform-blond.vercel.app](https://lifeos-platform-blond.vercel.app)
+**Acesse:** [tecnario.vercel.app](https://tecnario.vercel.app)
 
-O LIFEOS registra os equipamentos e componentes de uma pessoa, guarda notas fiscais e garantias com alertas de vencimento, compara produtos antes da compra, conduz diagnósticos de problemas e oferece um assistente de IA que consulta esses dados — com permissões definidas pelo usuário e confirmação explícita antes de qualquer alteração.
+O Tecnário registra os equipamentos e componentes de uma pessoa, guarda notas fiscais e garantias com alertas de vencimento, compara produtos antes da compra, conduz diagnósticos de problemas e oferece um assistente de IA que consulta esses dados — com permissões definidas pelo usuário e confirmação explícita antes de qualquer alteração.
 
 ## Módulos
 
 | Módulo | Rota | Estado |
 | --- | --- | --- |
 | Visão geral | `/dashboard` | Funcional |
-| LIFEOS AI | `/dashboard/ai` | Funcional (requer chave de provedor) |
+| Tecnário AI | `/dashboard/ai` | Funcional (requer chave de provedor) |
 | Tech Center | `/dashboard/dispositivos` | Funcional |
 | Smart Buy | `/dashboard/compras` | Funcional (análise por IA opcional) |
 | Tech Fix | `/dashboard/diagnosticos` | Funcional (roteiro básico sem IA; passos guiados com IA) |
@@ -82,7 +82,7 @@ Chaves de IA nunca usam o prefixo `NEXT_PUBLIC_`. Sem chave configurada, o produ
 
 ## Limitações conhecidas
 
-- Preços e especificações de produtos são informados pelo usuário; o LIFEOS não consulta lojas.
+- Preços e especificações de produtos são informados pelo usuário; o Tecnário não consulta lojas.
 - Extração automática de dados de documentos funciona com imagens e texto; PDFs são armazenados, mas não lidos pela IA.
 - Planos pagos são exibidos, mas não há cobrança integrada.
 - Digital Hub, Monitor e Insights ainda não estão implementados.

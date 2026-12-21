@@ -15,7 +15,7 @@ const ROWS: Array<[string, boolean | string, boolean | string, boolean | string]
   ["SMART BUY — comparação e orçamentos", true, true, true],
   ["TECH FIX — diagnóstico guiado", true, true, true],
   ["PROTECT — documentos e garantias", true, true, true],
-  ["LIFEOS AI — solicitações por mês", String(PLANS.free.aiRequestsPerMonth), PLANS.pro.aiRequestsPerMonth.toLocaleString("pt-BR"), PLANS.business.aiRequestsPerMonth.toLocaleString("pt-BR")],
+  ["Tecnário AI — solicitações por mês", String(PLANS.free.aiRequestsPerMonth), PLANS.pro.aiRequestsPerMonth.toLocaleString("pt-BR"), PLANS.business.aiRequestsPerMonth.toLocaleString("pt-BR")],
   ["Equipamentos", String(PLANS.free.devices), String(PLANS.pro.devices), PLANS.business.devices.toLocaleString("pt-BR")],
   ["Armazenamento de documentos", "200 MB", "5 GB", "25 GB"],
   ["Exportação de dados", true, true, true],
@@ -33,7 +33,7 @@ export default function PlanosPage() {
     <>
       <PublicHero
         label="Planos"
-        title="Use o LIFEOS sem custo. Planos pagos chegam depois."
+        title="Use o Tecnário sem custo. Planos pagos chegam depois."
         intro="O plano Essencial é gratuito e inclui todos os módulos. Pro e Equipe ainda não estão à venda; os limites abaixo são os previstos e podem mudar antes do lançamento."
       />
       <div className="mx-auto max-w-6xl px-5 py-12">

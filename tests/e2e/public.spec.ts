@@ -10,7 +10,7 @@ for (const path of PAGES) {
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     await expect(page.locator("h1").first()).toBeVisible();
-    await expect(page).toHaveTitle(/LIFEOS/);
+    await expect(page).toHaveTitle(/Tecnário/);
     expect(errors).toEqual([]);
   });
 }

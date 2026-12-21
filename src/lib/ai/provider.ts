@@ -66,7 +66,7 @@ export const PROVIDERS: Record<ProviderId, ProviderSpec> = {
     baseUrl: "https://openrouter.ai/api/v1",
     keyEnv: "OPENROUTER_API_KEY",
     defaultModel: "google/gemini-2.5-flash",
-    extraHeaders: { "X-Title": "LIFEOS" },
+    extraHeaders: { "X-Title": "Tecnário" },
   },
   gateway: {
     label: "Vercel AI Gateway",

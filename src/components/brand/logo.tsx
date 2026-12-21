@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** LIFEOS symbol: an open system frame with an active node — "your tech, under supervision". */
+/** Tecnário symbol: an open system frame with an active node — "your tech, under supervision". */
 export function LogoMark({ className, title }: { className?: string; title?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={cn("size-5", className)} role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
@@ -23,7 +23,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
       <LogoMark />
       {!compact && (
         <span className="font-mono text-sm font-semibold tracking-[0.18em]">
-          LIFE<span className="text-fg-subtle">OS</span>
+          TEC<span className="text-fg-subtle">NÁRIO</span>
         </span>
       )}
     </span>

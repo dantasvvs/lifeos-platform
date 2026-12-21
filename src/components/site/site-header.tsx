@@ -25,7 +25,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
         <Link
           href="/"
-          aria-label="LIFEOS — página inicial"
+          aria-label="Tecnário — página inicial"
           onClick={(e) => {
             setOpen(false);
             // Already on the home page: go back to the top instead of doing nothing.

@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 import { POSE_SRC, tipsFor, type LumiPose } from "./tips";
 
 /* Whether Lumi's tips are shown, kept in localStorage and shared by every tip on screen. */
-const KEY = "lifeos:lumi-tips";
-const EVENT = "lifeos:lumi-tips";
+const KEY = "tecnario:lumi-tips";
+const EVENT = "tecnario:lumi-tips";
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
   window.addEventListener("storage", cb);

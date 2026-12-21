@@ -4,7 +4,7 @@ import { PublicHero } from "@/components/site/public-page";
 
 export const metadata: Metadata = {
   title: "Segurança e privacidade",
-  description: "Como o LIFEOS protege sua conta, seus documentos e o acesso da IA aos seus dados.",
+  description: "Como o Tecnário protege sua conta, seus documentos e o acesso da IA aos seus dados.",
   alternates: { canonical: "/seguranca" },
 };
 
@@ -25,7 +25,7 @@ export default function SegurancaPage() {
       <PublicHero
         label="Segurança"
         title="Proteção pensada desde o banco de dados."
-        intro="Um resumo objetivo das medidas técnicas do LIFEOS. Os detalhes legais estão na política de privacidade."
+        intro="Um resumo objetivo das medidas técnicas do Tecnário. Os detalhes legais estão na política de privacidade."
       />
       <div className="mx-auto max-w-6xl px-5 py-12">
         <dl className="divide-y divide-line border-y border-line">

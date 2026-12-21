@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/misc";
 
 export const metadata: Metadata = {
   title: "Funcionalidades",
-  description: "TECH CENTER, SMART BUY, TECH FIX, PROTECT e LIFEOS AI: o que cada módulo faz hoje e o que está planejado.",
+  description: "TECH CENTER, SMART BUY, TECH FIX, PROTECT e Tecnário AI: o que cada módulo faz hoje e o que está planejado.",
   alternates: { canonical: "/funcionalidades" },
 };
 
@@ -28,7 +28,7 @@ const MODULES = [
     items: ["Upload de notas fiscais, comprovantes, manuais e certificados (PDF, imagem ou texto, até 10 MB)", "Datas de aquisição e vencimento, com alertas configuráveis", "Pesquisa e organização por equipamento", "Leitura de documentos por IA, com confirmação antes de salvar"],
   },
   {
-    id: "ai", name: "LIFEOS AI", title: "Assistente central",
+    id: "ai", name: "Tecnário AI", title: "Assistente central",
     items: ["Chat com histórico de conversas", "Consulta a equipamentos, garantias, documentos, compras e diagnósticos — conforme sua autorização", "Exibe as consultas feitas em cada resposta", "Ações que alteram dados ficam pendentes até sua confirmação", "Memórias opcionais e controle de consumo por plano"],
   },
 ];
@@ -45,7 +45,7 @@ export default function FuncionalidadesPage() {
     <>
       <PublicHero
         label="Funcionalidades"
-        title="O que o LIFEOS faz hoje."
+        title="O que o Tecnário faz hoje."
         intro="Os módulos abaixo estão disponíveis na conta gratuita. No fim da página, o que está planejado — sem promessas de data."
       />
       <div className="mx-auto max-w-6xl px-5 py-6">

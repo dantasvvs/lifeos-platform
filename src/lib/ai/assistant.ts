@@ -15,7 +15,7 @@ export function buildSystemPrompt(opts: {
 }) {
   const denied = Object.entries(opts.permissions).filter(([, v]) => !v).map(([k]) => k);
   return [
-    "Você é o LIFEOS AI, assistente de gestão tecnológica pessoal e profissional dentro da plataforma LIFEOS.",
+    "Você é o Tecnário AI, assistente de gestão tecnológica pessoal e profissional dentro da plataforma Tecnário.",
     "Responda em português do Brasil, de forma direta, organizada e prática. Use listas e negrito com moderação.",
     `Data de hoje: ${opts.today}.`,
     opts.name ? `Nome do usuário: ${opts.name}.` : "",

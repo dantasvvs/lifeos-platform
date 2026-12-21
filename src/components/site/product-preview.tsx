@@ -11,18 +11,18 @@ export function ProductPreview() {
     { icon: Monitor, name: "Monitor 27\"", meta: "LG · 27GP850", tag: <Badge tone="emerald">Garantia 1 a</Badge> },
   ];
   const nav = [
-    [Boxes, "Tech Center", true], [Sparkles, "LIFEOS AI", false], [Wrench, "Tech Fix", false], [ShieldCheck, "Protect", false],
+    [Boxes, "Tech Center", true], [Sparkles, "Tecnário AI", false], [Wrench, "Tech Fix", false], [ShieldCheck, "Protect", false],
   ] as const;
   return (
-    <div className="relative overflow-hidden rounded-lg border border-ink-700 bg-ink-900 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]" aria-label="Demonstração da interface do LIFEOS com dados de exemplo" role="img">
+    <div className="relative overflow-hidden rounded-lg border border-ink-700 bg-ink-900 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]" aria-label="Demonstração da interface do Tecnário com dados de exemplo" role="img">
       <div className="flex h-9 items-center justify-between border-b border-line px-3">
         <div className="flex gap-1.5"><span className="size-2.5 rounded-full bg-ink-700" /><span className="size-2.5 rounded-full bg-ink-700" /><span className="size-2.5 rounded-full bg-ink-700" /></div>
-        <span className="font-mono text-xs text-fg-faint">lifeos / dashboard / dispositivos</span>
+        <span className="font-mono text-xs text-fg-faint">tecnario / dashboard / dispositivos</span>
         <span className="label text-2xs">dados de exemplo</span>
       </div>
       <div className="grid grid-cols-1 text-left xl:grid-cols-[148px_1fr]">
         <aside className="hidden border-r border-line p-3 xl:block">
-          <div className="mb-4 flex items-center gap-2 px-1"><LogoMark className="size-4" /><span className="font-mono text-xs tracking-[0.18em]">LIFEOS</span></div>
+          <div className="mb-4 flex items-center gap-2 px-1"><LogoMark className="size-4" /><span className="font-mono text-xs tracking-[0.18em]">TECNÁRIO</span></div>
           <ul className="space-y-0.5">
             {nav.map(([Icon, label, active]) => (
               <li key={label} className={`flex items-center gap-2 rounded-sm px-2 py-1.5 text-[11.5px] ${active ? "bg-ink-800 text-fg" : "text-fg-subtle"}`}>
@@ -52,7 +52,7 @@ export function ProductPreview() {
             ))}
           </ul>
           <div className="mt-3 rounded-md border border-line bg-ink-950/60 p-3">
-            <p className="mb-1.5 flex items-center gap-1.5 font-mono text-xs text-fg-subtle"><StatusDot tone="emerald" /> LIFEOS AI · consultou 2 equipamentos</p>
+            <p className="mb-1.5 flex items-center gap-1.5 font-mono text-xs text-fg-subtle"><StatusDot tone="emerald" /> Tecnário AI · consultou 2 equipamentos</p>
             <p className="text-[11.5px] leading-relaxed text-fg-muted">
               A fonte do desktop não está cadastrada. Antes de indicar uma placa nova, preciso da potência dela — o restante dos componentes é compatível com PCIe 4.0.
             </p>

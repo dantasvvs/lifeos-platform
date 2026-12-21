@@ -1,5 +1,5 @@
 /**
- * Builds the LIFEOS mascot ("Lumi", version 2) as a binary glTF.
+ * Builds the Tecnário mascot ("Lumi", version 2) as a binary glTF.
  *
  *   node scripts/character/build-character.mjs
  *

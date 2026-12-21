@@ -6,7 +6,7 @@ import { NavCounts } from "@/components/app/nav-counts";
 import { Skeleton } from "@/components/ui/misc";
 
 export const metadata: Metadata = {
-  title: { default: "Painel", template: "%s · LIFEOS" },
+  title: { default: "Painel", template: "%s · Tecnário" },
   robots: { index: false, follow: false },
 };
 
