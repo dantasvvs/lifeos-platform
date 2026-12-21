@@ -68,6 +68,18 @@ export function WarrantyTimeline({ warranties, threshold }: { warranties: Timeli
     if (days <= span && days >= 24) ticks.push({ label: d.getMonth() === 0 ? `${MONTHS[0]} ${String(d.getFullYear()).slice(2)}` : MONTHS[d.getMonth()], pct: (days / span) * 100 });
   }
 
+  if (warranties.length === 0) {
+    return (
+      <section aria-labelledby="linha-garantias" className="mb-14 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-ink-900/60 px-5 py-4">
+        <div>
+          <h2 id="linha-garantias" className="font-display text-lg font-semibold tracking-tight">Garantias</h2>
+          <p className="mt-0.5 text-sm text-fg-muted">Nenhuma garantia cadastrada. Registre uma e eu aviso {threshold} dias antes de vencer.</p>
+        </div>
+        <Link href="/dashboard/garantias" className="rounded-full border border-line px-4 py-2 text-sm text-fg hover:border-emerald/60 hover:text-emerald">Cadastrar garantia</Link>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="linha-garantias" className="mb-14">
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

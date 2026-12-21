@@ -30,7 +30,7 @@ async function Warranties({ searchParams }: { searchParams: Promise<Record<strin
     <>
       <Section title="Registrar garantia"><WarrantyForm devices={devices ?? []} documents={docs ?? []} defaultDevice={defaultDevice} /></Section>
       {list.length === 0 ? (
-        <EmptyState icon={BadgeCheck} say="Registre no formulário acima e eu aviso antes de vencer." sample={["Notebook de trabalho · vence em 214 dias", "Desktop · vence em 18 dias"]} title="Nenhuma garantia registrada" description="Registre a garantia de fábrica ou estendida dos seus equipamentos. Você será alertado antes do vencimento." />
+        <EmptyState icon={BadgeCheck} say="Registre em Registrar garantia e eu aviso antes de vencer." sample={["Notebook de trabalho · vence em 214 dias", "Desktop · vence em 18 dias"]} title="Nenhuma garantia registrada" description="Registre a garantia de fábrica ou estendida dos seus equipamentos. Você será alertado antes do vencimento." />
       ) : (
         <>
           <Section title={`Vigentes · ${active.length}`}>

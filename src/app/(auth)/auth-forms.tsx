@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useActionState } from "react";
-import { login, signup, requestReset, updatePassword, type AuthState } from "./actions";
+import { login, signup, requestReset, resendConfirmation, updatePassword, type AuthState } from "./actions";
 import { Checkbox, Field, FormMessage, Input } from "@/components/ui/form";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PasswordInput } from "@/components/auth/password-input";
@@ -15,6 +15,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
   const [state, action, pending] = useActionState<AuthState, FormData>(login, null);
   const lumi = useAuthLumi(state, pending);
   return (
+    <>
     <form action={action} className={formClass} noValidate {...lumi}>
       {notice && <FormMessage state={{ success: notice }} />}
       <input type="hidden" name="next" value={next ?? ""} />
@@ -30,6 +31,8 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
       <FormMessage state={state} />
       <SubmitButton size="lg" pendingLabel="Entrando…" className="mt-1 h-12 w-full rounded-full text-[15px]">Entrar</SubmitButton>
     </form>
+    {state?.unconfirmed && <div className="mt-4"><ResendConfirmation email={state.unconfirmed} /></div>}
+    </>
   );
 }
 
@@ -40,7 +43,8 @@ export function SignupForm() {
     return (
       <div className="grid gap-4">
         <FormMessage state={state} />
-        <p className="text-sm leading-relaxed text-fg-subtle">Não recebeu? Verifique a caixa de spam ou aguarde alguns minutos antes de tentar novamente.</p>
+        <p className="text-sm leading-relaxed text-fg-subtle">Não recebeu? Confira a caixa de spam. Se ainda assim não chegar em alguns minutos, peça outro link.</p>
+        {state.unconfirmed && <ResendConfirmation email={state.unconfirmed} />}
       </div>
     );
   }
@@ -95,6 +99,21 @@ export function NewPasswordForm() {
       </Field>
       <FormMessage state={state} />
       <SubmitButton size="lg" pendingLabel="Salvando…" className="mt-1 h-12 w-full rounded-full text-[15px]">Salvar nova senha</SubmitButton>
+    </form>
+  );
+}
+
+/** Asks for the confirmation e-mail again. Rendered outside other forms. */
+function ResendConfirmation({ email }: { email: string }) {
+  const [state, action, pending] = useActionState<AuthState, FormData>(resendConfirmation, null);
+  if (state?.success) return <FormMessage state={state} />;
+  return (
+    <form action={action} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+      <input type="hidden" name="email" value={email} />
+      <button type="submit" disabled={pending} className="font-medium text-emerald underline-offset-4 hover:underline disabled:opacity-60">
+        {pending ? "Enviando…" : "Reenviar e-mail de confirmação"}
+      </button>
+      {state?.error && <span role="alert" className="text-danger">{state.error}</span>}
     </form>
   );
 }

@@ -43,7 +43,8 @@ async function Overview({ searchParams }: { searchParams: Promise<Record<string,
   ]);
   const list = devices ?? [];
   const warranties = (warrantyRows ?? []) as unknown as TimelineWarranty[];
-  const firstName = (profile?.full_name ?? "").split(" ")[0];
+  const rawFirst = (profile?.full_name ?? "").trim().split(/\s+/)[0] ?? "";
+  const firstName = rawFirst ? rawFirst.charAt(0).toLocaleUpperCase("pt-BR") + rawFirst.slice(1) : "";
   const greeting = greetingFor(firstName);
   const ai = getAIStatus();
 

@@ -20,6 +20,13 @@ export const PAGE_TIPS: PageTips[] = [
     ],
   },
   {
+    prefix: "/dashboard/dispositivos/", pose: "tip", tips: [
+      "Registre cada manutenção aqui embaixo, com data e custo. O histórico fica junto do equipamento.",
+      "Envie a nota fiscal deste equipamento em Documentos e vincule a ele. A garantia passa a ser acompanhada.",
+      "Use Perguntar à IA para tirar dúvidas sobre este equipamento com os dados que já estão cadastrados.",
+    ],
+  },
+  {
     prefix: "/dashboard/compras", pose: "think", tips: [
       "Compare de 2 a 4 produtos lado a lado. Eu destaco o que muda entre eles.",
       "Crie um orçamento e eu mostro quais opções cabem nele.",
@@ -70,7 +77,9 @@ export const PAGE_TIPS: PageTips[] = [
 export function tipsFor(pathname: string): PageTips | null {
   let best: PageTips | null = null;
   for (const t of PAGE_TIPS) {
-    if ((pathname === t.prefix || pathname.startsWith(`${t.prefix}/`)) && (!best || t.prefix.length > best.prefix.length)) best = t;
+    // A prefix ending in "/" matches only the pages below it (e.g. one equipment, not the list).
+    const hit = t.prefix.endsWith("/") ? pathname.startsWith(t.prefix) && pathname.length > t.prefix.length : pathname === t.prefix || pathname.startsWith(`${t.prefix}/`);
+    if (hit && (!best || t.prefix.length > best.prefix.length)) best = t;
   }
   return best;
 }

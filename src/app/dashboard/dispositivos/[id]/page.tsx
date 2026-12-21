@@ -140,7 +140,10 @@ async function DeviceDetail({ params }: { params: Promise<{ id: string }> }) {
               // eslint-disable-next-line @next/next/no-img-element -- signed, short-lived private URL
               <img src={image} alt={`Foto de ${device.name}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
             ) : (
-              <div className="grid aspect-[4/3] place-items-center"><CategoryTile category={device.category} /></div>
+              <div className="flex items-center gap-3 p-4">
+                <CategoryTile category={device.category} />
+                <p className="text-sm text-fg-subtle">Sem foto. Você pode adicionar uma em <span className="text-fg-muted">Editar</span>.</p>
+              </div>
             )}
           </div>
 

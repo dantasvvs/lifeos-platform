@@ -5,12 +5,14 @@ import { createClient } from "@/lib/supabase/server";
 import { credentialsSchema, signupSchema, fieldErrors } from "@/lib/validation";
 import { getOrigin, safeNext } from "@/lib/origin";
 
-export type AuthState = { error?: string; success?: string; fields?: Record<string, string>; values?: Record<string, string> } | null;
+const NOT_CONFIRMED = "Confirme seu e-mail pelo link que enviamos antes de entrar.";
+
+export type AuthState = { error?: string; success?: string; unconfirmed?: string; fields?: Record<string, string>; values?: Record<string, string> } | null;
 
 function translate(message: string) {
   const m = message.toLowerCase();
   if (m.includes("invalid login")) return "E-mail ou senha incorretos.";
-  if (m.includes("email not confirmed")) return "Confirme seu e-mail pelo link que enviamos antes de entrar.";
+  if (m.includes("email not confirmed")) return NOT_CONFIRMED;
   if (m.includes("already registered") || m.includes("already been registered")) return "Já existe uma conta com este e-mail.";
   if (m.includes("rate limit") || m.includes("security purposes")) return "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
   if (m.includes("weak") || m.includes("pwned")) return "Escolha uma senha mais forte.";
@@ -25,7 +27,10 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   if (!parsed.success) return { fields: fieldErrors(parsed.error), values };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: translate(error.message), values };
+  if (error) {
+    const message = translate(error.message);
+    return { error: message, values, unconfirmed: message === NOT_CONFIRMED ? parsed.data.email : undefined };
+  }
   redirect(safeNext(String(formData.get("next") ?? "")));
 }
 
@@ -53,7 +58,23 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
     return { error: translate(`${error.code ?? ""} ${error.message}`), values };
   }
   if (data.session) redirect("/dashboard");
-  return { success: `Enviamos um link de confirmação para ${parsed.data.email}. Abra o e-mail para ativar a conta.` };
+  return { success: `Enviamos um link de confirmação para ${parsed.data.email}. Abra o e-mail para ativar a conta.`, unconfirmed: parsed.data.email };
+}
+
+/** Sends the sign-up confirmation e-mail again. Same answer whether or not the account exists. */
+export async function resendConfirmation(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const parsed = z.object({ email: z.email().trim().toLowerCase() }).safeParse({ email: formData.get("email") });
+  if (!parsed.success) return { error: "Informe um e-mail válido." };
+  const supabase = await createClient();
+  const origin = await getOrigin();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: parsed.data.email,
+    options: { emailRedirectTo: `${origin}/auth/callback?next=/dashboard` },
+  });
+  if (error && /rate|security purposes/i.test(error.message)) return { error: translate(error.message) };
+  if (error) console.error("[resend]", error.code, error.message);
+  return { success: "Se a conta ainda não estiver confirmada, um novo link chega em instantes. Confira também o spam." };
 }
 
 export async function requestReset(_prev: AuthState, formData: FormData): Promise<AuthState> {
